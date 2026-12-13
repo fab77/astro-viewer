@@ -9,6 +9,7 @@ type MeshHiPSLocations = {
   mMatrix: WebGLUniformLocation | null
   vMatrix: WebGLUniformLocation | null
   color: WebGLUniformLocation | null
+  normalMode: WebGLUniformLocation | null
   vertexPositionAttribute: number
   vertexNormalAttribute: number
 }
@@ -21,6 +22,18 @@ export interface MeshHiPSShaderProgramOptions {
 export class MeshHiPSShaderProgram {
   readonly locations: MeshHiPSLocations
   private _shaderProgram?: WebGLProgram
+  private _radialNormals = false
+  private _geometricNormals = false
+
+  setRadialNormals(enabled: boolean): void {
+    this._radialNormals = enabled
+    if (enabled) this._geometricNormals = false
+  }
+
+  setGeometricNormals(enabled: boolean): void {
+    this._geometricNormals = enabled
+    if (enabled) this._radialNormals = false
+  }
 
   constructor(
     private _webgl: WebGL2RenderingContext,
@@ -31,6 +44,7 @@ export class MeshHiPSShaderProgram {
       mMatrix: null,
       vMatrix: null,
       color: null,
+      normalMode: null,
       vertexPositionAttribute: -1,
       vertexNormalAttribute: -1,
     }
@@ -72,6 +86,7 @@ export class MeshHiPSShaderProgram {
     this.locations.vMatrix = gl.getUniformLocation(program, 'uVMatrix')
     this.locations.mMatrix = gl.getUniformLocation(program, 'uMMatrix')
     this.locations.color = gl.getUniformLocation(program, 'uColor')
+    this.locations.normalMode = gl.getUniformLocation(program, 'uNormalMode')
     this.locations.vertexPositionAttribute = gl.getAttribLocation(program, 'aVertexPosition')
     this.locations.vertexNormalAttribute = gl.getAttribLocation(program, 'aVertexNormal')
 
@@ -79,6 +94,7 @@ export class MeshHiPSShaderProgram {
     gl.uniformMatrix4fv(this.locations.vMatrix, false, vMatrix)
     gl.uniformMatrix4fv(this.locations.mMatrix, false, mMatrix)
     gl.uniform4fv(this.locations.color, color)
+    gl.uniform1i(this.locations.normalMode, this._geometricNormals ? 2 : this._radialNormals ? 1 : 0)
   }
 
   private initShaders(): void {
@@ -86,16 +102,23 @@ export class MeshHiPSShaderProgram {
     const vertexShader = this.compileShader(
       gl.VERTEX_SHADER,
       `#version 300 es
-      precision mediump float;
+      precision highp float;
+      precision highp int;
       in vec3 aVertexPosition;
       in vec3 aVertexNormal;
       uniform mat4 uPMatrix;
       uniform mat4 uVMatrix;
       uniform mat4 uMMatrix;
+      uniform int uNormalMode;
       out vec3 vNormal;
+      out vec3 vWorldPosition;
+      out vec3 vOutward;
       void main(void) {
         vec3 worldPos = (uMMatrix * vec4(aVertexPosition, 1.0)).xyz;
-        vNormal = normalize((uMMatrix * vec4(aVertexNormal, 0.0)).xyz);
+        vec3 objectNormal = uNormalMode == 1 ? normalize(aVertexPosition) : aVertexNormal;
+        vNormal = normalize((uMMatrix * vec4(objectNormal, 0.0)).xyz);
+        vWorldPosition = worldPos;
+        vOutward = normalize((uMMatrix * vec4(aVertexPosition, 0.0)).xyz);
         gl_Position = uPMatrix * uVMatrix * vec4(worldPos, 1.0);
       }`,
     )
@@ -103,12 +126,25 @@ export class MeshHiPSShaderProgram {
     const fragmentShader = this.compileShader(
       gl.FRAGMENT_SHADER,
       `#version 300 es
-      precision mediump float;
+      precision highp float;
+      precision highp int;
       in vec3 vNormal;
+      in vec3 vWorldPosition;
+      in vec3 vOutward;
+      uniform int uNormalMode;
       uniform vec4 uColor;
       out vec4 outColor;
       void main(void) {
         vec3 normal = normalize(vNormal);
+        if (uNormalMode == 2) {
+          // Flat face normal from the rendered triangles, without altering GLB geometry.
+          vec3 faceNormal = cross(dFdx(vWorldPosition), dFdy(vWorldPosition));
+          float faceLength = length(faceNormal);
+          if (faceLength > 1e-12) {
+            normal = faceNormal / faceLength;
+            if (dot(normal, normalize(vOutward)) < 0.0) normal = -normal;
+          }
+        }
         vec3 lightDir = normalize(vec3(0.45, 0.8, 0.35));
         float diffuse = ${this._options.twoSidedLighting
           ? 'abs(dot(normal, lightDir))'

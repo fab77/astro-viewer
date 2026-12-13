@@ -970,6 +970,7 @@ class AstroSphere {
     this._activeHiPS = hips;
     this._activeDomain = "astronomy";
     this._activeBaseLayer = "hips";
+    this.updateHiPSTileAcquisition();
 
     return hips;
   }
@@ -1015,6 +1016,7 @@ class AstroSphere {
     this._activeHiPS = hips;
     this._activeDomain = "astronomy";
     this._activeBaseLayer = "hips";
+    this.updateHiPSTileAcquisition();
 
     return hips;
   }
@@ -1110,6 +1112,7 @@ class AstroSphere {
     this._activeMeshHiPS = nextMeshHiPS;
     this._activeDomain = "mesh";
     this._activeBaseLayer = "meships";
+    this.updateHiPSTileAcquisition();
   }
 
   setMeshHiPSColor(color: [number, number, number, number]): void {
@@ -1118,6 +1121,14 @@ class AstroSphere {
 
   setMeshHiPSWireframe(wireframe: boolean): void {
     this._activeMeshHiPS?.setWireframe(wireframe);
+  }
+
+  setMeshHiPSRadialNormalsForDiagnostics(enabled: boolean): void {
+    this._activeMeshHiPS?.setRadialNormalsForDiagnostics(enabled);
+  }
+
+  setMeshHiPSGeometricNormalsForDiagnostics(enabled: boolean): void {
+    this._activeMeshHiPS?.setGeometricNormalsForDiagnostics(enabled);
   }
 
   activateWMTS(config: WMTSLayerConfig) {
@@ -1292,9 +1303,21 @@ class AstroSphere {
       this._activeBaseLayer = this._activeMeshHiPS ? "meships" : null;
     }
 
+    this.updateHiPSTileAcquisition();
+
     // A hover from the previous vertical must not leak into the new one.
     this.lastHoveredSource = null;
     this.lastHoveredCatalogue = null;
+  }
+
+  private updateHiPSTileAcquisition(
+    cameraFlying = this._camera.isFlyToActive(),
+  ): void {
+    // MeshHiPS shares the HEALPix visibility calculation, not HiPS downloads.
+    // Keep the existing flyTo suspension when a HiPS base layer is active.
+    this._healpixGrid.visibleTilesManager.tileBuffer.setTileAcquisitionEnabled(
+      this._activeBaseLayer === "hips" && !cameraFlying,
+    );
   }
 
   private applyDomainBackground(domain: ViewerDomain): void {
@@ -2282,6 +2305,7 @@ class AstroSphere {
 
     this._activeHiPS = hips;
     this._activeBaseLayer = "hips";
+    this.updateHiPSTileAcquisition();
   }
 
   get activeXYZ(): XYZMap | null {
@@ -2552,11 +2576,9 @@ class AstroSphere {
       this._webgl.ONE_MINUS_SRC_ALPHA,
     );
 
-    if (this._activeBaseLayer === "hips" && this._activeHiPS) {
-      this._healpixGrid.visibleTilesManager.tileBuffer.setTileAcquisitionEnabled(
-        !cameraFlying,
-      );
+    this.updateHiPSTileAcquisition(cameraFlying);
 
+    if (this._activeBaseLayer === "hips" && this._activeHiPS) {
       const maxHiPSOrder =
         this._activeHiPSLayers.length > 0
           ? Math.max(...this._activeHiPSLayers.map((hips) => hips.maxOrder))

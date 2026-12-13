@@ -682,6 +682,14 @@ export class AstroViewer {
     this.astroSphere.setMeshHiPSWireframe(wireframe);
   }
 
+  setMeshHiPSRadialNormalsForDiagnostics(enabled: boolean): void {
+    this.astroSphere.setMeshHiPSRadialNormalsForDiagnostics(enabled);
+  }
+
+  setMeshHiPSGeometricNormalsForDiagnostics(enabled: boolean): void {
+    this.astroSphere.setMeshHiPSGeometricNormalsForDiagnostics(enabled);
+  }
+
   setXYZMaxConcurrentRequests(value: number): void {
     xyzTileRequestScheduler.setMaxConcurrent(value);
   }

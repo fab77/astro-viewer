@@ -4,7 +4,14 @@
  * SPDX-License-Identifier: LicenseRef-AstroViewer-Dual-License
  */
 
-import type { MeshHiPSConfig } from './MeshHiPSTypes.js'
+import type { MeshHiPSConfig, MeshHiPSTileCoord } from './MeshHiPSTypes.js'
+
+export interface MeshHiPSFrustumBounds {
+  readonly status: 'diagnostic' | 'published'
+  readonly shell: { readonly minRadius: number; readonly maxRadius: number }
+  /** Radians, indexed by Order; slice to the requested Order + 1 for the selector. */
+  readonly ownerAngularRadii: readonly number[]
+}
 
 export class MeshHiPSDescriptor {
   private _name = 'MeshHiPS'
@@ -20,7 +27,10 @@ export class MeshHiPSDescriptor {
   private _propertiesRawText = ''
   private _propertiesMap: Map<string, string> = new Map()
   private _meshRadius: number | null = null
-  private _tileFormat: 'glb' | 'obj' = 'obj'
+  private _tileFormat: 'glb' | 'obj' | 'mhrhp' = 'obj'
+  private _hierarchyCheckpoint: string | null = null
+  private _runtimeRoots: MeshHiPSTileCoord[] = []
+  private _nativeManifest: string | null = null
 
   constructor(config: MeshHiPSConfig, propertiesText = '') {
     this._baseUrl = this.normalizeBaseUrl(config.baseUrl)
@@ -35,7 +45,54 @@ export class MeshHiPSDescriptor {
     this._maxCachedTiles = config.maxCachedTiles ?? this._maxCachedTiles
     const tileFormat = this._propertiesMap.get('tile_format')
       ?? this._propertiesMap.get('hips_tile_format')
-    if (tileFormat === 'glb' || tileFormat === 'obj') this._tileFormat = tileFormat
+    if (tileFormat === 'glb' || tileFormat === 'obj' || tileFormat === 'mhrhp') this._tileFormat = tileFormat
+    if (this._tileFormat === 'mhrhp') {
+      const mode = this._propertiesMap.get('mhrhp_render_mode')
+      if (!Number.isInteger(this._minOrder) || !Number.isInteger(this._maxOrder) ||
+          !Number.isInteger(this._selectedOrder) || this._minOrder < 0 || this._maxOrder > 20 ||
+          this._minOrder > this._maxOrder || this._selectedOrder < this._minOrder ||
+          this._selectedOrder > this._maxOrder) {
+        throw new Error('Invalid MHRHP order range')
+      }
+      if (mode === 'surface-only' && (this._fixedOrder || this._minOrder === this._maxOrder)) {
+        this._fixedOrder = true
+      } else if (mode === 'hierarchy') {
+        const checkpoint = this._propertiesMap.get('mhrhp_checkpoint') ?? ''
+        const manifest = this._propertiesMap.get('mhrhp_native_manifest') ?? ''
+        if (manifest && !checkpoint) {
+          if (this._minOrder !== 0 || !/^manifest\.json$|^faces\/Npix(?:[0-9]|1[01])\/manifest\.json$/.test(manifest) ||
+              !Number.isSafeInteger(this._maxCachedTiles) || this._maxCachedTiles < 1) {
+            throw new Error('Invalid MHRHP native manifest path or root order')
+          }
+          this._nativeManifest = manifest
+        } else {
+          const match = /^checkpoints\/Norder(\d+)\/Dir(\d+)\/Npix(\d+)\.json$/.exec(checkpoint)
+          if (manifest || !match || Number(match[1]) !== this._minOrder ||
+              !Number.isSafeInteger(Number(match[3])) || Number(match[3]) >= 12 * 4 ** this._minOrder ||
+              Number(match[2]) !== Math.floor(Number(match[3]) / 10000) * 10000) {
+            throw new Error('MHRHP hierarchy requires a canonical native G3 checkpoint')
+          }
+          this._hierarchyCheckpoint = checkpoint
+        }
+      } else if (mode === 'runtime') {
+        // R6 already accepts a list of same-order published roots. Properties
+        // only supplies those coordinates; every family uses the existing index.
+        const roots = (this._propertiesMap.get('mhrhp_runtime_roots') ?? '').split(',').map(value => value.trim())
+        const ipixes = roots.map(value => /^\d+$/.test(value) ? Number(value) : NaN)
+        if (this._minOrder >= this._maxOrder || !Number.isSafeInteger(this._maxCachedTiles) ||
+            !ipixes.length || ipixes.length > this._maxCachedTiles || new Set(ipixes).size !== ipixes.length ||
+            ipixes.some(ipix => !Number.isSafeInteger(ipix) || ipix < 0 || ipix >= 12 * 4 ** this._minOrder)) {
+          throw new Error('MHRHP runtime requires distinct published roots within cache capacity')
+        }
+        this._runtimeRoots = ipixes.map(ipix => ({ order: this._minOrder, ipix }))
+      } else {
+        throw new Error('MHRHP requires an explicit fixed-order surface-only dataset, native hierarchy or public runtime')
+      }
+    }
+    const n2 = this._propertiesMap.get('mhrhp_diagnostic_n2')
+    if (n2 !== undefined && ((n2 !== 'border' && n2 !== 'full') || this._nativeManifest !== 'manifest.json')) {
+      throw new Error('N2 diagnostics require a complete native single-hit globe')
+    }
     // color: prefer explicit config, then properties.mesh_color, then default
     if (config.color) {
       this._color = config.color
@@ -115,16 +172,77 @@ export class MeshHiPSDescriptor {
     return new Map(this._propertiesMap)
   }
 
+  get hierarchyCheckpoint(): string | null {
+    return this._hierarchyCheckpoint
+  }
+
+  get nativeManifest(): string | null {
+    return this._nativeManifest
+  }
+
+  get runtimeRoots(): MeshHiPSTileCoord[] {
+    return this._runtimeRoots.map(root => ({ ...root }))
+  }
+
   get meshRadius(): number {
     return this._meshRadius as number
   }
 
-  get tileFormat(): 'glb' | 'obj' {
+  get tileFormat(): 'glb' | 'obj' | 'mhrhp' {
     return this._tileFormat
   }
 
   getProperty(key: string): string | undefined {
     return this._propertiesMap.get(key)
+  }
+
+  /**
+   * Optional physical (1x), body-centred, repair-inclusive frustum metadata.
+   * Read only on explicit request: legacy loading/navigation never depends on it.
+   * A published status is a producer declaration, not independent certification.
+   */
+  readFrustumBounds(allowDiagnostic = false): MeshHiPSFrustumBounds | null {
+    if (this._tileFormat !== 'mhrhp') return null
+    const keys = [
+      'mhrhp_frustum_bounds_version', 'mhrhp_frustum_bounds_status',
+      'mesh_min_radius_m', 'mesh_max_radius_m', 'mhrhp_owner_angular_radii_rad',
+    ]
+    if (!keys.some(key => this._propertiesMap.has(key))) return null
+    const invalid = () => new Error('Invalid MHRHP frustum bounds metadata')
+    const number = (key: string): number => {
+      const value = this._propertiesMap.get(key)
+      if (!value || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(value)) throw invalid()
+      const result = Number(value)
+      if (!Number.isFinite(result)) throw invalid()
+      return result
+    }
+    const status = this._propertiesMap.get(keys[1])
+    if (this._propertiesMap.get(keys[0]) !== '1' || (status !== 'diagnostic' && status !== 'published')) throw invalid()
+    const reference = number('mesh_reference_radius_m')
+    const min = number(keys[2]), max = number(keys[3])
+    if (reference <= 0 || reference !== this.meshRadius || min <= 0 || max < min) throw invalid()
+    const minRadius = min / reference, maxRadius = max / reference
+    if (!Number.isFinite(minRadius) || minRadius <= 0 || !Number.isFinite(maxRadius)) throw invalid()
+    // Metadata covers the published range, not a possibly narrower runtime config.
+    const publishedMin = number('hips_order_min')
+    const publishedMax = number(this._propertiesMap.has('hips_order') ? 'hips_order' : 'hips_order_max')
+    if (!Number.isInteger(publishedMin) || !Number.isInteger(publishedMax) ||
+        publishedMin < 0 || publishedMax > 20 || publishedMin > this._minOrder ||
+        publishedMax < this._maxOrder || publishedMin > publishedMax) throw invalid()
+    const ownerAngularRadii = new Array<number>(publishedMax + 1).fill(0)
+    const seen = new Set<number>()
+    for (const entry of (this._propertiesMap.get(keys[4]) ?? '').split(',')) {
+      const match = /^(\d+):((?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)$/.exec(entry.trim())
+      if (!match) throw invalid()
+      const order = Number(match[1]), radius = Number(match[2])
+      if (order < publishedMin || order > publishedMax || seen.has(order) ||
+          !Number.isFinite(radius) || radius < 0 || radius > Math.PI) throw invalid()
+      seen.add(order)
+      ownerAngularRadii[order] = radius
+    }
+    if (seen.size !== publishedMax - publishedMin + 1) throw invalid()
+    if (status === 'diagnostic' && !allowDiagnostic) return null
+    return { status, shell: { minRadius, maxRadius }, ownerAngularRadii: ownerAngularRadii.slice(0, this._maxOrder + 1) }
   }
 
   getTileUrl(order: number, ipix: number): string {

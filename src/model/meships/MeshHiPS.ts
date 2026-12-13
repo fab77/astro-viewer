@@ -10,6 +10,7 @@ import { fovHelper } from "../hips/FoVHelper.js";
 import { MeshHiPSShaderProgram } from "../../shader/MeshHiPSShaderProgram.js";
 import { MeshHiPSDescriptor } from "./MeshHiPSDescriptor.js";
 import { MeshHiPSTile } from "./MeshHiPSTile.js";
+import { MeshHiPSHierarchy } from "./MeshHiPSHierarchy.js";
 import type { MeshHiPSDebugStats, MeshHiPSTileCoord } from "./MeshHiPSTypes.js";
 import type { HealpixVisibilityState } from "../hips/VisibleTilesManager.js";
 
@@ -23,6 +24,7 @@ export class MeshHiPS extends AbstractSkyEntity {
   private _color: [number, number, number, number];
   private _wireframe: boolean;
   private _disposed = false;
+  private _hierarchy?: MeshHiPSHierarchy;
 
   constructor(
     radius: number,
@@ -40,6 +42,7 @@ export class MeshHiPS extends AbstractSkyEntity {
     this._currentOrder = _descriptor.selectedOrder;
     this._color = [..._descriptor.color];
     this._wireframe = _descriptor.wireframe;
+    if (_descriptor.hierarchyCheckpoint || _descriptor.nativeManifest || _descriptor.runtimeRoots.length) this._hierarchy = new MeshHiPSHierarchy(_descriptor);
   }
 
   get currentOrder(): number {
@@ -78,6 +81,17 @@ export class MeshHiPS extends AbstractSkyEntity {
     this._wireframe = wireframe;
   }
 
+  // Diagnostic only: compare GLB normals with radial normals.
+  setRadialNormalsForDiagnostics(enabled: boolean): void {
+    if (this._disposed) return;
+    this._shaderProgram.setRadialNormals(enabled);
+  }
+
+  setGeometricNormalsForDiagnostics(enabled: boolean): void {
+    if (this._disposed) return;
+    this._shaderProgram.setGeometricNormals(enabled);
+  }
+
   refreshOrder(fovDeg: number | undefined): number {
     if (this._disposed) return this._currentOrder;
     if (this._descriptor.fixedOrder) {
@@ -103,20 +117,38 @@ export class MeshHiPS extends AbstractSkyEntity {
     const vMatrix = input.camera.getCameraMatrix() as Float32Array;
     if (!vMatrix || !input.pMatrix) return;
 
-    this._currentOrder = Math.max(
-      this._descriptor.minOrder,
-      Math.min(
-        this._descriptor.maxOrder,
-        this._healpixGrid.visibleTilesManager.visibleTilesByOrder.order,
-      ),
-    );
+    const surfaceOnly = this._descriptor.tileFormat === "mhrhp" && !this._hierarchy;
+    this._currentOrder = surfaceOnly
+      ? this._descriptor.selectedOrder
+      : Math.max(
+        this._descriptor.minOrder,
+        Math.min(
+          this._descriptor.maxOrder,
+          this._healpixGrid.visibleTilesManager.visibleTilesByOrder.order,
+        ),
+      );
     this._visibleTiles = this.resolveVisibleTiles();
-    const hierarchy = this.resolveHierarchyTiles();
-    this._requestedTiles = Array.from(hierarchy.entries()).flatMap(([order, ipixes]) =>
-      ipixes.map((ipix) => ({ order, ipix })),
-    );
-    this.ensureTiles(this._requestedTiles);
+    const hierarchy = surfaceOnly
+      ? new Map([[this._currentOrder, this._visibleTiles.map(tile => tile.ipix)]])
+      : this.resolveHierarchyTiles();
     this._coverageTiles = [];
+    if (this._hierarchy) {
+      this._hierarchy.start();
+      const candidate = this._hierarchy.candidate(hierarchy, this._currentOrder);
+      // Do not request tiles outside the verified region. Keep previous
+      // coverage resident until the complete replacement passes the seam gate.
+      this._requestedTiles = [...this._hierarchy.frontier, ...candidate];
+      this.ensureTiles(this._requestedTiles);
+      if (!input.cameraMoving || !this._hierarchy.frontier.length) {
+        this._hierarchy.commit(candidate, this._tiles);
+      }
+      if (candidate.length) this._coverageTiles = this._hierarchy.frontier;
+    } else {
+      this._requestedTiles = Array.from(hierarchy.entries()).flatMap(([order, ipixes]) =>
+        ipixes.map((ipix) => ({ order, ipix })),
+      );
+      this.ensureTiles(this._requestedTiles);
+    }
     this.evictCached();
 
     const gl = this._webgl;
@@ -131,14 +163,31 @@ export class MeshHiPS extends AbstractSkyEntity {
     gl.depthFunc(gl.LEQUAL);
     gl.disable(gl.CULL_FACE);
 
-    for (const ipix of hierarchy.get(this._descriptor.minOrder) ?? []) {
-      this.drawHierarchy(
-        { order: this._descriptor.minOrder, ipix },
-        hierarchy,
-        pMatrix,
-        vMatrix,
-        mMatrix,
-      );
+    if (surfaceOnly || this._hierarchy) {
+      // Draw the complete decoded triangles, never regenerate quadrant indices.
+      const drawTiles = this._hierarchy ? this._coverageTiles.slice() : this._visibleTiles;
+      this._coverageTiles = [];
+      const meshProjection = this.meshProjection(pMatrix, vMatrix, mMatrix, drawTiles);
+      const drawnFeatures = new Set<string>();
+      for (const coord of drawTiles) {
+        const tile = this._tiles.get(this.tileKey(coord));
+        const drew = this._hierarchy
+          ? tile?.draw(meshProjection, vMatrix, mMatrix, this._color, this._wireframe, undefined, drawnFeatures)
+          : tile?.draw(meshProjection, vMatrix, mMatrix, this._color, this._wireframe);
+        if (drew) {
+          this._coverageTiles.push(coord);
+        }
+      }
+    } else {
+      for (const ipix of hierarchy.get(this._descriptor.minOrder) ?? []) {
+        this.drawHierarchy(
+          { order: this._descriptor.minOrder, ipix },
+          hierarchy,
+          pMatrix,
+          vMatrix,
+          mMatrix,
+        );
+      }
     }
 
     if (wasCullFace) gl.enable(gl.CULL_FACE);
@@ -147,7 +196,47 @@ export class MeshHiPS extends AbstractSkyEntity {
     gl.depthMask(wasDepthMask);
   }
 
-  getDebugStats(): MeshHiPSDebugStats {
+  /** Tighten only the near plane for the entire native mesh pass. */
+  private meshProjection(
+    projection: Float32Array, view: Float32Array, model: Float32Array,
+    coords: MeshHiPSTileCoord[],
+  ): Float32Array {
+    if (this._descriptor.tileFormat !== "mhrhp" || projection[11] !== -1 || projection[15] !== 0 ||
+        projection[10] > -1 || projection[14] >= 0) return projection;
+    let radius = 0;
+    for (const coord of coords) {
+      const tile = this._tiles.get(this.tileKey(coord));
+      if (!tile?.ready) continue;
+      const bound = tile.renderRadius;
+      if (bound === undefined || !Number.isFinite(bound)) return projection;
+      radius = Math.max(radius, bound);
+    }
+    if (!(radius > 0)) return projection;
+
+    // Eye-space depth is the negative third row of view * model. The
+    // sphere around uploaded vertices bounds its variation by radius * |row|.
+    const x = view[2] * model[0] + view[6] * model[1] + view[10] * model[2];
+    const y = view[2] * model[4] + view[6] * model[5] + view[10] * model[6];
+    const z = view[2] * model[8] + view[6] * model[9] + view[10] * model[10];
+    const centerDepth = -(view[2] * model[12] + view[6] * model[13] + view[10] * model[14] + view[14]);
+    const extent = radius * Math.hypot(x, y, z);
+    // Leave half the conservative clearance, including a Float32 rounding margin.
+    const clearance = centerDepth - extent - 16 * 2 ** -23 * Math.max(1, Math.abs(centerDepth), extent);
+    const near = clearance * 0.5;
+    const oldNear = projection[14] / (projection[10] - 1);
+    const inverseFar = (projection[10] + 1) / projection[14];
+    const ratio = near * inverseFar;
+    if (!Number.isFinite(near) || !Number.isFinite(oldNear) || !(oldNear > 0) ||
+        !(near > oldNear) || !(ratio >= 0 && ratio < 1)) return projection;
+
+    // Preserve the supplied far plane (including infinite far) and x/y mapping.
+    const result = new Float32Array(projection);
+    result[10] = -(1 + ratio) / (1 - ratio);
+    result[14] = -2 * near / (1 - ratio);
+    return result;
+  }
+
+  getDebugStats(): MeshHiPSDebugStats & { frontier?: MeshHiPSTileCoord[]; hierarchyError?: string } {
     const tiles = Array.from(this._tiles.values());
     return {
       activeBaseLayer: "meships",
@@ -160,12 +249,14 @@ export class MeshHiPS extends AbstractSkyEntity {
       readyTileCount: tiles.filter((tile) => tile.ready).length,
       loadingTileCount: tiles.filter((tile) => tile.loading).length,
       failedTileCount: tiles.filter((tile) => tile.failed).length,
+      ...(this._hierarchy ? { frontier: this._hierarchy.frontier, hierarchyError: this._hierarchy.error } : {}),
     };
   }
 
   dispose(): void {
     if (this._disposed) return;
     this._disposed = true;
+    this._hierarchy?.dispose();
 
     for (const tile of this._tiles.values()) tile.dispose();
     this._tiles.clear();
@@ -261,6 +352,8 @@ export class MeshHiPS extends AbstractSkyEntity {
     for (const coord of coords) {
       const key = this.tileKey(coord);
       if (this._tiles.has(key)) continue;
+      const asset = this._hierarchy?.asset(coord);
+      if (this._hierarchy && !asset) continue;
       this._tiles.set(
         key,
         new MeshHiPSTile(
@@ -268,6 +361,9 @@ export class MeshHiPS extends AbstractSkyEntity {
           this._descriptor.getTileUrl(coord.order, coord.ipix),
           this._webgl,
           this._shaderProgram,
+          asset,
+          this._descriptor.meshRadius,
+          this._descriptor.maxOrder,
         ),
       );
     }

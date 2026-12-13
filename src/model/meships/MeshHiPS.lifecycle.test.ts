@@ -6,6 +6,7 @@
 
 import { jest } from '@jest/globals'
 import { MeshHiPS } from './MeshHiPS.js'
+import { MeshHiPSDescriptor } from './MeshHiPSDescriptor.js'
 import { MeshHiPSShaderProgram } from '../../shader/MeshHiPSShaderProgram.js'
 
 describe('MeshHiPS layer lifecycle', () => {
@@ -63,6 +64,76 @@ describe('MeshHiPS layer lifecycle', () => {
     layer.dispose()
     expect(() => layer.draw({} as Parameters<MeshHiPS['draw']>[0])).not.toThrow()
     expect((internal._tiles as Map<string, unknown>).size).toBe(0)
+  })
+
+  it('draws complete fixed-order MHRHP tiles without requesting ancestors or quadrants', () => {
+    const layer = Object.create(MeshHiPS.prototype) as MeshHiPS
+    const internal = layer as unknown as Record<string, unknown>
+    const descriptor = new MeshHiPSDescriptor({ baseUrl: '/moon', order: 7 },
+      'mesh_radius=1737400\nhips_order_min=6\nhips_order=8\ntile_format=mhrhp\nmhrhp_render_mode=surface-only')
+    const draw = jest.fn(() => true)
+    const matrix = new Float32Array(16)
+    const gl = {
+      isEnabled: jest.fn(() => false), getParameter: jest.fn(() => true),
+      enable: jest.fn(), disable: jest.fn(), depthMask: jest.fn(), depthFunc: jest.fn(),
+    }
+    Object.assign(internal, {
+      _disposed: false,
+      _descriptor: descriptor,
+      _healpixGrid: { visibleTilesManager: {
+        visibleTilesByOrder: { order: 7, pixels: [77228] },
+        ancestorsMap: new Map([[6, [19307]], [7, [77228]]]),
+      } },
+      _tiles: new Map([['7/77228', { draw }]]),
+      _webgl: gl,
+      _color: [1, 1, 1, 1],
+      _wireframe: false,
+      modelMatrix: matrix,
+    })
+    layer.draw({ pMatrix: matrix, camera: { getCameraMatrix: () => matrix } } as unknown as Parameters<MeshHiPS['draw']>[0])
+    expect(draw).toHaveBeenCalledWith(matrix, matrix, matrix, [1, 1, 1, 1], false)
+    expect(internal._requestedTiles).toEqual([{ order: 7, ipix: 77228 }])
+    expect(internal._coverageTiles).toEqual([{ order: 7, ipix: 77228 }])
+  })
+
+  it('uses one conservative native mesh near plane and preserves the supplied projection', () => {
+    const layer = Object.create(MeshHiPS.prototype) as MeshHiPS
+    const internal = layer as unknown as Record<string, unknown>
+    const projection = new Float32Array([2,0,0,0, 0,3,0,0, 0,0,-1.0000200002,-1, 0,0,-0.0000200002,0])
+    const model = new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1])
+    const view = new Float32Array(model)
+    view[14] = -1.02
+    const drawA = jest.fn(() => true), drawB = jest.fn(() => true)
+    const tiles = new Map([
+      ['7/77228', { ready: true, renderRadius: 1.001, draw: drawA }],
+      ['7/77229', { ready: true, renderRadius: 1.005, draw: drawB }],
+    ])
+    Object.assign(internal, {
+      _disposed: false,
+      _descriptor: new MeshHiPSDescriptor({ baseUrl: '/moon', order: 7 },
+        'mesh_radius=1737400\nhips_order_min=6\nhips_order=8\ntile_format=mhrhp\nmhrhp_render_mode=surface-only'),
+      _healpixGrid: { visibleTilesManager: { visibleTilesByOrder: { order: 7, pixels: [77228, 77229] } } },
+      _tiles: tiles,
+      _webgl: { isEnabled: jest.fn(() => false), getParameter: jest.fn(() => true),
+        enable: jest.fn(), disable: jest.fn(), depthMask: jest.fn(), depthFunc: jest.fn() },
+      _color: [1,1,1,1], _wireframe: false, modelMatrix: model,
+    })
+    const before = new Float32Array(projection)
+    const input = { pMatrix: projection, camera: { getCameraMatrix: () => view } } as unknown as Parameters<MeshHiPS['draw']>[0]
+    layer.draw(input)
+    const adjusted = (drawA.mock.calls as unknown as [Float32Array][])[0][0]
+    expect((drawB.mock.calls as unknown as [Float32Array][])[0][0]).toBe(adjusted)
+    const near = adjusted[14] / (adjusted[10] - 1)
+    expect(near).toBeGreaterThan(0.007)
+    expect(near).toBeLessThan(0.015)
+    expect((adjusted[10] + 1) / adjusted[14]).toBeCloseTo((projection[10] + 1) / projection[14], 4)
+    expect(adjusted[0]).toBe(projection[0])
+    expect(adjusted[5]).toBe(projection[5])
+    expect(projection).toEqual(before)
+    // When the camera is inside the bound, keep the original near plane.
+    view[14] = -1.004
+    layer.draw(input)
+    expect((drawA.mock.calls as unknown as [Float32Array][])[1][0]).toBe(projection)
   })
 
   it('deletes the MeshHiPS shader program only once', () => {

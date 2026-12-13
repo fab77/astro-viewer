@@ -7,12 +7,25 @@
 import { MeshHiPSShaderProgram } from '../../shader/MeshHiPSShaderProgram.js'
 import { OBJMeshParser } from './OBJMeshParser.js'
 import { GLBMeshParser } from './GLBMeshParser.js'
+import { MeshHiPSN2Diagnostics } from './MeshHiPSN2Diagnostics.js'
+import type { N2Source } from './MeshHiPSN2Diagnostics.js'
+import { MHRHPMeshParser } from './MHRHPMeshParser.js'
+import type { MHRHPDisplayMesh, MHRHPSurface } from 'astrospatial-core/mhrhp'
+import { MeshHiPSRuntime } from './MeshHiPSRuntime.js'
+import type { MeshHiPSPublishedAsset, MeshHiPSRuntimeTile } from './MeshHiPSRuntime.js'
+import type { MeshHiPSAsset } from './MeshHiPSHierarchy.js'
 import type { MeshHiPSGpuMesh, MeshHiPSMesh, MeshHiPSTileCoord } from './MeshHiPSTypes.js'
 
 type Mat4 = Float32Array
 
 export class MeshHiPSTile {
+  private readonly _renderRadii = new WeakMap<MeshHiPSGpuMesh, number>()
   private _gpuMesh: MeshHiPSGpuMesh | null = null
+  private _displayMesh: MeshHiPSGpuMesh | null = null
+  private _featureMesh: MeshHiPSGpuMesh | null = null
+  private _verifiedRuntimeTile: MeshHiPSRuntimeTile | null = null
+  private _diagnosticN2?: N2Source
+  private _verifiedSurface: MHRHPSurface | null = null
   private _ready = false
   private _loading = false
   private _failed = false
@@ -26,8 +39,31 @@ export class MeshHiPSTile {
     private _url: string,
     private _webgl: WebGL2RenderingContext,
     private _shaderProgram: MeshHiPSShaderProgram,
+    private _asset?: MeshHiPSAsset,
+    private _referenceRadius?: number,
+    private _leafOrder?: number,
   ) {
     void this.load()
+  }
+
+  get diagnosticN2(): N2Source | undefined { return this._diagnosticN2 }
+
+  get verifiedSurface(): MHRHPSurface | null {
+    return this._verifiedSurface
+  }
+
+  get verifiedRuntimeTile(): MeshHiPSRuntimeTile | null {
+    return this._verifiedRuntimeTile
+  }
+
+  /** Bound of the actual uploaded positions, including repaired surface and FEATURE. */
+  get renderRadius(): number | undefined {
+    const surface = this._displayMesh ?? this._gpuMesh
+    if (!this._ready || !surface) return undefined
+    const radius = this._renderRadii.get(surface)
+    const featureRadius = this._featureMesh ? this._renderRadii.get(this._featureMesh) : 0
+    return radius === undefined || featureRadius === undefined
+      ? undefined : Math.max(radius, featureRadius)
   }
 
   get ready(): boolean {
@@ -61,15 +97,27 @@ export class MeshHiPSTile {
     color: [number, number, number, number],
     wireframe: boolean,
     quadrants?: ReadonlySet<number>,
+    drawnFeatures?: Set<string>,
   ): boolean {
     if (this._disposed) return false
     this.touch()
-    if (!this._ready || !this._gpuMesh) return false
+    const gpuMesh = this._displayMesh ?? this._gpuMesh
+    if (!this._ready || !gpuMesh) return false
+    if (quadrants && !gpuMesh.quadrants?.length) return false
 
-    const gl = this._webgl
     this._shaderProgram.enableShaders(pMatrix, vMatrix, mMatrix, color)
+    this.drawMesh(gpuMesh, wireframe, quadrants)
+    const featureSha = this._verifiedRuntimeTile?.featureAsset?.sha256
+    if (this._featureMesh && featureSha && !drawnFeatures?.has(featureSha)) {
+      this.drawMesh(this._featureMesh, wireframe)
+      drawnFeatures?.add(featureSha)
+    }
+    return true
+  }
 
-    gl.bindBuffer(gl.ARRAY_BUFFER, this._gpuMesh.positionBuffer)
+  private drawMesh(gpuMesh: MeshHiPSGpuMesh, wireframe: boolean, quadrants?: ReadonlySet<number>): void {
+    const gl = this._webgl
+    gl.bindBuffer(gl.ARRAY_BUFFER, gpuMesh.positionBuffer)
     gl.vertexAttribPointer(
       this._shaderProgram.locations.vertexPositionAttribute,
       3,
@@ -81,7 +129,7 @@ export class MeshHiPSTile {
     gl.enableVertexAttribArray(this._shaderProgram.locations.vertexPositionAttribute)
 
     if (this._shaderProgram.locations.vertexNormalAttribute >= 0) {
-      gl.bindBuffer(gl.ARRAY_BUFFER, this._gpuMesh.normalBuffer)
+      gl.bindBuffer(gl.ARRAY_BUFFER, gpuMesh.normalBuffer)
       gl.vertexAttribPointer(
         this._shaderProgram.locations.vertexNormalAttribute,
         3,
@@ -95,7 +143,7 @@ export class MeshHiPSTile {
 
     if (quadrants) {
       for (const quadrantIndex of quadrants) {
-        const quadrant = this._gpuMesh.quadrants?.[quadrantIndex]
+        const quadrant = gpuMesh.quadrants?.[quadrantIndex]
         if (!quadrant) continue
         gl.bindBuffer(
           gl.ELEMENT_ARRAY_BUFFER,
@@ -104,19 +152,19 @@ export class MeshHiPSTile {
         gl.drawElements(
           wireframe ? gl.LINES : gl.TRIANGLES,
           wireframe ? quadrant.lineIndexCount : quadrant.indexCount,
-          this._gpuMesh.indexType,
+          gpuMesh.indexType,
           0,
         )
       }
     } else {
       gl.bindBuffer(
         gl.ELEMENT_ARRAY_BUFFER,
-        wireframe ? this._gpuMesh.lineIndexBuffer : this._gpuMesh.indexBuffer,
+        wireframe ? gpuMesh.lineIndexBuffer : gpuMesh.indexBuffer,
       )
       gl.drawElements(
         wireframe ? gl.LINES : gl.TRIANGLES,
-        wireframe ? this._gpuMesh.lineIndexCount : this._gpuMesh.indexCount,
-        this._gpuMesh.indexType,
+        wireframe ? gpuMesh.lineIndexCount : gpuMesh.indexCount,
+        gpuMesh.indexType,
         0,
       )
     }
@@ -125,7 +173,6 @@ export class MeshHiPSTile {
     if (this._shaderProgram.locations.vertexNormalAttribute >= 0) {
       gl.disableVertexAttribArray(this._shaderProgram.locations.vertexNormalAttribute)
     }
-    return true
   }
 
   dispose(): void {
@@ -133,19 +180,48 @@ export class MeshHiPSTile {
     this._disposed = true
     this._abortController?.abort()
     this._abortController = null
-    const gl = this._webgl
-    if (this._gpuMesh?.positionBuffer) gl.deleteBuffer(this._gpuMesh.positionBuffer)
-    if (this._gpuMesh?.normalBuffer) gl.deleteBuffer(this._gpuMesh.normalBuffer)
-    if (this._gpuMesh?.indexBuffer) gl.deleteBuffer(this._gpuMesh.indexBuffer)
-    if (this._gpuMesh?.lineIndexBuffer) gl.deleteBuffer(this._gpuMesh.lineIndexBuffer)
-    for (const quadrant of this._gpuMesh?.quadrants ?? []) {
-      gl.deleteBuffer(quadrant.indexBuffer)
-      gl.deleteBuffer(quadrant.lineIndexBuffer)
-    }
+    this.releaseMesh(this._displayMesh)
+    this.releaseMesh(this._gpuMesh)
+    this.releaseMesh(this._featureMesh)
+    this._featureMesh = null
+    this._verifiedRuntimeTile = null
+    this._displayMesh = null
     this._gpuMesh = null
+    this._verifiedSurface = null
+    this._diagnosticN2 = undefined
     this._ready = false
     this._loading = false
     this._failed = false
+  }
+
+  /** Temporary coarse-side geometry; never changes the decoded source mesh. */
+  stageDisplayMesh(mesh: MHRHPDisplayMesh, normals?: Float32Array): MeshHiPSGpuMesh {
+    if (this._disposed || !this._verifiedSurface) throw new Error('Unverified MHRHP display tile')
+    const center = this._verifiedRuntimeTile?.bodyCenterXYZ ?? [0, 0, 0]
+    const positions = Float64Array.from(mesh.xyz.flat(), (value, i) => value - center[i % 3])
+    const indices = Uint32Array.from(mesh.triangles.flat())
+    if (this._diagnosticN2 && !normals) throw new Error('N2 diagnostic repair normals missing')
+    return this.uploadMesh(MHRHPMeshParser.toRenderMesh(positions, indices,
+      this._verifiedSurface.referenceRadiusMeters, normals), false)
+  }
+
+  replaceDisplayMesh(mesh: MeshHiPSGpuMesh | null): MeshHiPSGpuMesh | null {
+    const previous = this._displayMesh
+    this._displayMesh = mesh
+    return previous
+  }
+
+  releaseMesh(mesh: MeshHiPSGpuMesh | null): void {
+    if (!mesh) return
+    const gl = this._webgl
+    if (mesh.positionBuffer) gl.deleteBuffer(mesh.positionBuffer)
+    if (mesh.normalBuffer) gl.deleteBuffer(mesh.normalBuffer)
+    if (mesh.indexBuffer) gl.deleteBuffer(mesh.indexBuffer)
+    if (mesh.lineIndexBuffer) gl.deleteBuffer(mesh.lineIndexBuffer)
+    for (const quadrant of mesh.quadrants ?? []) {
+      gl.deleteBuffer(quadrant.indexBuffer)
+      gl.deleteBuffer(quadrant.lineIndexBuffer)
+    }
   }
 
   private async load(): Promise<void> {
@@ -159,17 +235,65 @@ export class MeshHiPSTile {
       if (this._disposed) return
       if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching ${this._url}`)
 
-      const data = this._url.toLowerCase().endsWith('.glb')
+      const mhrhp = this._url.toLowerCase().endsWith('.mhrhp')
+      const data = mhrhp || this._url.toLowerCase().endsWith('.glb')
         ? await resp.arrayBuffer()
         : await resp.text()
       if (this._disposed) return
 
-      const mesh = typeof data === 'string'
-        ? OBJMeshParser.parse(data)
-        : await GLBMeshParser.parse(data)
+      let mesh: MeshHiPSMesh
+      let featureMesh: MeshHiPSMesh | undefined
+      let runtimeTile: MeshHiPSRuntimeTile | undefined
+      if (typeof data === 'string') {
+        mesh = OBJMeshParser.parse(data)
+      } else if (mhrhp && this._asset) {
+        if (data.byteLength !== this._asset.bytes) throw new Error('MHRHP asset byte count mismatch')
+        const surface = await MHRHPMeshParser.decode(data, this.coord, this._asset.sha256)
+        if (this._asset.publication) {
+          if (!this._url.endsWith(this._asset.file)) throw new Error('Public MHRHP asset URL mismatch')
+          const baseUrl = this._url.slice(0, -this._asset.file.length)
+          runtimeTile = await MeshHiPSRuntime.verifyTile(surface, this._asset as MeshHiPSPublishedAsset,
+            baseUrl, controller.signal, this._leafOrder!)
+          if (runtimeTile.feature) {
+            const feature = runtimeTile.feature
+            const localXYZ = Float64Array.from(feature.worldXYZ, (value, i) => value - runtimeTile!.bodyCenterXYZ[i % 3])
+            featureMesh = MHRHPMeshParser.toRenderMesh(localXYZ, feature.indices, surface.referenceRadiusMeters)
+          }
+        } else {
+          const leaf = this._asset.encoding === 'RADIAL_F32'
+          if (surface.referenceRadiusMeters !== this._referenceRadius || surface.leafOrder !== this._leafOrder ||
+            (leaf ? surface.encoding !== 'MHRADL01' : surface.encoding !== 'MHR15B01' || surface.version !== 3)) {
+            throw new Error('MHRHP asset encoding or frame mismatch')
+          }
+        }
+        if (this._disposed) return
+        const diagnostic = this._asset.diagnosticN2
+        if (diagnostic) {
+          if (runtimeTile) throw new Error('N2 diagnostic cannot be used with public runtime')
+          const normals = await MeshHiPSN2Diagnostics.load(diagnostic.url, diagnostic.record,
+            surface, this._asset.sha256, controller.signal)
+          if (this._disposed) return
+          this._diagnosticN2 = { mode: diagnostic.mode, normals }
+        }
+        mesh = MHRHPMeshParser.toRenderMesh(surface.worldXYZ, surface.indices, surface.referenceRadiusMeters,
+          this._diagnosticN2 ? MeshHiPSN2Diagnostics.original(surface, this._diagnosticN2) : undefined)
+        this._verifiedSurface = runtimeTile?.surface ?? surface
+      } else if (mhrhp) {
+        mesh = await MHRHPMeshParser.parse(data, this.coord)
+      } else {
+        mesh = await GLBMeshParser.parse(data)
+      }
       if (this._disposed) return
 
-      this._gpuMesh = this.uploadMesh(mesh)
+      const surfaceMesh = this.uploadMesh(mesh, !mhrhp)
+      try {
+        this._featureMesh = featureMesh ? this.uploadMesh(featureMesh, false) : null
+      } catch (error) {
+        this.releaseMesh(surfaceMesh)
+        throw error
+      }
+      this._gpuMesh = surfaceMesh
+      this._verifiedRuntimeTile = runtimeTile ?? null
       this._ready = true
       this._failed = false
     } catch (error) {
@@ -177,6 +301,9 @@ export class MeshHiPSTile {
         console.warn('[MeshHiPSTile] load failed', this._url, error)
         this._failed = true
         this._ready = false
+        this._verifiedSurface = null
+        this._diagnosticN2 = undefined
+        this._verifiedRuntimeTile = null
       }
     } finally {
       if (this._abortController === controller) this._abortController = null
@@ -184,7 +311,7 @@ export class MeshHiPSTile {
     }
   }
 
-  private uploadMesh(mesh: MeshHiPSMesh): MeshHiPSGpuMesh {
+  private uploadMesh(mesh: MeshHiPSMesh, useQuadrants: boolean): MeshHiPSGpuMesh {
     const gl = this._webgl
     const allocatedBuffers: WebGLBuffer[] = []
     const createBuffer = (): WebGLBuffer => {
@@ -200,7 +327,7 @@ export class MeshHiPSTile {
       const indexBuffer = createBuffer()
       const lineIndexBuffer = createBuffer()
       const lineIndices = this.buildLineIndices(mesh.indices)
-      const quadrantIndices = this.buildQuadrantIndices(mesh)
+      const quadrantIndices = useQuadrants ? this.buildQuadrantIndices(mesh) : []
 
       gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer)
       gl.bufferData(gl.ARRAY_BUFFER, mesh.positions, gl.STATIC_DRAW)
@@ -230,7 +357,7 @@ export class MeshHiPSTile {
         }
       })
 
-      return {
+      const uploaded = {
         positionBuffer,
         normalBuffer,
         indexBuffer,
@@ -240,6 +367,13 @@ export class MeshHiPSTile {
         indexType: gl.UNSIGNED_INT,
         quadrants,
       }
+      let radiusSquared = 0
+      for (let i = 0; i < mesh.positions.length; i += 3) {
+        const x = mesh.positions[i], y = mesh.positions[i + 1], z = mesh.positions[i + 2]
+        radiusSquared = Math.max(radiusSquared, x * x + y * y + z * z)
+      }
+      this._renderRadii.set(uploaded, Math.sqrt(radiusSquared))
+      return uploaded
     } catch (error) {
       for (const buffer of allocatedBuffers) gl.deleteBuffer(buffer)
       throw error

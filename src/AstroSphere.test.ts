@@ -1,6 +1,7 @@
 import { describe, expect, it, jest } from "@jest/globals";
 import AstroSphere from "./AstroSphere.js";
 import { Point } from "./model/Point.js";
+import { TileBuffer } from "./model/hips/TileBuffer.js";
 import { CoordsType } from "./utils/CoordsType.js";
 
 function createMockHiPS(baseURL: string) {
@@ -66,6 +67,7 @@ function createHiPSDescriptor(url: string) {
 function createHiPSLayersSubject() {
   const tileBuffer = {
     removeHiPS: jest.fn(),
+    setTileAcquisitionEnabled: jest.fn(),
   };
 
   const subject = Object.create(AstroSphere.prototype) as AstroSphere &
@@ -75,6 +77,7 @@ function createHiPSLayersSubject() {
     _activeHiPS: null,
     _activeHiPSLayers: [],
     _activeBaseLayer: null,
+    _camera: { isFlyToActive: jest.fn(() => false) },
 
     _healpixGrid: {
       visibleTilesManager: {
@@ -151,6 +154,12 @@ describe("AstroSphere HiPS layers", () => {
       _activeHiPS: null,
       _activeHiPSLayers: [],
       _activeBaseLayer: null,
+      _camera: { isFlyToActive: jest.fn(() => false) },
+      _healpixGrid: {
+        visibleTilesManager: {
+          tileBuffer: { setTileAcquisitionEnabled: jest.fn() },
+        },
+      },
       createHiPS: jest.fn(() => firstHiPS),
     });
 
@@ -182,6 +191,12 @@ describe("AstroSphere HiPS layers", () => {
       _activeHiPS: null,
       _activeHiPSLayers: [],
       _activeBaseLayer: null,
+      _camera: { isFlyToActive: jest.fn(() => false) },
+      _healpixGrid: {
+        visibleTilesManager: {
+          tileBuffer: { setTileAcquisitionEnabled: jest.fn() },
+        },
+      },
       createHiPS: jest.fn(() => firstHiPS),
     });
 
@@ -199,6 +214,7 @@ describe("AstroSphere HiPS layers", () => {
   it("adds multiple HiPS layers preserving insertion order", () => {
     const tileBuffer = {
       removeHiPS: jest.fn(),
+      setTileAcquisitionEnabled: jest.fn(),
     };
 
     const subject = Object.create(AstroSphere.prototype) as AstroSphere &
@@ -223,6 +239,7 @@ describe("AstroSphere HiPS layers", () => {
           tileBuffer,
         },
       },
+      _camera: { isFlyToActive: jest.fn(() => false) },
       createHiPS,
     });
 
@@ -576,6 +593,7 @@ describe("AstroSphere domain ownership", () => {
       _camera: {
         getViewState: jest.fn(() => ({ domain: (subject as any)._activeDomain })),
         restoreViewState: jest.fn(),
+        isFlyToActive: jest.fn(() => false),
       },
       domainCameraStates: {},
       inertiaX: 0,
@@ -587,6 +605,12 @@ describe("AstroSphere domain ownership", () => {
       earthFootprintSets: [],
       lastHoveredSource: null,
       lastHoveredCatalogue: null,
+      _healpixGrid: {
+        clearLabels: jest.fn(),
+        visibleTilesManager: {
+          tileBuffer: { setTileAcquisitionEnabled: jest.fn() },
+        },
+      },
       _webgl: { clearColor: jest.fn() },
     });
 
@@ -604,6 +628,147 @@ describe("AstroSphere domain ownership", () => {
 
     subject.setActiveDomain("astronomy");
     expect((subject as any)._activeBaseLayer).toBe("hips");
+  });
+
+  it("suspends HiPS acquisition on domain changes and preserves the flyTo gate", () => {
+    const subject = createDomainSubject();
+    const tileBuffer = (subject as any)._healpixGrid.visibleTilesManager.tileBuffer;
+    const camera = (subject as any)._camera;
+
+    subject.setActiveDomain("mesh");
+    expect(tileBuffer.setTileAcquisitionEnabled).toHaveBeenLastCalledWith(false);
+    subject.setActiveDomain("earth");
+    expect(tileBuffer.setTileAcquisitionEnabled).toHaveBeenLastCalledWith(false);
+    subject.setActiveDomain("astronomy");
+    expect(tileBuffer.setTileAcquisitionEnabled).toHaveBeenLastCalledWith(true);
+
+    camera.isFlyToActive.mockReturnValue(true);
+    subject.setActiveDomain("astronomy");
+    expect(tileBuffer.setTileAcquisitionEnabled).toHaveBeenLastCalledWith(false);
+  });
+
+  it("reuses visibility in MeshHiPS without acquiring equatorial or galactic HiPS tiles", () => {
+    const subject = createDomainSubject();
+    const hips = {
+      maxOrder: 7,
+      opacity: 1,
+      intersectsCoverage: jest.fn(() => true),
+      draw: jest.fn(),
+    };
+    const earth = { opacity: 1, draw: jest.fn(), drawLonLatGrid: jest.fn() };
+    const mesh = { refreshOrder: jest.fn(() => 7), draw: jest.fn() };
+    const overlay = { draw: jest.fn() };
+    const tileBuffer = Object.create(TileBuffer.prototype) as TileBuffer;
+    const getTile = jest.fn();
+    const getGalTile = jest.fn();
+    Object.assign(tileBuffer, {
+      _tileAcquisitionEnabled: true,
+      _activeHiPS: new Map([[hips, new Map()]]),
+      _galActiveHiPS: new Map([[hips, new Map()]]),
+      getTile,
+      getGalTile,
+    });
+    // Visibility calls the existing TileBuffer entry points in both frames.
+    const computeVisiblePixels = jest.fn(() => {
+      tileBuffer.addTile(7, 42);
+      tileBuffer.addGalTile(7, 43);
+    });
+    const camera = (subject as any)._camera;
+    Object.assign(camera, {
+      updateFlyTo: jest.fn(() => false),
+      updateRadialAnimation: jest.fn(() => false),
+      isRadialAnimationActive: jest.fn(() => false),
+      refreshFoV: jest.fn(),
+    });
+    Object.assign(subject, {
+      _activeHiPS: hips,
+      _activeHiPSLayers: [],
+      _activeXYZ2: earth,
+      _activeMeshHiPS: mesh,
+      _earthRasterOverlays: [{ visible: true, opacity: 1, map: overlay }],
+      activePolylineSets: [],
+      activeSensorCones: [],
+      activeSatelliteObjects: [],
+      startup: false,
+      mouseDown: false,
+      _perspectiveMatrixManager: {
+        pMatrix: new Float32Array(16),
+        computePerspectiveMatrix: jest.fn(),
+      },
+      _healpixGrid: {
+        fovObj: {},
+        visibleorder: 7,
+        refreshFoV: jest.fn(() => ({ minFoV: 1 })),
+        draw: jest.fn(),
+        clearLabels: jest.fn(),
+        visibleTilesManager: { tileBuffer, computeVisiblePixels },
+      },
+      _equatorialGrid: { draw: jest.fn(), clearLabels: jest.fn() },
+      updateCentralPoint: jest.fn(() => ({ sphericalDeg: {} })),
+      getCurrentStatus: jest.fn(() => null),
+      _webgl: {
+        clearColor: jest.fn(),
+        viewport: jest.fn(),
+        clear: jest.fn(),
+        enable: jest.fn(),
+        disable: jest.fn(),
+        cullFace: jest.fn(),
+        blendFunc: jest.fn(),
+      },
+    });
+    const canvas = {} as HTMLCanvasElement;
+
+    subject.draw(canvas);
+    expect(getTile).toHaveBeenCalledTimes(1);
+    expect(getGalTile).toHaveBeenCalledTimes(1);
+    expect(hips.draw).toHaveBeenCalledTimes(1);
+    expect(mesh.draw).not.toHaveBeenCalled();
+    expect(earth.draw).not.toHaveBeenCalled();
+    expect(overlay.draw).not.toHaveBeenCalled();
+
+    subject.setActiveDomain("mesh");
+    // The frame must also correct a stale acquisition flag before visibility.
+    tileBuffer.setTileAcquisitionEnabled(true);
+    subject.draw(canvas);
+    expect(computeVisiblePixels).toHaveBeenCalledTimes(2);
+    expect(getTile).toHaveBeenCalledTimes(1);
+    expect(getGalTile).toHaveBeenCalledTimes(1);
+    expect(mesh.draw).toHaveBeenCalledTimes(1);
+    expect(hips.draw).toHaveBeenCalledTimes(1);
+    expect(earth.draw).not.toHaveBeenCalled();
+    expect(overlay.draw).not.toHaveBeenCalled();
+
+    subject.setActiveDomain("earth");
+    subject.draw(canvas);
+    expect(computeVisiblePixels).toHaveBeenCalledTimes(2);
+    expect(earth.draw).toHaveBeenCalledTimes(1);
+    expect(overlay.draw).toHaveBeenCalledTimes(1);
+    expect(hips.draw).toHaveBeenCalledTimes(1);
+    expect(mesh.draw).toHaveBeenCalledTimes(1);
+    expect(getTile).toHaveBeenCalledTimes(1);
+    expect(getGalTile).toHaveBeenCalledTimes(1);
+
+    subject.setActiveDomain("astronomy");
+    subject.draw(canvas);
+    expect(getTile).toHaveBeenCalledTimes(2);
+    expect(getGalTile).toHaveBeenCalledTimes(2);
+    expect(hips.draw).toHaveBeenCalledTimes(2);
+    expect(mesh.draw).toHaveBeenCalledTimes(1);
+    expect(earth.draw).toHaveBeenCalledTimes(1);
+    expect(subject.activeHiPS).toBe(hips);
+    expect(subject.activeXYZ).toBe(earth);
+    expect(subject.activeMeshHiPS).toBe(mesh);
+
+    camera.isFlyToActive.mockReturnValue(true);
+    camera.updateFlyTo.mockReturnValue(true);
+    subject.draw(canvas);
+    expect(getTile).toHaveBeenCalledTimes(2);
+    expect(getGalTile).toHaveBeenCalledTimes(2);
+    camera.isFlyToActive.mockReturnValue(false);
+    camera.updateFlyTo.mockReturnValue(false);
+    subject.draw(canvas);
+    expect(getTile).toHaveBeenCalledTimes(3);
+    expect(getGalTile).toHaveBeenCalledTimes(3);
   });
 
   it("uses a black background for Earth and restores Astronomy blue", () => {

@@ -658,8 +658,8 @@
                 <div class="stack" style="margin-top:8px;">
                     <label for="meshHipsUrl">MeshHiPS URL</label>
                     <div class="row">
-                        <input id="meshHipsUrl" type="text" value="/meships-local/mhips-moon/"
-                            placeholder="/meships-local/mhips-moon/" />
+                        <input id="meshHipsUrl" type="text" value="/meships-local/hips_moon_lola_order7_meshopt/"
+                            placeholder="/meships-local/hips_moon_lola_order7_meshopt/" />
                         <button id="btnLoadMeshHiPS">Load MeshHiPS</button>
                     </div>
                 </div>
@@ -673,6 +673,14 @@
                     <label style="display:flex; align-items:center; gap:8px; user-select:none;">
                         <input id="meshHipsWireframe" type="checkbox" />
                         Wireframe
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; user-select:none;">
+                        <input id="meshHipsRadialNormals" type="checkbox" />
+                        Diagnostic: radial normals (ignore GLB normals)
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; user-select:none;">
+                        <input id="meshHipsGeometricNormals" type="checkbox" />
+                        Diagnostic: geometric normals (flat-shaded triangles)
                     </label>
                 </div>
             </details>

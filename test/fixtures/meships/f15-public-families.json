@@ -1,0 +1,1119 @@
+{
+  "direct": {
+    "checkpoint": "runtime-checkpoints/Norder10/Dir60000/Npix65975.json",
+    "index": {
+      "schema": "MHRHP-G3-MULTIHIT-FAMILY-CHECKPOINT-v1",
+      "status": "LOCAL_FAMILY_COMPLETE__NOT_GLOBAL_OR_SCIENCE_CERTIFIED",
+      "order": 10,
+      "ipix": 65975,
+      "packing": "dyadic-v3",
+      "runtimeProfile": "F15_V3_RUNTIME",
+      "sourceKind": "SYNTHETIC",
+      "bodyCenterXYZ": [
+        0,
+        0,
+        0
+      ],
+      "referenceRadiusMeters": 1737400,
+      "featureOriginWorldXYZ": [
+        936691.007909866,
+        1425403.9104457598,
+        330856.576171875
+      ],
+      "assets": {
+        "surface": {
+          "file": "Norder10/Dir60000/Npix65975.mhrhp",
+          "bytes": 1420,
+          "sha256": "d8655289480832b779cec8ec37bf2f5e3462dd4488be37b4f49db6e26b6acc1a"
+        },
+        "feature": {
+          "file": "Norder10/Dir60000/Npix65975.feature.glb",
+          "bytes": 1652,
+          "sha256": "39b75b62adbc6cb05676a23b9086d85911576dc2bc7ad79a938d492f6d68a90e"
+        }
+      },
+      "tiles": [
+        {
+          "order": 10,
+          "ipix": 65975,
+          "encoding": "MHR15B01",
+          "file": "Norder10/Dir60000/Npix65975.mhrhp",
+          "bytes": 1420,
+          "sha256": "d8655289480832b779cec8ec37bf2f5e3462dd4488be37b4f49db6e26b6acc1a",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": [
+            [
+              21,
+              20
+            ],
+            [
+              20,
+              29
+            ],
+            [
+              29,
+              34
+            ],
+            [
+              34,
+              43
+            ],
+            [
+              43,
+              47
+            ],
+            [
+              47,
+              57
+            ],
+            [
+              57,
+              59
+            ],
+            [
+              59,
+              48
+            ],
+            [
+              48,
+              44
+            ],
+            [
+              44,
+              35
+            ],
+            [
+              35,
+              31
+            ],
+            [
+              31,
+              21
+            ]
+          ],
+          "feature": {
+            "file": "Norder10/Dir60000/Npix65975.feature.glb",
+            "bytes": 1652,
+            "sha256": "39b75b62adbc6cb05676a23b9086d85911576dc2bc7ad79a938d492f6d68a90e"
+          },
+          "runtime": {
+            "schema": "MHRHP-F15-RUNTIME-v1",
+            "coordinateFrame": "BODY_FIXED_XYZ",
+            "tile": {
+              "order": 10,
+              "ipix": 65975
+            },
+            "gridSize": 5,
+            "leafOrder": 11,
+            "referenceRadiusMeters": 1737400,
+            "bodyCenterXYZ": [
+              0,
+              0,
+              0
+            ],
+            "patch": {
+              "rim": [
+                21,
+                20,
+                29,
+                34,
+                43,
+                47,
+                57,
+                59,
+                48,
+                44,
+                35,
+                31
+              ],
+              "contourXYZ": [
+                [
+                  936691.007909866,
+                  1425403.9104457598,
+                  330856.576171875
+                ],
+                [
+                  936842.2922854223,
+                  1425336.357917832,
+                  330715.0321940104
+                ],
+                [
+                  936963.8454470185,
+                  1425223.5716907657,
+                  330856.4126730122
+                ],
+                [
+                  937085.3342309388,
+                  1425110.6971460332,
+                  330997.777360026
+                ],
+                [
+                  937206.8033030945,
+                  1424997.8022486237,
+                  331139.14202402206
+                ],
+                [
+                  937328.2973525814,
+                  1424884.954942019,
+                  331280.5224609375
+                ],
+                [
+                  937298.5604951798,
+                  1424839.7502887095,
+                  331563.46951228176
+                ],
+                [
+                  937147.1132285078,
+                  1424907.045091503,
+                  331704.95664270007
+                ],
+                [
+                  937025.5717328577,
+                  1425019.8108924632,
+                  331563.5537516275
+                ],
+                [
+                  936904.0737219227,
+                  1425132.6524179021,
+                  331422.1732184522
+                ],
+                [
+                  936782.6006734753,
+                  1425245.5415387345,
+                  331280.80847167975
+                ],
+                [
+                  936661.1079128888,
+                  1425358.4103051007,
+                  331139.4437018893
+                ]
+              ]
+            },
+            "connection": "DIRECT",
+            "featureFormat": "GLB",
+            "featureOriginWorldXYZ": [
+              936691.007909866,
+              1425403.9104457598,
+              330856.576171875
+            ],
+            "directToleranceMeters": 0.01,
+            "surfaceSha256": "d8655289480832b779cec8ec37bf2f5e3462dd4488be37b4f49db6e26b6acc1a",
+            "featureSha256": "39b75b62adbc6cb05676a23b9086d85911576dc2bc7ad79a938d492f6d68a90e"
+          }
+        },
+        {
+          "order": 11,
+          "ipix": 263900,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263900.mhrhp",
+          "bytes": 611,
+          "sha256": "1bb80f0f71777a88acff38c570bbac287232541b7608a111085acf9bc37055d0",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": [
+            [
+              18,
+              17
+            ],
+            [
+              17,
+              25
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              34,
+              27
+            ],
+            [
+              27,
+              18
+            ]
+          ],
+          "feature": {
+            "file": "Norder10/Dir60000/Npix65975.feature.glb",
+            "bytes": 1652,
+            "sha256": "39b75b62adbc6cb05676a23b9086d85911576dc2bc7ad79a938d492f6d68a90e"
+          }
+        },
+        {
+          "order": 11,
+          "ipix": 263901,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263901.mhrhp",
+          "bytes": 796,
+          "sha256": "9d131ae3068f6b2f4cd4e33cbb929e914e9095482fcb3d4d57ce5168e798c063",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": [],
+          "feature": {
+            "file": "Norder10/Dir60000/Npix65975.feature.glb",
+            "bytes": 1652,
+            "sha256": "39b75b62adbc6cb05676a23b9086d85911576dc2bc7ad79a938d492f6d68a90e"
+          }
+        },
+        {
+          "order": 11,
+          "ipix": 263902,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263902.mhrhp",
+          "bytes": 593,
+          "sha256": "3564327d35389695a0de6bd81adf77fec249b17336ed28895ad8a2c2abbb5bb0",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": [
+            [
+              1,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              25
+            ],
+            [
+              25,
+              17
+            ],
+            [
+              17,
+              10
+            ],
+            [
+              10,
+              3
+            ]
+          ],
+          "feature": {
+            "file": "Norder10/Dir60000/Npix65975.feature.glb",
+            "bytes": 1652,
+            "sha256": "39b75b62adbc6cb05676a23b9086d85911576dc2bc7ad79a938d492f6d68a90e"
+          }
+        },
+        {
+          "order": 11,
+          "ipix": 263903,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263903.mhrhp",
+          "bytes": 796,
+          "sha256": "fa597bb2f2241f5d068884d8e097b8241d511f2605bab44fa1563a198dbea393",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": [],
+          "feature": {
+            "file": "Norder10/Dir60000/Npix65975.feature.glb",
+            "bytes": 1652,
+            "sha256": "39b75b62adbc6cb05676a23b9086d85911576dc2bc7ad79a938d492f6d68a90e"
+          }
+        }
+      ]
+    },
+    "files": {
+      "Norder10/Dir60000/Npix65975.mhrhp": "TUhSMTVCMDEDAAAAAAAAAAoAAAAFAAAANgAAAE0AAABiAAAA1AEAAGgCAADQAAAAAAAAALiCOkG3AQEAAAAAAAdEC71wxT1zq1A/FixJbPaIhLX29P7NcCYljzUBVQ0gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALAAAAWAAAAP/3/gEKAAAAAgAAAAIAAAADAAAAAQAAAAcAAAACAAAACAAAAAEAAAAMAAAAAgAAAA0AAAABAAAAEQAAAAIAAAASAAAAAQAAABYAAAACAAAAFwAAAAEAAAABAAAAAAAAAAEAAAADAAAAAAAAAAIAAAAFAAAAAAAAAAMAAAAHAAAAAAAAAAEAAAAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAADAAAAAQAAAAEAAAAIAAAAAQAAAAEAAAABAAAAAgAAAAEAAAAAAAAAAwAAAAEAAAABAAAAAwAAAAEAAAADAAAAAwAAAAIAAAAIAAAAAwAAAAEAAAABAAAABAAAAAEAAAADAAAABAAAAAEAAAAAAAAABQAAAAEAAAABAAAABQAAAAEAAAADAAAABQAAAAEAAAAIAAAABQAAAAEAAAABAAAABgAAAAEAAAADAAAABgAAAAEAAAAAAAAABwAAAAEAAAABAAAABwAAAAEAAAACAAAABwAAAAEAAAADAAAABwAAAAIAAAAGAAAABwAAAAEAAAAIAAAABwAAAAEAAAABAAAACAAAAAEAAAADAAAACAAAAAIAAAAFAAAACAAAAAMAAAAHAAAACAAAAAEAAAAAAAAAAAA0QDMzMzMzMzRAAAAAAAAANUAAAAAAAAAUQAAAAAAAgDVAAAAAAAAA8L8AAAAAAAAmQAAAAAAAADZAAAAAAAAAHMAAAAAAAAAxQAAAAAAAgDZAAAAAAAAAKsAAAAAAAAA3QAAAAAAAACvAAAAAAAAALMDG/qMwNCQ0QPkx12NnVzRAGPuPwtCQFEB0Ariel7crwDMzMzMzMzRAZmZmZmZmNEAzMzMzMzM1QJqZmZmZmem/ZmZmZmZmJkAzMzMzMzM2QJqZmZmZmSnAMzMzMzMzN0CamZmZmZkrwMb+ozA0JDRA+THXY2dXNEAY+4/C0JAUQMb+ozA0pDVAdAK4npe3K8AAAAAAAAA0QDMzMzMzMzRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAAAAAAqwAAAAAAAADdAAAAAAAAALMA6AVzPy9szQG00jwL/DjRAOgFcz8tbNUCM/UdhaEgswM3MzMzMzDNAAAAAAAAANEDNzMzMzEw1QDMzMzMzM/O/mpmZmZmZJUDNzMzMzMw1QGZmZmZmZirAzczMzMzMNkBmZmZmZmYswDoBXM/L2zNAbTSPAv8ONEA6AVzPy9s0QOgEcD0vbxNAOgFcz8tbNUA6AVzPy9s2QIz9R2FoSCzAAAAAAAAANEAzMzMzMzM0QAAAAAAAADVAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAAAAMUAAAAAAAIA2QAAAAAAAACrAAAAAAAAAN0AAAAAAAAArwAAAAAAAACzAAAACHgMBAggDAQISAwECCgMBAhIDAQIIAwECEgMBAg4DAQUCEAICAxICBAMUAgIDGAIcAhYCEAIDAw4CEgIYAhEDMAIGAy4CMAISAgQCGQMMAhsDIAIOAgQCDQIXAwIFAhsCIQIPAxcCGwIVAhIDIQIbAh8CJQIrAgMCHAMRAgMDBQIeAgQDFAIFAw0DOAMJAgQDEQMNAxEFAgUCEgMBBQkmAgwCCQMwAhwDGgUEDwIZAxAFAg0CFAMbAxEFAw4GHxMDCQMdAwIDBAUEAQVQEQ==",
+      "Norder10/Dir60000/Npix65975.feature.glb": "Z2xURgIAAAB0BgAA+AIAAEpTT057ImFzc2V0Ijp7InZlcnNpb24iOiIyLjAiLCJnZW5lcmF0b3IiOiIzZGhpcHMgVDItUDBhIGRpYWdub3N0aWMifSwic2NlbmUiOjAsInNjZW5lcyI6W3sibm9kZXMiOlswXX1dLCJub2RlcyI6W3sibWVzaCI6MH1dLCJtZXNoZXMiOlt7InByaW1pdGl2ZXMiOlt7ImF0dHJpYnV0ZXMiOnsiUE9TSVRJT04iOjAsIk5PUk1BTCI6MX0sImluZGljZXMiOjIsIm1vZGUiOjR9XX1dLCJidWZmZXJzIjpbeyJieXRlTGVuZ3RoIjo4NjR9XSwiYnVmZmVyVmlld3MiOlt7ImJ1ZmZlciI6MCwiYnl0ZU9mZnNldCI6MCwiYnl0ZUxlbmd0aCI6Mjg4LCJ0YXJnZXQiOjM0OTYyfSx7ImJ1ZmZlciI6MCwiYnl0ZU9mZnNldCI6Mjg4LCJieXRlTGVuZ3RoIjoyODgsInRhcmdldCI6MzQ5NjJ9LHsiYnVmZmVyIjowLCJieXRlT2Zmc2V0Ijo1NzYsImJ5dGVMZW5ndGgiOjI4OCwidGFyZ2V0IjozNDk2M31dLCJhY2Nlc3NvcnMiOlt7ImJ1ZmZlclZpZXciOjAsImNvbXBvbmVudFR5cGUiOjUxMjYsImNvdW50IjoyNCwidHlwZSI6IlZFQzMiLCJtaW4iOlstMzAuOTc4MjE2MTcxMjY0NjUsLTU2NS44MDAzNTQwMDM5MDYyLC0xNDEuOTI0NjY3MzU4Mzk4NDRdLCJtYXgiOls2MzcuMjg5NDI4NzEwOTM3NSwwLDg0OC4zODA0OTMxNjQwNjI1XX0seyJidWZmZXJWaWV3IjoxLCJjb21wb25lbnRUeXBlIjo1MTI2LCJjb3VudCI6MjQsInR5cGUiOiJWRUMzIn0seyJidWZmZXJWaWV3IjoyLCJjb21wb25lbnRUeXBlIjo1MTI1LCJjb3VudCI6NzIsInR5cGUiOiJTQ0FMQVIifV19YAMAAEJJTgAAAAAAAAAAAAAAAADNSBdD5RqHwkKLDcM0a4hDuVY0wz9sJ77FKcVDTZuSw4EzDUPo8gBE2Q3Lw25IjUOGUh9EJ70BxCD500Ne4xdEQAoNxCy5MER7DeRDxG74w1oYVEQrSKdDvgzAw5G+METZEFVDB6GHwzZmDUR/L7dCcV4ew7wd1EMyM+/BJQA2wgtvjUM9BIq/nwbSvwAAw765NBZD9WKKwrfsDcMm4YdDuPo1wxBbC7+yn8RDSW2Tw/bRDEPcrQBE0d/Lw6MXjUN4DR9EISYCxFDI00NQnhdEOXMNxL+gMERmg+NDuED5w+r/U0QavqZDtt7AwyOmMETB/FNDA3OIw8tNDURgB7VCcgIgw+zs00Nj0/fBTJA8wkE+jUN7s0o/3B4Sv8qaXj6RVAo+s1ydvkkkcT+XeyG/roR5PleYPD/vfCG/v4h5PtqWPD8rfiG/hI15PmeVPD+fPUe//nDMPgsd+D4mn0q/WzwSPwSNXr6K+Am+YaCdPocccb+xiCE/Nlx5vneQPL9vhyE/mFd5vuyRPL/lhSE/qFR5vnyTPL9bSEc/tEXMvjge+L5u1Sw/+l8Ov+8k+D5P46u+nLEJO0okcT8YfCG/s4V5PtOXPD9YfSG/VYp5Pl6WPD+bfiG/8455PumUPD9XgVa/VSsAP2ySXj6Pvyy/4IAOP04W+L6JD6w+MfLmunMccb9TiCE/YVp5vu+QPL/ZhiE/Dld5vniSPL9LhSE/PlR5vgmUPL8rkFY/QhIAv6+UXr4BAAAAAAAAAAwAAAABAAAADAAAAA0AAAACAAAAAQAAAA0AAAACAAAADQAAAA4AAAADAAAAAgAAAA4AAAADAAAADgAAAA8AAAAEAAAAAwAAAA8AAAAEAAAADwAAABAAAAAFAAAABAAAABAAAAAFAAAAEAAAABEAAAAGAAAABQAAABEAAAAGAAAAEQAAABIAAAAHAAAABgAAABIAAAAHAAAAEgAAABMAAAAIAAAABwAAABMAAAAIAAAAEwAAABQAAAAJAAAACAAAABQAAAAJAAAAFAAAABUAAAAKAAAACQAAABUAAAAKAAAAFQAAABYAAAALAAAACgAAABYAAAALAAAAFgAAABcAAAAAAAAACwAAABcAAAAAAAAAFwAAAAwAAAA=",
+      "Norder11/Dir260000/Npix263900.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAACYAAAApAAAAWAAAADABAABbAAAAAAAAALiCOkHcBgQAAAAAABrTvRRetm7BEyQpB0rsJlvxpL8FXNPaOmg918SVc+YmAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//70BCgAAAAMAAAABAAAABAAAAAIAAAAIAAAAAQAAAAkAAAACAAAADQAAAAEAAAAOAAAAAgAAABIAAAABAAAAEwAAAAIAAAAXAAAAAQAAABgAAAACAAAAAAAAAAAANEAzMzMzMzM0QAAAAAAAADVAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QMb+ozA0JDRA+THXY2dXNEDG/qMwNCQ1QBj7j8LQkBRAxv6jMDSkNUA+J4DreXnrv4z9R2FoSCZAxv6jMDQkNkAzMzMzMzM0QGZmZmZmZjRAMzMzMzMzNUDNzMzMzMwUQDMzMzMzszVAmpmZmZmZ6b9mZmZmZmYmQDMzMzMzMzZAxv6jMDQkNED5MddjZ1c0QBj7j8LQkBRAxv6jMDSkNUA9J4DreXnrv4z9R2FoSCZAxv6jMDQkNkAAAAAAAAA0QDMzMzMzMzRAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAhADAQIQAwECEAMBAg4DAQUGEgICAxQDDgIUAw4DBQUDBgIPAhMDDwIRAgEGAwQDFgMQBQIGAAYFEAMGAhADBgIOAwYCDgMGBQISAgQCDQMEAg8DBAIPAwQ=",
+      "Norder11/Dir260000/Npix263901.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAADIAAABAAAAAgAAAAJABAACMAAAAAAAAALiCOkHdBgQAAAAAACHa8fK7gVLMAW2BBcU97BK60ASsmip8C7PRer2TLYmGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8BDwAAAAAAAAACAAAAAQAAAAIAAAACAAAAAQAAAAUAAAACAAAABgAAAAIAAAAHAAAAAQAAAAoAAAACAAAACwAAAAIAAAAMAAAAAQAAAA8AAAACAAAAEAAAAAIAAAARAAAAAQAAABQAAAACAAAAFQAAAAIAAAAWAAAAAQAAAAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAAAAMUAAAAAAAIA2QAAAAAAAACrAAAAAAAAAN0AAAAAAAAArwAAAAAAAACzAPieA63l567+M/UdhaEgmQMb+ozA0JDZA6ARwPS9vG8DG/qMwNCQxQMb+ozA0pDZAdAK4npe3KcDG/qMwNCQ3QHQCuJ6XtyrAdAK4npe3K8CamZmZmZnpv2ZmZmZmZiZAMzMzMzMzNkAzMzMzMzMbwDMzMzMzMzFAMzMzMzOzNkCamZmZmZkpwDMzMzMzMzdAmpmZmZmZKsCamZmZmZkrwD0ngOt5eeu/jP1HYWhIJkDG/qMwNCQ2QOgEcD0vbxvAxv6jMDQkMUDG/qMwNKQ2QHQCuJ6XtynAxv6jMDQkN0B0Ariel7cqwHQCuJ6XtyvAAAAAAAAA8L8AAAAAAAAmQAAAAAAAADZAAAAAAAAAHMAAAAAAAAAxQAAAAAAAgDZAAAAAAAAAKsAAAAAAAAA3QAAAAAAAACvAAAAAAAAALMAAAgYUAwUCFAMFAhQDBQIUAwUFAhgCBAMOAgUDDgIFAhMCDQIGAxcCAwYCEwMEAw4CBQMOAxQFAgUCEwINAgYDFwIDBgUFAAAGFAMFAhQDBQIUAwUCFAMFBQIaAgYDGAIEAxYCAgITAhcCAwMZAgUGAhMDBgMYAgQDFgMUBQICAhMCFwIDAxkCBQYFAg==",
+      "Norder11/Dir260000/Npix263902.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAACUAAAAlAAAAWAAAACgBAABRAAAAAAAAALiCOkHeBgQAAAAAAHzjXfYE4DvrQun2/PZd0nBG9Yn0raBpV3XBKtGF081pAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB77/8BCgAAAAMAAAABAAAABAAAAAIAAAAIAAAAAQAAAAkAAAACAAAADQAAAAEAAAAOAAAAAgAAABIAAAABAAAAEwAAAAIAAAAXAAAAAQAAABgAAAACAAAAAAAAAAAANEAzMzMzMzM0QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkA6AVzPy9szQG00jwL/DjRA6ARwPS9vE0A6AVzPy1s1QGHsPwpDQ/K/dAK4npe3JUA6AVzPy9s1QM3MzMzMzDNAAAAAAAAANEAzMzMzMzMTQM3MzMzMTDVAMzMzMzMz87+amZmZmZklQM3MzMzMzDVAOgFcz8vbM0BtNI8C/w40QDoBXM/L2zRA6ARwPS9vE0A6AVzPy1s1QGHsPwpDQ/K/dAK4npe3JUA6AVzPy9s1QAAAAAAAADRAMzMzMzMzNEAAAAAAAAA1QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAIOAwECDgMBAg4DAQIQAwEFAhICAgMUAgQDFgIGAg8DBgINAwYCDQMGBQsNAAUFDgMGAg4DBgIQAwYCEAMGBQIUAgQCDwMEAg0DBAINAwQ=",
+      "Norder11/Dir260000/Npix263903.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAADIAAABAAAAAgAAAAJABAACMAAAAAAAAALiCOkHfBgQAAAAAALmafTAqcOu2Mt4b2rJOJNNWgLGOjkpVUsmOogtHzpVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8BDwAAAAAAAAACAAAAAQAAAAIAAAACAAAAAQAAAAUAAAACAAAABgAAAAIAAAAHAAAAAQAAAAoAAAACAAAACwAAAAIAAAAMAAAAAQAAAA8AAAACAAAAEAAAAAIAAAARAAAAAQAAABQAAAACAAAAFQAAAAIAAAAWAAAAAQAAAAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAAAAMUAAAAAAAIA2QAAAAAAAACrAAAAAAAAAN0AAAAAAAAArwAAAAAAAACzAYew/CkND8r90Ariel7clQDoBXM/L2zVAGPuPwtCQHMA6AVzPy9swQDoBXM/LWzZAjP1HYWhIKsA6AVzPy9s2QIz9R2FoSCvAjP1HYWhILMAzMzMzMzPzv5qZmZmZmSVAzczMzMzMNUDNzMzMzMwcwM3MzMzMzDBAzczMzMxMNkBmZmZmZmYqwM3MzMzMzDZAZmZmZmZmK8BmZmZmZmYswGHsPwpDQ/K/dAK4npe3JUA6AVzPy9s1QBj7j8LQkBzAOgFcz8vbMEA6AVzPy1s2QIz9R2FoSCrAOgFcz8vbNkCM/UdhaEgrwIz9R2FoSCzAAAAAAAAA8L8AAAAAAAAmQAAAAAAAADZAAAAAAAAAHMAAAAAAAAAxQAAAAAAAgDZAAAAAAAAAKsAAAAAAAAA3QAAAAAAAACvAAAAAAAAALMAAAgYUAwUCFAMFAhQDBQIUAwUFAhgCBAMOAgUDDgIFAhMCDQIGAxcCAwYCEwMEAw4CBQMOAxQFAgUCEwINAgYDFwIDBgUFAAAGFAMFAhQDBQIUAwUCFAMFBQIaAgYDGAIEAxYCAgITAhcCAwMZAgUGAhMDBgMYAgQDFgMUBQICAhMCFwIDAxkCBQYFAg=="
+    }
+  },
+  "patch": {
+    "checkpoint": "runtime-checkpoints/Norder10/Dir60000/Npix65975.json",
+    "index": {
+      "schema": "MHRHP-G3-MULTIHIT-FAMILY-CHECKPOINT-v1",
+      "status": "LOCAL_FAMILY_COMPLETE__NOT_GLOBAL_OR_SCIENCE_CERTIFIED",
+      "order": 10,
+      "ipix": 65975,
+      "packing": "dyadic-v3",
+      "runtimeProfile": "F15_V3_RUNTIME",
+      "sourceKind": "SYNTHETIC",
+      "bodyCenterXYZ": [
+        0,
+        0,
+        0
+      ],
+      "referenceRadiusMeters": 1737400,
+      "featureOriginWorldXYZ": null,
+      "assets": {
+        "surface": {
+          "file": "Norder10/Dir60000/Npix65975.mhrhp",
+          "bytes": 1420,
+          "sha256": "d8655289480832b779cec8ec37bf2f5e3462dd4488be37b4f49db6e26b6acc1a"
+        }
+      },
+      "tiles": [
+        {
+          "order": 10,
+          "ipix": 65975,
+          "encoding": "MHR15B01",
+          "file": "Norder10/Dir60000/Npix65975.mhrhp",
+          "bytes": 1420,
+          "sha256": "d8655289480832b779cec8ec37bf2f5e3462dd4488be37b4f49db6e26b6acc1a",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": [
+            [
+              21,
+              20
+            ],
+            [
+              20,
+              29
+            ],
+            [
+              29,
+              34
+            ],
+            [
+              34,
+              43
+            ],
+            [
+              43,
+              47
+            ],
+            [
+              47,
+              57
+            ],
+            [
+              57,
+              59
+            ],
+            [
+              59,
+              48
+            ],
+            [
+              48,
+              44
+            ],
+            [
+              44,
+              35
+            ],
+            [
+              35,
+              31
+            ],
+            [
+              31,
+              21
+            ]
+          ],
+          "runtime": {
+            "schema": "MHRHP-F15-RUNTIME-v1",
+            "coordinateFrame": "BODY_FIXED_XYZ",
+            "tile": {
+              "order": 10,
+              "ipix": 65975
+            },
+            "gridSize": 5,
+            "leafOrder": 11,
+            "referenceRadiusMeters": 1737400,
+            "bodyCenterXYZ": [
+              0,
+              0,
+              0
+            ],
+            "patch": {
+              "rim": [
+                21,
+                20,
+                29,
+                34,
+                43,
+                47,
+                57,
+                59,
+                48,
+                44,
+                35,
+                31
+              ],
+              "contourXYZ": [
+                [
+                  936691.007909866,
+                  1425403.9104457598,
+                  330856.576171875
+                ],
+                [
+                  936842.2922854223,
+                  1425336.357917832,
+                  330715.0321940104
+                ],
+                [
+                  936963.8454470185,
+                  1425223.5716907657,
+                  330856.4126730122
+                ],
+                [
+                  937085.3342309388,
+                  1425110.6971460332,
+                  330997.777360026
+                ],
+                [
+                  937206.8033030945,
+                  1424997.8022486237,
+                  331139.14202402206
+                ],
+                [
+                  937328.2973525814,
+                  1424884.954942019,
+                  331280.5224609375
+                ],
+                [
+                  937298.5604951798,
+                  1424839.7502887095,
+                  331563.46951228176
+                ],
+                [
+                  937147.1132285078,
+                  1424907.045091503,
+                  331704.95664270007
+                ],
+                [
+                  937025.5717328577,
+                  1425019.8108924632,
+                  331563.5537516275
+                ],
+                [
+                  936904.0737219227,
+                  1425132.6524179021,
+                  331422.1732184522
+                ],
+                [
+                  936782.6006734753,
+                  1425245.5415387345,
+                  331280.80847167975
+                ],
+                [
+                  936661.1079128888,
+                  1425358.4103051007,
+                  331139.4437018893
+                ]
+              ]
+            },
+            "connection": "PATCH_ONLY",
+            "featureFormat": null,
+            "featureOriginWorldXYZ": null,
+            "surfaceSha256": "d8655289480832b779cec8ec37bf2f5e3462dd4488be37b4f49db6e26b6acc1a",
+            "featureSha256": null
+          }
+        },
+        {
+          "order": 11,
+          "ipix": 263900,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263900.mhrhp",
+          "bytes": 611,
+          "sha256": "1bb80f0f71777a88acff38c570bbac287232541b7608a111085acf9bc37055d0",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": [
+            [
+              18,
+              17
+            ],
+            [
+              17,
+              25
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              34,
+              27
+            ],
+            [
+              27,
+              18
+            ]
+          ]
+        },
+        {
+          "order": 11,
+          "ipix": 263901,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263901.mhrhp",
+          "bytes": 796,
+          "sha256": "9d131ae3068f6b2f4cd4e33cbb929e914e9095482fcb3d4d57ce5168e798c063",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": []
+        },
+        {
+          "order": 11,
+          "ipix": 263902,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263902.mhrhp",
+          "bytes": 593,
+          "sha256": "3564327d35389695a0de6bd81adf77fec249b17336ed28895ad8a2c2abbb5bb0",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": [
+            [
+              1,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              25
+            ],
+            [
+              25,
+              17
+            ],
+            [
+              17,
+              10
+            ],
+            [
+              10,
+              3
+            ]
+          ]
+        },
+        {
+          "order": 11,
+          "ipix": 263903,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263903.mhrhp",
+          "bytes": 796,
+          "sha256": "fa597bb2f2241f5d068884d8e097b8241d511f2605bab44fa1563a198dbea393",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": []
+        }
+      ]
+    },
+    "files": {
+      "Norder10/Dir60000/Npix65975.mhrhp": "TUhSMTVCMDEDAAAAAAAAAAoAAAAFAAAANgAAAE0AAABiAAAA1AEAAGgCAADQAAAAAAAAALiCOkG3AQEAAAAAAAdEC71wxT1zq1A/FixJbPaIhLX29P7NcCYljzUBVQ0gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALAAAAWAAAAP/3/gEKAAAAAgAAAAIAAAADAAAAAQAAAAcAAAACAAAACAAAAAEAAAAMAAAAAgAAAA0AAAABAAAAEQAAAAIAAAASAAAAAQAAABYAAAACAAAAFwAAAAEAAAABAAAAAAAAAAEAAAADAAAAAAAAAAIAAAAFAAAAAAAAAAMAAAAHAAAAAAAAAAEAAAAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAADAAAAAQAAAAEAAAAIAAAAAQAAAAEAAAABAAAAAgAAAAEAAAAAAAAAAwAAAAEAAAABAAAAAwAAAAEAAAADAAAAAwAAAAIAAAAIAAAAAwAAAAEAAAABAAAABAAAAAEAAAADAAAABAAAAAEAAAAAAAAABQAAAAEAAAABAAAABQAAAAEAAAADAAAABQAAAAEAAAAIAAAABQAAAAEAAAABAAAABgAAAAEAAAADAAAABgAAAAEAAAAAAAAABwAAAAEAAAABAAAABwAAAAEAAAACAAAABwAAAAEAAAADAAAABwAAAAIAAAAGAAAABwAAAAEAAAAIAAAABwAAAAEAAAABAAAACAAAAAEAAAADAAAACAAAAAIAAAAFAAAACAAAAAMAAAAHAAAACAAAAAEAAAAAAAAAAAA0QDMzMzMzMzRAAAAAAAAANUAAAAAAAAAUQAAAAAAAgDVAAAAAAAAA8L8AAAAAAAAmQAAAAAAAADZAAAAAAAAAHMAAAAAAAAAxQAAAAAAAgDZAAAAAAAAAKsAAAAAAAAA3QAAAAAAAACvAAAAAAAAALMDG/qMwNCQ0QPkx12NnVzRAGPuPwtCQFEB0Ariel7crwDMzMzMzMzRAZmZmZmZmNEAzMzMzMzM1QJqZmZmZmem/ZmZmZmZmJkAzMzMzMzM2QJqZmZmZmSnAMzMzMzMzN0CamZmZmZkrwMb+ozA0JDRA+THXY2dXNEAY+4/C0JAUQMb+ozA0pDVAdAK4npe3K8AAAAAAAAA0QDMzMzMzMzRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAAAAAAqwAAAAAAAADdAAAAAAAAALMA6AVzPy9szQG00jwL/DjRAOgFcz8tbNUCM/UdhaEgswM3MzMzMzDNAAAAAAAAANEDNzMzMzEw1QDMzMzMzM/O/mpmZmZmZJUDNzMzMzMw1QGZmZmZmZirAzczMzMzMNkBmZmZmZmYswDoBXM/L2zNAbTSPAv8ONEA6AVzPy9s0QOgEcD0vbxNAOgFcz8tbNUA6AVzPy9s2QIz9R2FoSCzAAAAAAAAANEAzMzMzMzM0QAAAAAAAADVAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAAAAMUAAAAAAAIA2QAAAAAAAACrAAAAAAAAAN0AAAAAAAAArwAAAAAAAACzAAAACHgMBAggDAQISAwECCgMBAhIDAQIIAwECEgMBAg4DAQUCEAICAxICBAMUAgIDGAIcAhYCEAIDAw4CEgIYAhEDMAIGAy4CMAISAgQCGQMMAhsDIAIOAgQCDQIXAwIFAhsCIQIPAxcCGwIVAhIDIQIbAh8CJQIrAgMCHAMRAgMDBQIeAgQDFAIFAw0DOAMJAgQDEQMNAxEFAgUCEgMBBQkmAgwCCQMwAhwDGgUEDwIZAxAFAg0CFAMbAxEFAw4GHxMDCQMdAwIDBAUEAQVQEQ==",
+      "Norder11/Dir260000/Npix263900.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAACYAAAApAAAAWAAAADABAABbAAAAAAAAALiCOkHcBgQAAAAAABrTvRRetm7BEyQpB0rsJlvxpL8FXNPaOmg918SVc+YmAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//70BCgAAAAMAAAABAAAABAAAAAIAAAAIAAAAAQAAAAkAAAACAAAADQAAAAEAAAAOAAAAAgAAABIAAAABAAAAEwAAAAIAAAAXAAAAAQAAABgAAAACAAAAAAAAAAAANEAzMzMzMzM0QAAAAAAAADVAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QMb+ozA0JDRA+THXY2dXNEDG/qMwNCQ1QBj7j8LQkBRAxv6jMDSkNUA+J4DreXnrv4z9R2FoSCZAxv6jMDQkNkAzMzMzMzM0QGZmZmZmZjRAMzMzMzMzNUDNzMzMzMwUQDMzMzMzszVAmpmZmZmZ6b9mZmZmZmYmQDMzMzMzMzZAxv6jMDQkNED5MddjZ1c0QBj7j8LQkBRAxv6jMDSkNUA9J4DreXnrv4z9R2FoSCZAxv6jMDQkNkAAAAAAAAA0QDMzMzMzMzRAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAhADAQIQAwECEAMBAg4DAQUGEgICAxQDDgIUAw4DBQUDBgIPAhMDDwIRAgEGAwQDFgMQBQIGAAYFEAMGAhADBgIOAwYCDgMGBQISAgQCDQMEAg8DBAIPAwQ=",
+      "Norder11/Dir260000/Npix263901.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAADIAAABAAAAAgAAAAJABAACMAAAAAAAAALiCOkHdBgQAAAAAACHa8fK7gVLMAW2BBcU97BK60ASsmip8C7PRer2TLYmGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8BDwAAAAAAAAACAAAAAQAAAAIAAAACAAAAAQAAAAUAAAACAAAABgAAAAIAAAAHAAAAAQAAAAoAAAACAAAACwAAAAIAAAAMAAAAAQAAAA8AAAACAAAAEAAAAAIAAAARAAAAAQAAABQAAAACAAAAFQAAAAIAAAAWAAAAAQAAAAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAAAAMUAAAAAAAIA2QAAAAAAAACrAAAAAAAAAN0AAAAAAAAArwAAAAAAAACzAPieA63l567+M/UdhaEgmQMb+ozA0JDZA6ARwPS9vG8DG/qMwNCQxQMb+ozA0pDZAdAK4npe3KcDG/qMwNCQ3QHQCuJ6XtyrAdAK4npe3K8CamZmZmZnpv2ZmZmZmZiZAMzMzMzMzNkAzMzMzMzMbwDMzMzMzMzFAMzMzMzOzNkCamZmZmZkpwDMzMzMzMzdAmpmZmZmZKsCamZmZmZkrwD0ngOt5eeu/jP1HYWhIJkDG/qMwNCQ2QOgEcD0vbxvAxv6jMDQkMUDG/qMwNKQ2QHQCuJ6XtynAxv6jMDQkN0B0Ariel7cqwHQCuJ6XtyvAAAAAAAAA8L8AAAAAAAAmQAAAAAAAADZAAAAAAAAAHMAAAAAAAAAxQAAAAAAAgDZAAAAAAAAAKsAAAAAAAAA3QAAAAAAAACvAAAAAAAAALMAAAgYUAwUCFAMFAhQDBQIUAwUFAhgCBAMOAgUDDgIFAhMCDQIGAxcCAwYCEwMEAw4CBQMOAxQFAgUCEwINAgYDFwIDBgUFAAAGFAMFAhQDBQIUAwUCFAMFBQIaAgYDGAIEAxYCAgITAhcCAwMZAgUGAhMDBgMYAgQDFgMUBQICAhMCFwIDAxkCBQYFAg==",
+      "Norder11/Dir260000/Npix263902.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAACUAAAAlAAAAWAAAACgBAABRAAAAAAAAALiCOkHeBgQAAAAAAHzjXfYE4DvrQun2/PZd0nBG9Yn0raBpV3XBKtGF081pAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB77/8BCgAAAAMAAAABAAAABAAAAAIAAAAIAAAAAQAAAAkAAAACAAAADQAAAAEAAAAOAAAAAgAAABIAAAABAAAAEwAAAAIAAAAXAAAAAQAAABgAAAACAAAAAAAAAAAANEAzMzMzMzM0QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkA6AVzPy9szQG00jwL/DjRA6ARwPS9vE0A6AVzPy1s1QGHsPwpDQ/K/dAK4npe3JUA6AVzPy9s1QM3MzMzMzDNAAAAAAAAANEAzMzMzMzMTQM3MzMzMTDVAMzMzMzMz87+amZmZmZklQM3MzMzMzDVAOgFcz8vbM0BtNI8C/w40QDoBXM/L2zRA6ARwPS9vE0A6AVzPy1s1QGHsPwpDQ/K/dAK4npe3JUA6AVzPy9s1QAAAAAAAADRAMzMzMzMzNEAAAAAAAAA1QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAIOAwECDgMBAg4DAQIQAwEFAhICAgMUAgQDFgIGAg8DBgINAwYCDQMGBQsNAAUFDgMGAg4DBgIQAwYCEAMGBQIUAgQCDwMEAg0DBAINAwQ=",
+      "Norder11/Dir260000/Npix263903.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAADIAAABAAAAAgAAAAJABAACMAAAAAAAAALiCOkHfBgQAAAAAALmafTAqcOu2Mt4b2rJOJNNWgLGOjkpVUsmOogtHzpVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8BDwAAAAAAAAACAAAAAQAAAAIAAAACAAAAAQAAAAUAAAACAAAABgAAAAIAAAAHAAAAAQAAAAoAAAACAAAACwAAAAIAAAAMAAAAAQAAAA8AAAACAAAAEAAAAAIAAAARAAAAAQAAABQAAAACAAAAFQAAAAIAAAAWAAAAAQAAAAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAAAAMUAAAAAAAIA2QAAAAAAAACrAAAAAAAAAN0AAAAAAAAArwAAAAAAAACzAYew/CkND8r90Ariel7clQDoBXM/L2zVAGPuPwtCQHMA6AVzPy9swQDoBXM/LWzZAjP1HYWhIKsA6AVzPy9s2QIz9R2FoSCvAjP1HYWhILMAzMzMzMzPzv5qZmZmZmSVAzczMzMzMNUDNzMzMzMwcwM3MzMzMzDBAzczMzMxMNkBmZmZmZmYqwM3MzMzMzDZAZmZmZmZmK8BmZmZmZmYswGHsPwpDQ/K/dAK4npe3JUA6AVzPy9s1QBj7j8LQkBzAOgFcz8vbMEA6AVzPy1s2QIz9R2FoSCrAOgFcz8vbNkCM/UdhaEgrwIz9R2FoSCzAAAAAAAAA8L8AAAAAAAAmQAAAAAAAADZAAAAAAAAAHMAAAAAAAAAxQAAAAAAAgDZAAAAAAAAAKsAAAAAAAAA3QAAAAAAAACvAAAAAAAAALMAAAgYUAwUCFAMFAhQDBQIUAwUFAhgCBAMOAgUDDgIFAhMCDQIGAxcCAwYCEwMEAw4CBQMOAxQFAgUCEwINAgYDFwIDBgUFAAAGFAMFAhQDBQIUAwUCFAMFBQIaAgYDGAIEAxYCAgITAhcCAwMZAgUGAhMDBgMYAgQDFgMUBQICAhMCFwIDAxkCBQYFAg=="
+    }
+  },
+  "surface": {
+    "checkpoint": "runtime-checkpoints/Norder10/Dir60000/Npix65975.json",
+    "index": {
+      "schema": "MHRHP-G3-MULTIHIT-FAMILY-CHECKPOINT-v1",
+      "status": "LOCAL_FAMILY_COMPLETE__NOT_GLOBAL_OR_SCIENCE_CERTIFIED",
+      "order": 10,
+      "ipix": 65975,
+      "packing": "dyadic-v3",
+      "runtimeProfile": "F15_V3_RUNTIME",
+      "sourceKind": "SYNTHETIC",
+      "bodyCenterXYZ": [
+        0,
+        0,
+        0
+      ],
+      "referenceRadiusMeters": 1737400,
+      "featureOriginWorldXYZ": null,
+      "assets": {
+        "surface": {
+          "file": "Norder10/Dir60000/Npix65975.mhrhp",
+          "bytes": 1130,
+          "sha256": "27b87fb7b0e8876f6ba41d88a56a73d40c5dc684dcac0eb4048033ddfa5653e6"
+        }
+      },
+      "tiles": [
+        {
+          "order": 10,
+          "ipix": 65975,
+          "encoding": "MHR15B01",
+          "file": "Norder10/Dir60000/Npix65975.mhrhp",
+          "bytes": 1130,
+          "sha256": "27b87fb7b0e8876f6ba41d88a56a73d40c5dc684dcac0eb4048033ddfa5653e6",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": [],
+          "runtime": {
+            "schema": "MHRHP-F15-RUNTIME-v1",
+            "coordinateFrame": "BODY_FIXED_XYZ",
+            "tile": {
+              "order": 10,
+              "ipix": 65975
+            },
+            "gridSize": 5,
+            "leafOrder": 11,
+            "referenceRadiusMeters": 1737400,
+            "bodyCenterXYZ": [
+              0,
+              0,
+              0
+            ],
+            "patch": null,
+            "connection": "NONE",
+            "featureFormat": null,
+            "featureOriginWorldXYZ": null,
+            "surfaceSha256": "27b87fb7b0e8876f6ba41d88a56a73d40c5dc684dcac0eb4048033ddfa5653e6",
+            "featureSha256": null
+          }
+        },
+        {
+          "order": 11,
+          "ipix": 263900,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263900.mhrhp",
+          "bytes": 641,
+          "sha256": "e21aa8e681924faa73befceb52906c794688bfe357381dc30b50c336c89bba49",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": []
+        },
+        {
+          "order": 11,
+          "ipix": 263901,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263901.mhrhp",
+          "bytes": 641,
+          "sha256": "f39d60b7963ec4319a193e62a2ce85ac21660e5c85cd394089dc87a63accb344",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": []
+        },
+        {
+          "order": 11,
+          "ipix": 263902,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263902.mhrhp",
+          "bytes": 641,
+          "sha256": "c00203ccc9c93fea3f9d26c46bf40ec3d0ca193a38a7278d56db152b2a221751",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": []
+        },
+        {
+          "order": 11,
+          "ipix": 263903,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263903.mhrhp",
+          "bytes": 641,
+          "sha256": "48278db97acb1013ce4addc03f5bf752d2e0b6a07fcb839f76d3e173e980e8e3",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": []
+        }
+      ]
+    },
+    "files": {
+      "Norder10/Dir60000/Npix65975.mhrhp": "TUhSMTVCMDEDAAAAAAAAAAoAAAAFAAAAMAAAAD4AAABSAAAATAEAAPABAACuAAAAAAAAALiCOkG3AQEAAAAAAK/JrP1OSIjg+v4V2DHnGsnpxDlystIjWRtZZX79sDumAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALAAAAMAAAAP///wEFAAAAAgAAAAIAAAAHAAAAAgAAAAwAAAACAAAAEQAAAAIAAAAWAAAAAgAAAAEAAAAAAAAAAQAAAAMAAAAAAAAAAgAAAAUAAAAAAAAAAgAAAAcAAAAAAAAAAQAAAAAAAAABAAAAAQAAAAIAAAABAAAAAQAAAAMAAAABAAAAAQAAAAgAAAABAAAAAQAAAAEAAAACAAAAAQAAAAUAAAACAAAAAQAAAAAAAAADAAAAAQAAAAMAAAADAAAAAQAAAAUAAAADAAAAAQAAAAgAAAADAAAAAQAAAAAAAAAFAAAAAQAAAAgAAAAFAAAAAQAAAAMAAAAGAAAAAQAAAAAAAAAHAAAAAQAAAAgAAAAHAAAAAQAAAAEAAAAIAAAAAQAAAAMAAAAIAAAAAgAAAAUAAAAIAAAAAgAAAAcAAAAIAAAAAQAAAAAAAAAAADRAMzMzMzMzNEAAAAAAAAA1QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAAAAAAcwAAAAAAAgDZAAAAAAAAAKsAAAAAAAAArwAAAAAAAACzAxv6jMDQkNEDG/qMwNCQ1QBj7j8LQkBRAdAK4npe3K8AzMzMzMzM0QGZmZmZmZjRAMzMzMzMzNUCamZmZmZnpv2ZmZmZmZiZAMzMzMzMzNkAzMzMzM7M2QJqZmZmZmSnAmpmZmZmZK8DG/qMwNCQ0QBj7j8LQkBRAxv6jMDSkNkB0Ariel7crwAAAAAAAADRAAAAAAAAANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAAAAAAqwAAAAAAAACzAOgFcz8vbM0CM/UdhaEgswM3MzMzMzDNAzczMzMzMNEAzMzMzMzMTQDMzMzMzM/O/mpmZmZmZJUDNzMzMzMw1QGZmZmZmZirAZmZmZmZmLMA6AVzPy9szQIz9R2FoSCzAAAAAAAAANEAzMzMzMzM0QAAAAAAAADVAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAACANkAAAAAAAAAqwAAAAAAAACvAAAAAAAAALMAAAAIiAwkCAQIQAhgCJgIsAwECDgIUAwEFAhYCGgIIAxgCHAIfAzYCHgMSAgMDGgIgAgIDIgIGAx4CIAIGAgICEwMGAhUDGAIKAgICDwIZAwIFAhsCHwIRAxMCFwIRAgwDFwIEAx8CEQMTAhcCGQIIAgoCEAMMAwwDBQIMAhQCCwYDKwMCBQgCAwMDGAIMAyADHQUCHAIeAgoCBQMkAhYDFAUEDQIXAxIFAgsFEQ8=",
+      "Norder11/Dir260000/Npix263900.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAACgAAAAwAAAAWAAAAEABAABpAAAAAAAAALiCOkHcBgQAAAAAAPH/FEgtKYa8I+sz4kHeqaoCNrcCHOn5VldRU/3uD/xwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8BCgAAAAMAAAABAAAABAAAAAIAAAAIAAAAAQAAAAkAAAACAAAADQAAAAEAAAAOAAAAAgAAABIAAAABAAAAEwAAAAIAAAAXAAAAAQAAABgAAAACAAAAAAAAAAAANEAzMzMzMzM0QAAAAAAAADVAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QMb+ozA0JDRA+THXY2dXNEDG/qMwNCQ1QBj7j8LQkBRAxv6jMDSkNUA+J4DreXnrv4z9R2FoSCZAxv6jMDQkNkAzMzMzMzM0QGZmZmZmZjRAMzMzMzMzNUDNzMzMzMwUQDMzMzMzszVAmpmZmZmZ6b9mZmZmZmYmQDMzMzMzMzZAxv6jMDQkNED5MddjZ1c0QMb+ozA0JDVAGPuPwtCQFEDG/qMwNKQ1QD0ngOt5eeu/jP1HYWhIJkDG/qMwNCQ2QAAAAAAAADRAMzMzMzMzNEAAAAAAAAA1QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAIQAwECEAMBAhADAQIQAwEFAhICAgMUAgQDFgIGAg8CEwIDAxECAQYCDwMCAxQCBAMWAxAFAgYCDwITAgMDEQIBBgUGAAYFEAMGAhADBgIQAwYCEAMGBQIUAgQCDwMEAg8DBAIPAwQ=",
+      "Norder11/Dir260000/Npix263901.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAACgAAAAwAAAAWAAAAEABAABpAAAAAAAAALiCOkHdBgQAAAAAAN4S34HWvOtmaT+KRhxDgr+BeNCrn2MAxqo3bvLHzYR+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8BCgAAAAAAAAACAAAAAQAAAAEAAAAFAAAAAgAAAAYAAAABAAAACgAAAAIAAAALAAAAAQAAAA8AAAACAAAAEAAAAAEAAAAUAAAAAgAAABUAAAABAAAAAAAAAAAA8L8AAAAAAAAmQAAAAAAAADZAAAAAAAAAHMAAAAAAAIA2QAAAAAAAACrAAAAAAAAAK8AAAAAAAAAswD4ngOt5eeu/jP1HYWhIJkDG/qMwNCQ2QOgEcD0vbxvAxv6jMDSkNkB0Ariel7cpwHQCuJ6XtyrAdAK4npe3K8CamZmZmZnpv2ZmZmZmZiZAMzMzMzMzNkAzMzMzMzMbwDMzMzMzszZAmpmZmZmZKcCamZmZmZkqwJqZmZmZmSvAPSeA63l567+M/UdhaEgmQMb+ozA0JDZA6ARwPS9vG8DG/qMwNKQ2QHQCuJ6XtynAdAK4npe3KsB0Ariel7crwAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAACANkAAAAAAAAAqwAAAAAAAACvAAAAAAAAALMAAAgQQAwMCEAMDAhADAwIQAwMFAgoCBQIPAwUCDwMFAg8DBQAABhADBQIQAwUCEAMFAhADBQUCFAIEAxICAgMSAgICDwIRAgEDEwIDBgIPAwQDEgICAxIDEAUCAgIPAhECAQMTAgMGBQI=",
+      "Norder11/Dir260000/Npix263902.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAACgAAAAwAAAAWAAAAEABAABpAAAAAAAAALiCOkHeBgQAAAAAACsbZzkL4DbhphdrpA5SJ2+mZCAynKGRCxCqRI8oLbNwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8BCgAAAAMAAAABAAAABAAAAAIAAAAIAAAAAQAAAAkAAAACAAAADQAAAAEAAAAOAAAAAgAAABIAAAABAAAAEwAAAAIAAAAXAAAAAQAAABgAAAACAAAAAAAAAAAANEAzMzMzMzM0QAAAAAAAADVAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QDoBXM/L2zNAbTSPAv8ONEA6AVzPy9s0QOgEcD0vbxNAOgFcz8tbNUBh7D8KQ0Pyv3QCuJ6XtyVAOgFcz8vbNUDNzMzMzMwzQAAAAAAAADRAzczMzMzMNEAzMzMzMzMTQM3MzMzMTDVAMzMzMzMz87+amZmZmZklQM3MzMzMzDVAOgFcz8vbM0BtNI8C/w40QDoBXM/L2zRA6ARwPS9vE0A6AVzPy1s1QGHsPwpDQ/K/dAK4npe3JUA6AVzPy9s1QAAAAAAAADRAMzMzMzMzNEAAAAAAAAA1QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAIQAwECEAMBAhADAQIQAwEFAhICAgMUAgQDFgIGAg8CEwIDAxECAQYCDwMCAxQCBAMWAxAFAgYCDwITAgMDEQIBBgUGAAYFEAMGAhADBgIQAwYCEAMGBQIUAgQCDwMEAg8DBAIPAwQ=",
+      "Norder11/Dir260000/Npix263903.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAACgAAAAwAAAAWAAAAEABAABpAAAAAAAAALiCOkHfBgQAAAAAAOMUYinW9kXTapKVjXeQy58Rvxy2asPMeNozflAxeHJeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8BCgAAAAAAAAACAAAAAQAAAAEAAAAFAAAAAgAAAAYAAAABAAAACgAAAAIAAAALAAAAAQAAAA8AAAACAAAAEAAAAAEAAAAUAAAAAgAAABUAAAABAAAAAAAAAAAA8L8AAAAAAAAmQAAAAAAAADZAAAAAAAAAHMAAAAAAAIA2QAAAAAAAACrAAAAAAAAAK8AAAAAAAAAswGHsPwpDQ/K/dAK4npe3JUA6AVzPy9s1QBj7j8LQkBzAOgFcz8tbNkCM/UdhaEgqwIz9R2FoSCvAjP1HYWhILMAzMzMzMzPzv5qZmZmZmSVAzczMzMzMNUDNzMzMzMwcwM3MzMzMTDZAZmZmZmZmKsBmZmZmZmYrwGZmZmZmZizAYew/CkND8r90Ariel7clQDoBXM/L2zVAGPuPwtCQHMA6AVzPy1s2QIz9R2FoSCrAjP1HYWhIK8CM/UdhaEgswAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAACANkAAAAAAAAAqwAAAAAAAACvAAAAAAAAALMAAAgQQAwMCEAMDAhADAwIQAwMFAgoCBQIPAwUCDwMFAg8DBQAABhADBQIQAwUCEAMFAhADBQUCFAIEAxICAgMSAgICDwIRAgEDEwIDBgIPAwQDEgICAxIDEAUCAgIPAhECAQMTAgMGBQI="
+    }
+  },
+  "neighbor": {
+    "checkpoint": "runtime-checkpoints/Norder10/Dir60000/Npix65981.json",
+    "index": {
+      "schema": "MHRHP-G3-MULTIHIT-FAMILY-CHECKPOINT-v1",
+      "status": "LOCAL_FAMILY_COMPLETE__NOT_GLOBAL_OR_SCIENCE_CERTIFIED",
+      "order": 10,
+      "ipix": 65981,
+      "packing": "dyadic-v3",
+      "runtimeProfile": "F15_V3_RUNTIME",
+      "sourceKind": "SYNTHETIC",
+      "bodyCenterXYZ": [
+        0,
+        0,
+        0
+      ],
+      "referenceRadiusMeters": 1737400,
+      "featureOriginWorldXYZ": null,
+      "assets": {
+        "surface": {
+          "file": "Norder10/Dir60000/Npix65981.mhrhp",
+          "bytes": 1130,
+          "sha256": "1ccac01b37ec662780cf9b98e6b70ca01b7255b3fddd7ef0059de3db7e2f23da"
+        }
+      },
+      "tiles": [
+        {
+          "order": 10,
+          "ipix": 65981,
+          "encoding": "MHR15B01",
+          "file": "Norder10/Dir60000/Npix65981.mhrhp",
+          "bytes": 1130,
+          "sha256": "1ccac01b37ec662780cf9b98e6b70ca01b7255b3fddd7ef0059de3db7e2f23da",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": [],
+          "runtime": {
+            "schema": "MHRHP-F15-RUNTIME-v1",
+            "coordinateFrame": "BODY_FIXED_XYZ",
+            "tile": {
+              "order": 10,
+              "ipix": 65981
+            },
+            "gridSize": 5,
+            "leafOrder": 11,
+            "referenceRadiusMeters": 1737400,
+            "bodyCenterXYZ": [
+              0,
+              0,
+              0
+            ],
+            "patch": null,
+            "connection": "NONE",
+            "featureFormat": null,
+            "featureOriginWorldXYZ": null,
+            "surfaceSha256": "1ccac01b37ec662780cf9b98e6b70ca01b7255b3fddd7ef0059de3db7e2f23da",
+            "featureSha256": null
+          }
+        },
+        {
+          "order": 11,
+          "ipix": 263924,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263924.mhrhp",
+          "bytes": 641,
+          "sha256": "edfc270fc261bf8f722f2f7ec048fa12b86ca36fc6eab6f7a6888066f8f671ad",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": []
+        },
+        {
+          "order": 11,
+          "ipix": 263925,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263925.mhrhp",
+          "bytes": 641,
+          "sha256": "5b10d0be07f189cdf7a3fdaaf3873bac3b193c7410cb0752c1e80ee2c68bac90",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": []
+        },
+        {
+          "order": 11,
+          "ipix": 263926,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263926.mhrhp",
+          "bytes": 641,
+          "sha256": "54f89595254ed4e354b257bdd4495794e8c821429417e8397b2cb3fe6bcc538a",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": []
+        },
+        {
+          "order": 11,
+          "ipix": 263927,
+          "encoding": "MHR15B01",
+          "file": "Norder11/Dir260000/Npix263927.mhrhp",
+          "bytes": 641,
+          "sha256": "b60cb380247caf07a02c73be9c47a8026d2839ad20778703efbf8d7af7c82759",
+          "sourceKind": "SYNTHETIC",
+          "patchEdges": []
+        }
+      ]
+    },
+    "files": {
+      "Norder10/Dir60000/Npix65981.mhrhp": "TUhSMTVCMDEDAAAAAAAAAAoAAAAFAAAAMAAAAD4AAABSAAAATAEAAPABAACuAAAAAAAAALiCOkG9AQEAAAAAAK/JrP1OSIjg+v4V2DHnGsnpxDlystIjWRtZZX79sDumAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALAAAAMAAAAP///wEFAAAAAgAAAAIAAAAHAAAAAgAAAAwAAAACAAAAEQAAAAIAAAAWAAAAAgAAAAEAAAAAAAAAAQAAAAMAAAAAAAAAAgAAAAUAAAAAAAAAAgAAAAcAAAAAAAAAAQAAAAAAAAABAAAAAQAAAAIAAAABAAAAAQAAAAMAAAABAAAAAQAAAAgAAAABAAAAAQAAAAEAAAACAAAAAQAAAAUAAAACAAAAAQAAAAAAAAADAAAAAQAAAAMAAAADAAAAAQAAAAUAAAADAAAAAQAAAAgAAAADAAAAAQAAAAAAAAAFAAAAAQAAAAgAAAAFAAAAAQAAAAMAAAAGAAAAAQAAAAAAAAAHAAAAAQAAAAgAAAAHAAAAAQAAAAEAAAAIAAAAAQAAAAMAAAAIAAAAAgAAAAUAAAAIAAAAAgAAAAcAAAAIAAAAAQAAAAAAAAAAADRAMzMzMzMzNEAAAAAAAAA1QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAAAAAAcwAAAAAAAgDZAAAAAAAAAKsAAAAAAAAArwAAAAAAAACzAxv6jMDQkNEDG/qMwNCQ1QBj7j8LQkBRAdAK4npe3K8AzMzMzMzM0QGZmZmZmZjRAMzMzMzMzNUCamZmZmZnpv2ZmZmZmZiZAMzMzMzMzNkAzMzMzM7M2QJqZmZmZmSnAmpmZmZmZK8DG/qMwNCQ0QBj7j8LQkBRAxv6jMDSkNkB0Ariel7crwAAAAAAAADRAAAAAAAAANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAAAAAAqwAAAAAAAACzAOgFcz8vbM0CM/UdhaEgswM3MzMzMzDNAzczMzMzMNEAzMzMzMzMTQDMzMzMzM/O/mpmZmZmZJUDNzMzMzMw1QGZmZmZmZirAZmZmZmZmLMA6AVzPy9szQIz9R2FoSCzAAAAAAAAANEAzMzMzMzM0QAAAAAAAADVAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAACANkAAAAAAAAAqwAAAAAAAACvAAAAAAAAALMAAAAIiAwkCAQIQAhgCJgIsAwECDgIUAwEFAhYCGgIIAxgCHAIfAzYCHgMSAgMDGgIgAgIDIgIGAx4CIAIGAgICEwMGAhUDGAIKAgICDwIZAwIFAhsCHwIRAxMCFwIRAgwDFwIEAx8CEQMTAhcCGQIIAgoCEAMMAwwDBQIMAhQCCwYDKwMCBQgCAwMDGAIMAyADHQUCHAIeAgoCBQMkAhYDFAUEDQIXAxIFAgsFEQ8=",
+      "Norder11/Dir260000/Npix263924.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAACgAAAAwAAAAWAAAAEABAABpAAAAAAAAALiCOkH0BgQAAAAAAPH/FEgtKYa8I+sz4kHeqaoCNrcCHOn5VldRU/3uD/xwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8BCgAAAAMAAAABAAAABAAAAAIAAAAIAAAAAQAAAAkAAAACAAAADQAAAAEAAAAOAAAAAgAAABIAAAABAAAAEwAAAAIAAAAXAAAAAQAAABgAAAACAAAAAAAAAAAANEAzMzMzMzM0QAAAAAAAADVAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QMb+ozA0JDRA+THXY2dXNEDG/qMwNCQ1QBj7j8LQkBRAxv6jMDSkNUA+J4DreXnrv4z9R2FoSCZAxv6jMDQkNkAzMzMzMzM0QGZmZmZmZjRAMzMzMzMzNUDNzMzMzMwUQDMzMzMzszVAmpmZmZmZ6b9mZmZmZmYmQDMzMzMzMzZAxv6jMDQkNED5MddjZ1c0QMb+ozA0JDVAGPuPwtCQFEDG/qMwNKQ1QD0ngOt5eeu/jP1HYWhIJkDG/qMwNCQ2QAAAAAAAADRAMzMzMzMzNEAAAAAAAAA1QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAIQAwECEAMBAhADAQIQAwEFAhICAgMUAgQDFgIGAg8CEwIDAxECAQYCDwMCAxQCBAMWAxAFAgYCDwITAgMDEQIBBgUGAAYFEAMGAhADBgIQAwYCEAMGBQIUAgQCDwMEAg8DBAIPAwQ=",
+      "Norder11/Dir260000/Npix263925.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAACgAAAAwAAAAWAAAAEABAABpAAAAAAAAALiCOkH1BgQAAAAAAN4S34HWvOtmaT+KRhxDgr+BeNCrn2MAxqo3bvLHzYR+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8BCgAAAAAAAAACAAAAAQAAAAEAAAAFAAAAAgAAAAYAAAABAAAACgAAAAIAAAALAAAAAQAAAA8AAAACAAAAEAAAAAEAAAAUAAAAAgAAABUAAAABAAAAAAAAAAAA8L8AAAAAAAAmQAAAAAAAADZAAAAAAAAAHMAAAAAAAIA2QAAAAAAAACrAAAAAAAAAK8AAAAAAAAAswD4ngOt5eeu/jP1HYWhIJkDG/qMwNCQ2QOgEcD0vbxvAxv6jMDSkNkB0Ariel7cpwHQCuJ6XtyrAdAK4npe3K8CamZmZmZnpv2ZmZmZmZiZAMzMzMzMzNkAzMzMzMzMbwDMzMzMzszZAmpmZmZmZKcCamZmZmZkqwJqZmZmZmSvAPSeA63l567+M/UdhaEgmQMb+ozA0JDZA6ARwPS9vG8DG/qMwNKQ2QHQCuJ6XtynAdAK4npe3KsB0Ariel7crwAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAACANkAAAAAAAAAqwAAAAAAAACvAAAAAAAAALMAAAgQQAwMCEAMDAhADAwIQAwMFAgoCBQIPAwUCDwMFAg8DBQAABhADBQIQAwUCEAMFAhADBQUCFAIEAxICAgMSAgICDwIRAgEDEwIDBgIPAwQDEgICAxIDEAUCAgIPAhECAQMTAgMGBQI=",
+      "Norder11/Dir260000/Npix263926.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAACgAAAAwAAAAWAAAAEABAABpAAAAAAAAALiCOkH2BgQAAAAAACsbZzkL4DbhphdrpA5SJ2+mZCAynKGRCxCqRI8oLbNwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8BCgAAAAMAAAABAAAABAAAAAIAAAAIAAAAAQAAAAkAAAACAAAADQAAAAEAAAAOAAAAAgAAABIAAAABAAAAEwAAAAIAAAAXAAAAAQAAABgAAAACAAAAAAAAAAAANEAzMzMzMzM0QAAAAAAAADVAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QDoBXM/L2zNAbTSPAv8ONEA6AVzPy9s0QOgEcD0vbxNAOgFcz8tbNUBh7D8KQ0Pyv3QCuJ6XtyVAOgFcz8vbNUDNzMzMzMwzQAAAAAAAADRAzczMzMzMNEAzMzMzMzMTQM3MzMzMTDVAMzMzMzMz87+amZmZmZklQM3MzMzMzDVAOgFcz8vbM0BtNI8C/w40QDoBXM/L2zRA6ARwPS9vE0A6AVzPy1s1QGHsPwpDQ/K/dAK4npe3JUA6AVzPy9s1QAAAAAAAADRAMzMzMzMzNEAAAAAAAAA1QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAIQAwECEAMBAhADAQIQAwEFAhICAgMUAgQDFgIGAg8CEwIDAxECAQYCDwMCAxQCBAMWAxAFAgYCDwITAgMDEQIBBgUGAAYFEAMGAhADBgIQAwYCEAMGBQIUAgQCDwMEAg8DBAIPAwQ=",
+      "Norder11/Dir260000/Npix263927.mhrhp": "TUhSMTVCMDECAAAAAAAAAAsAAAAFAAAAGQAAACgAAAAwAAAAWAAAAEABAABpAAAAAAAAALiCOkH3BgQAAAAAAOMUYinW9kXTapKVjXeQy58Rvxy2asPMeNozflAxeHJeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8BCgAAAAAAAAACAAAAAQAAAAEAAAAFAAAAAgAAAAYAAAABAAAACgAAAAIAAAALAAAAAQAAAA8AAAACAAAAEAAAAAEAAAAUAAAAAgAAABUAAAABAAAAAAAAAAAA8L8AAAAAAAAmQAAAAAAAADZAAAAAAAAAHMAAAAAAAIA2QAAAAAAAACrAAAAAAAAAK8AAAAAAAAAswGHsPwpDQ/K/dAK4npe3JUA6AVzPy9s1QBj7j8LQkBzAOgFcz8tbNkCM/UdhaEgqwIz9R2FoSCvAjP1HYWhILMAzMzMzMzPzv5qZmZmZmSVAzczMzMzMNUDNzMzMzMwcwM3MzMzMTDZAZmZmZmZmKsBmZmZmZmYrwGZmZmZmZizAYew/CkND8r90Ariel7clQDoBXM/L2zVAGPuPwtCQHMA6AVzPy1s2QIz9R2FoSCrAjP1HYWhIK8CM/UdhaEgswAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAACANkAAAAAAAAAqwAAAAAAAACvAAAAAAAAALMAAAgQQAwMCEAMDAhADAwIQAwMFAgoCBQIPAwUCDwMFAg8DBQAABhADBQIQAwUCEAMFAhADBQUCFAIEAxICAgMSAgICDwIRAgEDEwIDBgIPAwQDEgICAxIDEAUCAgIPAhECAQMTAgMGBQI="
+    }
+  },
+  "recursive": {
+    "indices": {
+      "runtime-checkpoints/Norder10/Dir60000/Npix65975.json": {
+        "schema": "MHRHP-G3-MULTIHIT-FAMILY-CHECKPOINT-v1",
+        "status": "LOCAL_FAMILY_COMPLETE__NOT_GLOBAL_OR_SCIENCE_CERTIFIED",
+        "order": 10,
+        "ipix": 65975,
+        "packing": "dyadic-v3",
+        "runtimeProfile": "F15_V3_RUNTIME",
+        "sourceKind": "SYNTHETIC",
+        "bodyCenterXYZ": [
+          0,
+          0,
+          0
+        ],
+        "referenceRadiusMeters": 1737400,
+        "featureOriginWorldXYZ": null,
+        "assets": {
+          "surface": {
+            "file": "Norder10/Dir60000/Npix65975.mhrhp",
+            "bytes": 1011,
+            "sha256": "71b69d1b7f24e7f12314342e2f2afc734f148baa1b97d250778961b368c4b4e6"
+          }
+        },
+        "tiles": [
+          {
+            "order": 10,
+            "ipix": 65975,
+            "encoding": "MHR15B01",
+            "file": "Norder10/Dir60000/Npix65975.mhrhp",
+            "bytes": 1011,
+            "sha256": "71b69d1b7f24e7f12314342e2f2afc734f148baa1b97d250778961b368c4b4e6",
+            "sourceKind": "SYNTHETIC",
+            "patchEdges": [],
+            "runtime": {
+              "schema": "MHRHP-F15-RUNTIME-v1",
+              "coordinateFrame": "BODY_FIXED_XYZ",
+              "tile": {
+                "order": 10,
+                "ipix": 65975
+              },
+              "gridSize": 3,
+              "leafOrder": 12,
+              "referenceRadiusMeters": 1737400,
+              "bodyCenterXYZ": [
+                0,
+                0,
+                0
+              ],
+              "patch": null,
+              "connection": "NONE",
+              "featureFormat": null,
+              "featureOriginWorldXYZ": null,
+              "surfaceSha256": "71b69d1b7f24e7f12314342e2f2afc734f148baa1b97d250778961b368c4b4e6",
+              "featureSha256": null
+            }
+          },
+          {
+            "order": 11,
+            "ipix": 263900,
+            "encoding": "MHR15B01",
+            "file": "Norder11/Dir260000/Npix263900.mhrhp",
+            "bytes": 577,
+            "sha256": "648fe4f687d8e4d2ef58afe721e6d9eb7a7f86b7ebe31466528b0e007d0f61ba",
+            "sourceKind": "SYNTHETIC",
+            "patchEdges": [],
+            "runtime": {
+              "schema": "MHRHP-F15-RUNTIME-v1",
+              "coordinateFrame": "BODY_FIXED_XYZ",
+              "tile": {
+                "order": 11,
+                "ipix": 263900
+              },
+              "gridSize": 3,
+              "leafOrder": 12,
+              "referenceRadiusMeters": 1737400,
+              "bodyCenterXYZ": [
+                0,
+                0,
+                0
+              ],
+              "patch": null,
+              "connection": "NONE",
+              "featureFormat": null,
+              "featureOriginWorldXYZ": null,
+              "surfaceSha256": "648fe4f687d8e4d2ef58afe721e6d9eb7a7f86b7ebe31466528b0e007d0f61ba",
+              "featureSha256": null
+            }
+          },
+          {
+            "order": 11,
+            "ipix": 263901,
+            "encoding": "MHR15B01",
+            "file": "Norder11/Dir260000/Npix263901.mhrhp",
+            "bytes": 577,
+            "sha256": "6afb5b4e7314f9998a466981ac98c7aee594b4d695f789eccfd180344445a5b9",
+            "sourceKind": "SYNTHETIC",
+            "patchEdges": [],
+            "runtime": {
+              "schema": "MHRHP-F15-RUNTIME-v1",
+              "coordinateFrame": "BODY_FIXED_XYZ",
+              "tile": {
+                "order": 11,
+                "ipix": 263901
+              },
+              "gridSize": 3,
+              "leafOrder": 12,
+              "referenceRadiusMeters": 1737400,
+              "bodyCenterXYZ": [
+                0,
+                0,
+                0
+              ],
+              "patch": null,
+              "connection": "NONE",
+              "featureFormat": null,
+              "featureOriginWorldXYZ": null,
+              "surfaceSha256": "6afb5b4e7314f9998a466981ac98c7aee594b4d695f789eccfd180344445a5b9",
+              "featureSha256": null
+            }
+          },
+          {
+            "order": 11,
+            "ipix": 263902,
+            "encoding": "MHR15B01",
+            "file": "Norder11/Dir260000/Npix263902.mhrhp",
+            "bytes": 577,
+            "sha256": "9121eae42225d2c6038bad3b4f37c1ebe7bc99c1f4b51e08dedf886f06ced8bb",
+            "sourceKind": "SYNTHETIC",
+            "patchEdges": [],
+            "runtime": {
+              "schema": "MHRHP-F15-RUNTIME-v1",
+              "coordinateFrame": "BODY_FIXED_XYZ",
+              "tile": {
+                "order": 11,
+                "ipix": 263902
+              },
+              "gridSize": 3,
+              "leafOrder": 12,
+              "referenceRadiusMeters": 1737400,
+              "bodyCenterXYZ": [
+                0,
+                0,
+                0
+              ],
+              "patch": null,
+              "connection": "NONE",
+              "featureFormat": null,
+              "featureOriginWorldXYZ": null,
+              "surfaceSha256": "9121eae42225d2c6038bad3b4f37c1ebe7bc99c1f4b51e08dedf886f06ced8bb",
+              "featureSha256": null
+            }
+          },
+          {
+            "order": 11,
+            "ipix": 263903,
+            "encoding": "MHR15B01",
+            "file": "Norder11/Dir260000/Npix263903.mhrhp",
+            "bytes": 577,
+            "sha256": "b7968926353d7c3febe183bb5fae26d0a3152b31557026cb1347e7b00e4251ed",
+            "sourceKind": "SYNTHETIC",
+            "patchEdges": [],
+            "runtime": {
+              "schema": "MHRHP-F15-RUNTIME-v1",
+              "coordinateFrame": "BODY_FIXED_XYZ",
+              "tile": {
+                "order": 11,
+                "ipix": 263903
+              },
+              "gridSize": 3,
+              "leafOrder": 12,
+              "referenceRadiusMeters": 1737400,
+              "bodyCenterXYZ": [
+                0,
+                0,
+                0
+              ],
+              "patch": null,
+              "connection": "NONE",
+              "featureFormat": null,
+              "featureOriginWorldXYZ": null,
+              "surfaceSha256": "b7968926353d7c3febe183bb5fae26d0a3152b31557026cb1347e7b00e4251ed",
+              "featureSha256": null
+            }
+          }
+        ]
+      },
+      "runtime-checkpoints/Norder11/Dir260000/Npix263900.json": {
+        "schema": "MHRHP-G3-MULTIHIT-FAMILY-CHECKPOINT-v1",
+        "status": "LOCAL_FAMILY_COMPLETE__NOT_GLOBAL_OR_SCIENCE_CERTIFIED",
+        "order": 11,
+        "ipix": 263900,
+        "packing": "dyadic-v3",
+        "runtimeProfile": "F15_V3_RUNTIME",
+        "sourceKind": "SYNTHETIC",
+        "bodyCenterXYZ": [
+          0,
+          0,
+          0
+        ],
+        "referenceRadiusMeters": 1737400,
+        "featureOriginWorldXYZ": null,
+        "assets": {
+          "surface": {
+            "file": "Norder11/Dir260000/Npix263900.mhrhp",
+            "bytes": 577,
+            "sha256": "648fe4f687d8e4d2ef58afe721e6d9eb7a7f86b7ebe31466528b0e007d0f61ba"
+          }
+        },
+        "tiles": [
+          {
+            "order": 11,
+            "ipix": 263900,
+            "encoding": "MHR15B01",
+            "file": "Norder11/Dir260000/Npix263900.mhrhp",
+            "bytes": 577,
+            "sha256": "648fe4f687d8e4d2ef58afe721e6d9eb7a7f86b7ebe31466528b0e007d0f61ba",
+            "sourceKind": "SYNTHETIC",
+            "patchEdges": [],
+            "runtime": {
+              "schema": "MHRHP-F15-RUNTIME-v1",
+              "coordinateFrame": "BODY_FIXED_XYZ",
+              "tile": {
+                "order": 11,
+                "ipix": 263900
+              },
+              "gridSize": 3,
+              "leafOrder": 12,
+              "referenceRadiusMeters": 1737400,
+              "bodyCenterXYZ": [
+                0,
+                0,
+                0
+              ],
+              "patch": null,
+              "connection": "NONE",
+              "featureFormat": null,
+              "featureOriginWorldXYZ": null,
+              "surfaceSha256": "648fe4f687d8e4d2ef58afe721e6d9eb7a7f86b7ebe31466528b0e007d0f61ba",
+              "featureSha256": null
+            }
+          },
+          {
+            "order": 12,
+            "ipix": 1055600,
+            "encoding": "MHR15B01",
+            "file": "Norder12/Dir1050000/Npix1055600.mhrhp",
+            "bytes": 225,
+            "sha256": "9f39cc9f84e5996ae694a96709027d6d417e124fac37f5c934c3f482d722eb3c",
+            "sourceKind": "SYNTHETIC",
+            "patchEdges": []
+          },
+          {
+            "order": 12,
+            "ipix": 1055601,
+            "encoding": "MHR15B01",
+            "file": "Norder12/Dir1050000/Npix1055601.mhrhp",
+            "bytes": 364,
+            "sha256": "26ad857cbba5517c922e1abcc70c9bdfe96298cb22e4ce5407c3a70af1360089",
+            "sourceKind": "SYNTHETIC",
+            "patchEdges": []
+          },
+          {
+            "order": 12,
+            "ipix": 1055602,
+            "encoding": "MHR15B01",
+            "file": "Norder12/Dir1050000/Npix1055602.mhrhp",
+            "bytes": 225,
+            "sha256": "d9230c1cca7def205f8733f7cb44221eedd49ee787e057bea5cd5ca437b6d987",
+            "sourceKind": "SYNTHETIC",
+            "patchEdges": []
+          },
+          {
+            "order": 12,
+            "ipix": 1055603,
+            "encoding": "MHR15B01",
+            "file": "Norder12/Dir1050000/Npix1055603.mhrhp",
+            "bytes": 364,
+            "sha256": "8384b0cef5aad93161cd552446c0b5ae4ac25a63050fbc095c606050c527265f",
+            "sourceKind": "SYNTHETIC",
+            "patchEdges": []
+          }
+        ]
+      }
+    },
+    "files": {
+      "Norder10/Dir60000/Npix65975.mhrhp": "TUhSMTVCMDEDAAAAAAAAAAoAAAADAAAAJgAAADAAAAA2AAAAggEAAIABAABxAAAAAAAAALiCOkG3AQEAAAAAALX8Hf7I2uD9ZQTfkwj+BK+E93OKIuTouR1b57LfVODMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAHgAAAP8BAwAAAAEAAAACAAAABAAAAAIAAAAHAAAAAgAAAAEAAAAAAAAAAQAAAAIAAAAAAAAAAQAAAAMAAAAAAAAAAgAAAAUAAAAAAAAAAgAAAAYAAAAAAAAAAQAAAAcAAAAAAAAAAQAAAAAAAAABAAAAAQAAAAgAAAABAAAAAQAAAAAAAAACAAAAAQAAAAMAAAACAAAAAQAAAAUAAAACAAAAAQAAAAYAAAACAAAAAQAAAAgAAAACAAAAAQAAAAAAAAADAAAAAQAAAAgAAAADAAAAAQAAAAAAAAAFAAAAAQAAAAgAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAMAAAAGAAAAAQAAAAYAAAAGAAAAAQAAAAgAAAAGAAAAAQAAAAAAAAAHAAAAAQAAAAgAAAAHAAAAAQAAAAEAAAAIAAAAAQAAAAIAAAAIAAAAAQAAAAMAAAAIAAAAAgAAAAUAAAAIAAAAAgAAAAYAAAAIAAAAAQAAAAcAAAAIAAAAAQAAAAAAAAAAADRAMzMzMzMzNEAAAAAAAAA1QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAAAAAAcwAAAAAAAgDZAAAAAAAAAKsAAAAAAAAArwAAAAAAAACzAxv6jMDQkNEB0Ariel7crwDMzMzMzMzRAzczMzMzMFEAzMzMzM7M2QJqZmZmZmSnAmpmZmZmZK8DG/qMwNCQ0QHQCuJ6XtyvAAAAAAAAANEAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAAAAAAswDoBXM/L2zNAjP1HYWhILMDNzMzMzMwzQDMzMzMzMxNAZmZmZmZmKsBmZmZmZmYswDoBXM/L2zNAjP1HYWhILMAAAAAAAAA0QDMzMzMzMzRAAAAAAAAANUAAAAAAAAAUQAAAAAAAgDVAAAAAAAAA8L8AAAAAAAAmQAAAAAAAADZAAAAAAAAAHMAAAAAAAIA2QAAAAAAAACrAAAAAAAAAK8AAAAAAAAAswAAAAiADBwIDAgYCEAMFAgQCCAIQAhYDAQUCGAIcAiICJgIPAzACDgMcAgwDFAICAxgCHAIeAiACBgICAgUCGQMQAgYCAgIHAg0DAgUCDwITAhkCAwMZAhMCEAMdAg0DEwIZAh0CHwUHHAIOAxACCQIN",
+      "Norder11/Dir260000/Npix263900.mhrhp": "TUhSMTVCMDEDAAAAAAAAAAsAAAADAAAAEgAAAB4AAAAcAAAAkgAAAPAAAAA/AAAAAAAAALiCOkHcBgQAAAAAANa5n0ZO74mZi+2y9ne4DdQheEcp64l7UZiaV/Tvs7z2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAHgAAAP8BAwAAAAIAAAACAAAABQAAAAIAAAAIAAAAAgAAAAEAAAAAAAAAAQAAAAMAAAAAAAAAAgAAAAAAAAABAAAAAQAAAAQAAAABAAAAAwAAAAMAAAACAAAAAQAAAAAAAAADAAAAAQAAAAQAAAADAAAAAwAAAAEAAAAEAAAAAQAAAAMAAAAEAAAAAgAAAAAAAAAAADRAMzMzMzMzNEAAAAAAAAA1QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkDG/qMwNCQ0QD4ngOt5eeu/jP1HYWhIJkDG/qMwNCQ2QDMzMzMzMzRAMzMzMzMzNUDNzMzMzMwUQJqZmZmZmem/ZmZmZmZmJkAzMzMzMzM2QMb+ozA0JDRAPSeA63l567+M/UdhaEgmQMb+ozA0JDZAAAAAAAAANEAzMzMzMzM0QAAAAAAAADVAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAhgDCQIBAgoCFAMBBQIWAhoCIAIQAggCAwIRAwYFAhUCFwAGBRYDBwIEAgwCFgMGBQIaAgoCAgIJAhUDBA==",
+      "Norder11/Dir260000/Npix263901.mhrhp": "TUhSMTVCMDEDAAAAAAAAAAsAAAADAAAAEgAAAB4AAAAcAAAAkgAAAPAAAAA/AAAAAAAAALiCOkHdBgQAAAAAAK9Gu5C9v/hdNHR/u794iKw2mUB1SR6k/0iL9z8X+I0YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAHgAAAP8BAwAAAAAAAAACAAAAAwAAAAIAAAAGAAAAAgAAAAEAAAAAAAAAAgAAAAMAAAAAAAAAAQAAAAAAAAABAAAAAwAAAAQAAAABAAAAAQAAAAEAAAACAAAAAQAAAAAAAAADAAAAAwAAAAQAAAADAAAAAQAAAAEAAAAEAAAAAgAAAAMAAAAEAAAAAQAAAAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAACANkAAAAAAAAAqwAAAAAAAACvAAAAAAAAALMA+J4DreXnrv4z9R2FoSCZAxv6jMDQkNkB0Ariel7crwJqZmZmZmem/ZmZmZmZmJkAzMzMzMzM2QDMzMzMzszZAmpmZmZmZKcCamZmZmZkrwD0ngOt5eeu/jP1HYWhIJkDG/qMwNCQ2QHQCuJ6XtyvAAAAAAAAA8L8AAAAAAAAmQAAAAAAAADZAAAAAAAAAHMAAAAAAAIA2QAAAAAAAACrAAAAAAAAAK8AAAAAAAAAswAACBBYDCQIBAgoCFgMDBQIQAggCAwILAhUDBQAABhoDDwIHAgQCEgMFBQIWAhgCGgIKAgICCQITAwIFAhUCGQ==",
+      "Norder11/Dir260000/Npix263902.mhrhp": "TUhSMTVCMDEDAAAAAAAAAAsAAAADAAAAEgAAAB4AAAAcAAAAkgAAAPAAAAA/AAAAAAAAALiCOkHeBgQAAAAAAJsUeyAMee8NARQhnWO8h2fnrkANPQ7Koo4dkZZ/TFSuAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAHgAAAP8BAwAAAAIAAAACAAAABQAAAAIAAAAIAAAAAgAAAAEAAAAAAAAAAQAAAAMAAAAAAAAAAgAAAAAAAAABAAAAAQAAAAQAAAABAAAAAwAAAAMAAAACAAAAAQAAAAAAAAADAAAAAQAAAAQAAAADAAAAAwAAAAEAAAAEAAAAAQAAAAMAAAAEAAAAAgAAAAAAAAAAADRAMzMzMzMzNEAAAAAAAAA1QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkA6AVzPy9szQGHsPwpDQ/K/dAK4npe3JUA6AVzPy9s1QM3MzMzMzDNAzczMzMzMNEAzMzMzMzMTQDMzMzMzM/O/mpmZmZmZJUDNzMzMzMw1QDoBXM/L2zNAYew/CkND8r90Ariel7clQDoBXM/L2zVAAAAAAAAANEAzMzMzMzM0QAAAAAAAADVAAAAAAAAAFEAAAAAAAIA1QAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAhgDCQIBAgoCFAMBBQIWAhoCIAIQAggCAwIRAwYFAhUCFwAGBRYDBwIEAgwCFgMGBQIaAgoCAgIJAhUDBA==",
+      "Norder11/Dir260000/Npix263903.mhrhp": "TUhSMTVCMDEDAAAAAAAAAAsAAAADAAAAEgAAAB4AAAAcAAAAkgAAAPAAAAA/AAAAAAAAALiCOkHfBgQAAAAAAB+U/GXGQBQHN2THjcHHk9Gr7JrTDf4+FfMvehiHajFcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAHgAAAP8BAwAAAAAAAAACAAAAAwAAAAIAAAAGAAAAAgAAAAEAAAAAAAAAAgAAAAMAAAAAAAAAAQAAAAAAAAABAAAAAwAAAAQAAAABAAAAAQAAAAEAAAACAAAAAQAAAAAAAAADAAAAAwAAAAQAAAADAAAAAQAAAAEAAAAEAAAAAgAAAAMAAAAEAAAAAQAAAAAAAAAAAPC/AAAAAAAAJkAAAAAAAAA2QAAAAAAAABzAAAAAAACANkAAAAAAAAAqwAAAAAAAACvAAAAAAAAALMBh7D8KQ0Pyv3QCuJ6XtyVAOgFcz8vbNUCM/UdhaEgswDMzMzMzM/O/mpmZmZmZJUDNzMzMzMw1QM3MzMzMTDZAZmZmZmZmKsBmZmZmZmYswGHsPwpDQ/K/dAK4npe3JUA6AVzPy9s1QIz9R2FoSCzAAAAAAAAA8L8AAAAAAAAmQAAAAAAAADZAAAAAAAAAHMAAAAAAAIA2QAAAAAAAACrAAAAAAAAAK8AAAAAAAAAswAACBBYDCQIBAgoCFgMDBQIQAggCAwILAhUDBQAABhoDDwIHAgQCEgMFBQIWAhgCGgIKAgICCQITAwIFAhUCGQ==",
+      "Norder12/Dir1050000/Npix1055600.mhrhp": "TUhSMTVCMDECAAAAAAAAAAwAAAADAAAACQAAAAkAAAAIAAAABgAAAEgAAAATAAAAAAAAALiCOkFwGxAAAAAAAK/1PBliDwXGD1YC/uY2BmaHysWEzkHNDJvLovnDiMF7AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AQAAAAAAAAAAAAA0QDMzMzMzMzRAAAAAAAAANUDG/qMwNCQ0QPkx12NnVzRAxv6jMDQkNUAzMzMzMzM0QGZmZmZmZjRAMzMzMzMzNUAAAAIGAwECBgMBBQIIAgICBQMC",
+      "Norder12/Dir1050000/Npix1055601.mhrhp": "TUhSMTVCMDECAAAAAAAAAAwAAAADAAAACQAAABIAAAAQAAAANgAAAJAAAAAmAAAAAAAAALiCOkFxGxAAAAAAAN0guxs39kw7feV2tV/tT1L0pT7hb7QNcuox+7VGCXlzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AQYAAAABAAAAAQAAAAIAAAACAAAABAAAAAEAAAAFAAAAAgAAAAcAAAABAAAACAAAAAIAAAAAAAAAAAA1QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkDG/qMwNCQ1QBj7j8LQkBRAxv6jMDSkNUA+J4DreXnrv4z9R2FoSCZAxv6jMDQkNkAzMzMzMzM1QM3MzMzMzBRAMzMzMzOzNUCamZmZmZnpv2ZmZmZmZiZAMzMzMzMzNkAAAAQMAwMCDAMDBQISAgYCCwMGAAQFDAMGAgwDBgUCEAIEAgsDBA==",
+      "Norder12/Dir1050000/Npix1055602.mhrhp": "TUhSMTVCMDECAAAAAAAAAAwAAAADAAAACQAAAAkAAAAIAAAABgAAAEgAAAATAAAAAAAAALiCOkFyGxAAAAAAADrwqGXi88LFFqPodADdIIJC6wKiUZx4t7AjMTCG+IBHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AQAAAAAzMzMzMzM0QGZmZmZmZjRAMzMzMzMzNUDG/qMwNCQ0QPkx12NnVzRAxv6jMDQkNUAAAAAAAAA0QDMzMzMzMzRAAAAAAAAANUAAAAIGAwECBgMBBQIIAgICBQMC",
+      "Norder12/Dir1050000/Npix1055603.mhrhp": "TUhSMTVCMDECAAAAAAAAAAwAAAADAAAACQAAABIAAAAQAAAANgAAAJAAAAAmAAAAAAAAALiCOkFzGxAAAAAAAIQL7XWQMj9gwha6L06mGowVGxShVlIVpzjZVhzFkTRqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AQYAAAABAAAAAQAAAAIAAAACAAAABAAAAAEAAAAFAAAAAgAAAAcAAAABAAAACAAAAAIAAAAzMzMzMzM1QM3MzMzMzBRAMzMzMzOzNUCamZmZmZnpv2ZmZmZmZiZAMzMzMzMzNkDG/qMwNCQ1QBj7j8LQkBRAxv6jMDSkNUA9J4DreXnrv4z9R2FoSCZAxv6jMDQkNkAAAAAAAAA1QAAAAAAAABRAAAAAAACANUAAAAAAAADwvwAAAAAAACZAAAAAAAAANkAAAAQMAwMCDAMDBQISAgYCCwMGAAQFDAMGAgwDBgUCEAIEAgsDBA=="
+    }
+  }
+}
