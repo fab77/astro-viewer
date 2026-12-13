@@ -704,6 +704,14 @@ export class AstroViewer {
     return this.astroSphere.getMeshHiPSOrbitStats();
   }
 
+  setMeshHiPSVerticalExaggeration(factor: number): void {
+    this.astroSphere.setMeshHiPSVerticalExaggeration(factor);
+  }
+
+  getMeshHiPSVerticalExaggeration(): number {
+    return this.astroSphere.getMeshHiPSVerticalExaggeration();
+  }
+
   setMeshHiPSColor(color: [number, number, number, number]): void {
     this.astroSphere.setMeshHiPSColor(color);
   }

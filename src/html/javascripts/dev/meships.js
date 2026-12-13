@@ -66,11 +66,25 @@ function wireMeshOrbitControls() {
   const legacyReadouts = ["meshCenterCoords", "meshHoverCoords"].map(id => document.getElementById(id)?.parentElement).filter(Boolean);
   const hoverLabel = panel.querySelector('label[for="meshHoverCoords"]');
   if (hoverLabel) legacyReadouts.push(hoverLabel);
+  const display = document.getElementById("meshDisplayPanel");
+  const exaggerationControls = document.createElement("div");
+  exaggerationControls.className = "stack";
+  exaggerationControls.innerHTML = `
+    <label for="meshVerticalExaggeration">Vertical exaggeration: <output id="meshVerticalExaggerationValue">1×</output></label>
+    <input id="meshVerticalExaggeration" type="range" min="1" max="100" step="1" value="1" disabled>
+    <small>Display only · Surface inspection · 1× on return to Planetary</small>`;
+  display?.append(exaggerationControls);
+  const scale = exaggerationControls.querySelector("#meshVerticalExaggeration");
+  const scaleValue = exaggerationControls.querySelector("#meshVerticalExaggerationValue");
   const update = () => {
     const api = state.AstroAPI;
     const stats = api?.getMeshHiPSOrbitStats?.();
     const target = api?.getMeshHiPSOrbitTarget?.();
     mode.disabled = !api?.setMeshHiPSOrbitMode;
+    scale.disabled = !stats || !api?.setMeshHiPSVerticalExaggeration;
+    scale.max = String(stats?.maxVerticalExaggeration ?? 100);
+    scale.value = String(stats?.verticalExaggeration ?? 1);
+    scaleValue.textContent = `${stats?.verticalExaggeration ?? 1}×`;
     mode.value = stats ? "orbit" : "planetary";
     diagnostic.disabled = !!stats;
     details.hidden = !stats;
@@ -93,6 +107,7 @@ function wireMeshOrbitControls() {
     try { action(state.AstroAPI); } catch (error) { setStatus(String(error)); }
     update();
   };
+  scale.addEventListener("input", () => run(api => api.setMeshHiPSVerticalExaggeration(Number(scale.value))));
   mode.addEventListener("change", () => run(api => api.setMeshHiPSOrbitMode(mode.value === "orbit", diagnostic.checked)));
   pick.addEventListener("click", () => run(api => api.setMeshHiPSOrbitTargetSelection(!api.getMeshHiPSOrbitStats()?.selectingTarget)));
   controls.querySelector("#meshOrbitReset").addEventListener("click", () => run(api => api.setMeshHiPSOrbitOrientation(0,0)));

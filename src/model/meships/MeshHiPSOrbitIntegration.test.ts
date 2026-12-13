@@ -24,10 +24,12 @@ function subject() {
   const mesh = Object.create(MeshHiPS.prototype) as MeshHiPS;
   const internal = mesh as unknown as Record<string, unknown>;
   const frames: unknown[][] = [];
+  const factors: number[] = [];
   const root = { order:10, ipix:65975 };
   Object.assign(internal, {
     _descriptor: new MeshHiPSDescriptor({baseUrl:'/direct/',maxCachedTiles:384},properties),
     _disposed: false,
+    _shaderProgram: {setVerticalExaggeration: (factor: number) => factors.push(factor)},
     _currentOrder: 10,
     _hierarchy: { start() {}, roots: [root] },
     modelMatrix: mat4.create(),
@@ -52,7 +54,7 @@ function subject() {
   });
   const api=Object.create(AstroViewer.prototype) as AstroViewer;
   Object.assign(api,{astroSphere:sphere});
-  return {mesh,internal,frames,sphere,api,parked,view,acquisitions:()=>acquisitions};
+  return {mesh,internal,frames,factors,sphere,api,parked,view,acquisitions:()=>acquisitions};
 }
 
 describe('MeshHiPS orbital integration (opt-in)',()=>{
@@ -245,6 +247,79 @@ describe('MeshHiPS orbital integration (opt-in)',()=>{
       if(originalDocument) Object.defineProperty(globalThis,'document',originalDocument);
       else delete (globalThis as any).document;
     }
+  });
+
+  it('exaggerates the displayed pivot and shell without modifying the physical pivot or parked camera',()=>{
+    const t=subject(), old=global.insideSphere; global.insideSphere=false;
+    try {
+      assert.throws(()=>t.api.setMeshHiPSVerticalExaggeration(10), /surface inspection/);
+      t.api.setMeshHiPSOrbitMode(true,true);
+      t.api.setMeshHiPSOrbitTarget(56.689453125,10.99686056558896,12);
+      t.api.setMeshHiPSOrbitDistance(4000);
+      t.api.setMeshHiPSOrbitOrientation(45,55);
+      const target=t.api.getMeshHiPSOrbitTarget(), parked=Array.from(t.view);
+      t.mesh.drawOrbit(900,600);
+      const view1=Array.from(t.frames[0][0] as Float32Array);
+      assert.equal(t.api.getMeshHiPSVerticalExaggeration(),1);
+      t.api.setMeshHiPSVerticalExaggeration(50);
+      t.mesh.drawOrbit(900,600);
+      const stats=t.api.getMeshHiPSOrbitStats()!;
+      assert.equal(stats.verticalExaggeration,50);
+      assert.equal(stats.maxVerticalExaggeration,100);
+      assert.ok(Math.abs((Math.hypot(...stats.displayTarget!)-1)*1737400-600)<1e-5);
+      assert.deepEqual(t.api.getMeshHiPSOrbitTarget(),target);
+      assert.ok(Math.abs(stats.distanceMeters-4000)<1e-6);
+      assert.notDeepEqual(Array.from(t.frames[1][0] as Float32Array),view1);
+      assert.deepEqual(Array.from(t.view),parked);
+      assert.equal(stats.selectedOrder,11);
+      const before=t.api.getMeshHiPSOrbitStats();
+      assert.throws(()=>t.api.setMeshHiPSVerticalExaggeration(101),RangeError);
+      assert.throws(()=>t.api.setMeshHiPSVerticalExaggeration(NaN),RangeError);
+      assert.deepEqual(t.api.getMeshHiPSOrbitStats(),before);
+      t.api.setMeshHiPSVerticalExaggeration(1);
+      t.mesh.drawOrbit(900,600);
+      assert.deepEqual(Array.from(t.frames[2][0] as Float32Array),view1);
+      assert.deepEqual(t.api.getMeshHiPSOrbitTarget(),target);
+      assert.deepEqual(t.factors,[50,1]);
+    } finally {global.insideSphere=old;}
+  });
+  it('uses a conservative display shell for triangle interiors and limits coarse chordal geometry',()=>{
+    const t=subject(); const mesh=t.mesh as any;
+    const min=0.96, max=1.002;
+    const shell=mesh.displayShell({minRadius:min,maxRadius:max},10);
+    assert.ok(shell.minRadius<=1+10*(min-1));
+    assert.ok(shell.maxRadius>=1+10*(max-1));
+    const vertices=[[min,0,0],[max,0,0],[1,0.01,0]];
+    const transformed=vertices.map(v=>{const r=Math.hypot(...v);return v.map(x=>x*(1+10*(r-1))/r)});
+    for(let i=0;i<=100;i++) for(let j=0;j<=100-i;j++) {
+      const w=[i/100,j/100,1-(i+j)/100];
+      const point=[0,1,2].map(k=>w.reduce((a,x,l)=>a+x*transformed[l][k],0));
+      assert.ok(Math.hypot(...point)>=shell.minRadius && Math.hypot(...point)<=shell.maxRadius);
+    }
+    const old=global.insideSphere;global.insideSphere=false;
+    try {
+      t.api.setMeshHiPSOrbitMode(true,true);
+      mesh._orbit.bounds={...mesh._orbit.bounds,shell:{minRadius:min,maxRadius:max}};
+      assert.ok(t.api.getMeshHiPSOrbitStats()!.maxVerticalExaggeration<25);
+      assert.throws(()=>t.api.setMeshHiPSVerticalExaggeration(50),RangeError);
+      assert.equal(t.api.getMeshHiPSVerticalExaggeration(),1);
+    } finally {global.insideSphere=old;}
+  });
+  it('resets the display factor on domain exit, preserving Earth and planetary state',()=>{
+    const t=subject(), old=global.insideSphere;global.insideSphere=false;
+    try {
+      t.api.setMeshHiPSOrbitMode(true,true);
+      t.api.setMeshHiPSVerticalExaggeration(20);
+      Object.assign(t.sphere,{clearGridLabelsForDomain(){},applyDomainBackground(){},updateHiPSTileAcquisition(){},emitCameraChanged(){},updateCentralPoint(){}});
+      t.sphere.setActiveDomain('earth');
+      assert.equal(t.api.getMeshHiPSVerticalExaggeration(),1);
+      assert.deepEqual(t.factors,[20,1]);
+      assert.throws(()=>t.api.setMeshHiPSVerticalExaggeration(10), /surface inspection/);
+      t.sphere.setActiveDomain('mesh');
+      t.api.setMeshHiPSOrbitMode(true,true);
+      assert.equal(t.api.getMeshHiPSVerticalExaggeration(),1);
+      assert.deepEqual(t.factors,[20,1]);
+    } finally {global.insideSphere=old;}
   });
 
 });

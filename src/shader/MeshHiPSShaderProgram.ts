@@ -17,6 +17,8 @@ type MeshHiPSLocations = {
 export interface MeshHiPSShaderProgramOptions {
   readonly twoSidedLighting?: boolean
   readonly markerLighting?: boolean
+  /** Opt-in only for body-centred, normalized MeshHiPS terrain. */
+  readonly radialExaggeration?: boolean
 }
 
 export class MeshHiPSShaderProgram {
@@ -24,6 +26,14 @@ export class MeshHiPSShaderProgram {
   private _shaderProgram?: WebGLProgram
   private _radialNormals = false
   private _geometricNormals = false
+  private _verticalExaggeration = 1
+
+  setVerticalExaggeration(factor: number): void {
+    if (!Number.isFinite(factor) || factor < 1 || (factor !== 1 && !this._options.radialExaggeration)) {
+      throw new RangeError("Invalid or unsupported radial exaggeration");
+    }
+    this._verticalExaggeration = factor;
+  }
 
   setRadialNormals(enabled: boolean): void {
     this._radialNormals = enabled
@@ -95,6 +105,9 @@ export class MeshHiPSShaderProgram {
     gl.uniformMatrix4fv(this.locations.mMatrix, false, mMatrix)
     gl.uniform4fv(this.locations.color, color)
     gl.uniform1i(this.locations.normalMode, this._geometricNormals ? 2 : this._radialNormals ? 1 : 0)
+    if (this._options.radialExaggeration) {
+      gl.uniform1f(gl.getUniformLocation(program, "uVerticalExaggeration"), this._verticalExaggeration);
+    }
   }
 
   private initShaders(): void {
@@ -110,12 +123,25 @@ export class MeshHiPSShaderProgram {
       uniform mat4 uVMatrix;
       uniform mat4 uMMatrix;
       uniform int uNormalMode;
+      ${this._options.radialExaggeration ? "uniform float uVerticalExaggeration;" : ""}
       out vec3 vNormal;
       out vec3 vWorldPosition;
       out vec3 vOutward;
       void main(void) {
         vec3 worldPos = (uMMatrix * vec4(aVertexPosition, 1.0)).xyz;
         vec3 objectNormal = uNormalMode == 1 ? normalize(aVertexPosition) : aVertexNormal;
+        ${this._options.radialExaggeration ? `
+        if (uVerticalExaggeration != 1.0) {
+          float r = length(aVertexPosition);
+          vec3 radial = aVertexPosition / r;
+          float displayRadius = 1.0 + uVerticalExaggeration * (r - 1.0);
+          float tangentialScale = displayRadius / r;
+          worldPos = (uMMatrix * vec4(aVertexPosition * tangentialScale, 1.0)).xyz;
+          // F15-D inverse-transpose normal transform, in the local radial basis.
+          vec3 radialNormal = dot(objectNormal, radial) * radial;
+          objectNormal = (objectNormal - radialNormal) / tangentialScale
+            + radialNormal / uVerticalExaggeration;
+        }` : ""}
         vNormal = normalize((uMMatrix * vec4(objectNormal, 0.0)).xyz);
         vWorldPosition = worldPos;
         vOutward = normalize((uMMatrix * vec4(aVertexPosition, 0.0)).xyz);

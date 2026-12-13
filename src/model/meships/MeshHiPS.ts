@@ -15,7 +15,7 @@ import type { MeshHiPSDebugStats, MeshHiPSTileCoord } from "./MeshHiPSTypes.js";
 import type { HealpixVisibilityState } from "../hips/VisibleTilesManager.js";
 import OrbitCamera from "../../OrbitCamera.js";
 import SphericalFrustumFoV from "../../SphericalFrustumFoV.js";
-import type { SphericalFrustumCoverage } from "../../SphericalFrustumFoV.js";
+import type { RadialShell, SphericalFrustumCoverage } from "../../SphericalFrustumFoV.js";
 import MeshHiPSOrbitView from "./MeshHiPSOrbitView.js";
 import type { MeshHiPSOrbitFrame } from "./MeshHiPSOrbitView.js";
 import type { MeshHiPSFrustumBounds } from "./MeshHiPSDescriptor.js";
@@ -36,12 +36,17 @@ export interface MeshHiPSOrbitTarget {
 export interface MeshHiPSOrbitStats {
   target: [number, number, number];
   position: [number, number, number];
+  /** Coordinates used in the display-only orbit when the terrain is exaggerated. */
+  displayTarget?: [number, number, number];
+  displayPosition?: [number, number, number];
   distanceMeters: number;
   azimuthDeg: number;
   inclinationDeg: number;
   verticalFovDeg: number;
   horizontalFovDeg?: number;
   selectingTarget: boolean;
+  verticalExaggeration: number;
+  maxVerticalExaggeration: number;
   boundsStatus: MeshHiPSFrustumBounds["status"];
   requestedOrder?: number;
   selectedOrder?: number;
@@ -61,8 +66,9 @@ interface MeshHiPSOrbitState {
   provenance: MeshHiPSOrbitTarget["provenance"];
   selectingTarget: boolean;
   bounds: MeshHiPSFrustumBounds;
+  exaggeration: number;
   error?: string;
-  cached?: { key: string; coarseFallback: boolean; frame: MeshHiPSOrbitFrame; coverage: SphericalFrustumCoverage; visibility: HealpixVisibilityState };
+  cached?: { key: string; coarseFallback: boolean; frame: MeshHiPSOrbitFrame; displayCamera: OrbitCamera; coverage: SphericalFrustumCoverage; visibility: HealpixVisibilityState };
 }
 
 export class MeshHiPS extends AbstractSkyEntity {
@@ -89,7 +95,7 @@ export class MeshHiPS extends AbstractSkyEntity {
   ) {
     super(radius, position, xrad, yrad, _descriptor.name, webgl, false);
     this.initGL(webgl);
-    this._shaderProgram = new MeshHiPSShaderProgram(webgl);
+    this._shaderProgram = new MeshHiPSShaderProgram(webgl, { radialExaggeration: _descriptor.tileFormat === "mhrhp" });
     this._shaderProgram.enableProgram();
     this._currentOrder = _descriptor.selectedOrder;
     this._color = [..._descriptor.color];
@@ -184,12 +190,64 @@ export class MeshHiPS extends AbstractSkyEntity {
     const target: [number, number, number] = [eye[0]/r, eye[1]/r, eye[2]/r];
     const camera = new OrbitCamera(target, target, r - 1, heading);
     this._orbit = { camera, bounds, radialOrder: this._currentOrder,
-      provenance: "reference-sphere", selectingTarget: false };
+      provenance: "reference-sphere", selectingTarget: false, exaggeration: 1 };
   }
 
   disableOrbit(): void {
-    if (this._orbit) this._currentOrder = this._orbit.radialOrder;
+    if (this._orbit) {
+      this._currentOrder = this._orbit.radialOrder;
+      if (this._orbit.exaggeration !== 1) this._shaderProgram.setVerticalExaggeration(1);
+    }
     this._orbit = undefined;
+  }
+
+  getVerticalExaggeration(): number { return this._orbit?.exaggeration ?? 1; }
+
+  /** A display-only transform. Bounds cover triangle interiors as well as vertices:
+   * |sum(w_i v'_i)| >= E |sum(w_i v_i)| - (E-1), for E >= 1.
+   * A positive radius preserves the owner angular cap (each vertex stays on its ray).
+   */
+  private displayShell(shell: RadialShell, factor: number): RadialShell {
+    if (factor === 1) return shell;
+    // Diagnostic allowance for Float32 radial arithmetic, not a GPU certificate.
+    const margin = 32 * 2 ** -23 * factor * Math.max(1, shell.maxRadius);
+    return { minRadius: 1 + factor * (shell.minRadius - 1) - margin,
+      maxRadius: 1 + factor * (shell.maxRadius - 1) + margin };
+  }
+
+  private maxExaggeration(state: MeshHiPSOrbitState): number {
+    // Keep an explicit positive radius, even for coarse chordal geometry.
+    const shell = state.bounds.shell;
+    const deficit = Math.max(0, 1 - shell.minRadius, 1 - Math.hypot(...state.camera.getTarget()));
+    const margin = 32 * 2 ** -23 * Math.max(1, shell.maxRadius);
+    return Math.max(1, Math.min(100, Math.floor(0.9 / (deficit + margin))));
+  }
+
+  setVerticalExaggeration(factor: number): void {
+    const state = this._orbit;
+    if (!state || this._descriptor.tileFormat !== "mhrhp") {
+      throw new Error("Vertical exaggeration requires active MHRHP surface inspection");
+    }
+    if (!Number.isFinite(factor) || factor < 1 || factor > this.maxExaggeration(state)) {
+      throw new RangeError(`Vertical exaggeration must be in [1, ${this.maxExaggeration(state)}]`);
+    }
+    this._shaderProgram.setVerticalExaggeration(factor);
+    state.exaggeration = factor;
+    state.cached = undefined;
+    state.error = undefined;
+  }
+
+  private displayOrbitCamera(state: MeshHiPSOrbitState): OrbitCamera {
+    if (state.exaggeration === 1) return state.camera;
+    const physical = state.camera, target = physical.getTarget();
+    const radius = Math.hypot(...target);
+    const displayRadius = 1 + state.exaggeration * (radius - 1);
+    if (!(displayRadius > 0)) throw new RangeError("Exaggerated pivot radius must be positive");
+    const displayed = target.map(v => v * displayRadius / radius) as [number, number, number];
+    const camera = new OrbitCamera(displayed, target, physical.getDistance(), physical.getHeading());
+    const orientation = physical.getOrientation();
+    camera.setOrientation(orientation.azimuth, orientation.inclination);
+    return camera;
   }
 
   setOrbitOrientation(azimuthDeg: number, inclinationDeg: number): void {
@@ -239,7 +297,7 @@ export class MeshHiPS extends AbstractSkyEntity {
     // Rebase the local zenith. Keep the prior reference heading when it is
     // usable; the generic camera chooses a stable tangent at a singularity.
     const heading = old.getHeading(), r = Math.hypot(...target);
-    if (!Number.isFinite(r) || r <= 0) throw new RangeError("Invalid orbital target radius");
+    if (!Number.isFinite(r) || r <= 0 || (state.exaggeration !== 1 && 1 + state.exaggeration * (r - 1) <= 0.1)) throw new RangeError("Invalid orbital target radius for display scale");
     const dot = (heading[0]*target[0]+heading[1]*target[1]+heading[2]*target[2])/r;
     const camera = new OrbitCamera(target, target, old.getDistance(), Math.abs(dot) > 0.999999 ? undefined : heading);
     camera.setOrientation(orientation.azimuth, orientation.inclination);
@@ -268,7 +326,7 @@ export class MeshHiPS extends AbstractSkyEntity {
     if (this._healpixGrid.radius !== 1 || Array.from(this._healpixGrid.center).some(v => v !== 0)) return false;
     const frame = state.cached.frame;
     const ray = RayPickingUtils.getRayFromMouse(x,y,frame.projection,gl,frame.view);
-    const eye = state.camera.getCameraPosition();
+    const eye = state.cached.displayCamera.getCameraPosition();
     // From inside the nominal sphere the positive hit is the far side, not a local POI.
     if (Math.hypot(...eye) <= 1) return false;
     const t = RayPickingUtils.raySphere(eye,ray,this._healpixGrid);
@@ -318,8 +376,10 @@ export class MeshHiPS extends AbstractSkyEntity {
       azimuthDeg: state.camera.getOrientation().azimuth * 180 / Math.PI,
       inclinationDeg: state.camera.getOrientation().inclination * 180 / Math.PI,
       verticalFovDeg: bootSetup.camera_fov_deg, selectingTarget: state.selectingTarget,
+      verticalExaggeration: state.exaggeration, maxVerticalExaggeration: this.maxExaggeration(state),
       ...(state.error ? { error: state.error } : {}),
-      ...(cached ? { requestedOrder: cached.frame.requestedOrder, selectedOrder: cached.coverage.order,
+      ...(cached ? { displayTarget: cached.displayCamera.getTarget(), displayPosition: cached.displayCamera.getCameraPosition(),
+        requestedOrder: cached.frame.requestedOrder, selectedOrder: cached.coverage.order,
         candidateCount: cached.coverage.pixels.length, coarseFallback: cached.coarseFallback, budgetLimited: cached.coverage.budgetLimited,
         queryCount: cached.coverage.queryCount, near: cached.frame.near, far: cached.frame.far,
         lodFoVDeg: cached.frame.lodFoVDeg,
@@ -337,18 +397,21 @@ export class MeshHiPS extends AbstractSkyEntity {
     if (!state.cached || state.cached.key !== key) {
       if (state.error) return;
       try {
-        const frame = new MeshHiPSOrbitView().compute(state.camera, state.bounds.shell, {
+        const displayCamera = this.displayOrbitCamera(state);
+        const shell = this.displayShell(state.bounds.shell, state.exaggeration);
+        const frame = new MeshHiPSOrbitView().compute(displayCamera, shell, {
           aspect: width / height, verticalFovDeg: bootSetup.camera_fov_deg, nearPlane: bootSetup.camera_near_plane,
           minOrder: this.minOrder, maxOrder: this.maxOrder, currentOrder: this._currentOrder,
           fixedOrder: this._descriptor.fixedOrder ? this._descriptor.selectedOrder : undefined,
         });
         const selector = new SphericalFrustumFoV();
-        const padding = state.bounds.ownerAngularRadii.slice(0, frame.requestedOrder + 1);
+        const padding = state.bounds.ownerAngularRadii.slice(0, frame.requestedOrder + 1).map(radius =>
+          state.exaggeration === 1 ? radius : radius >= Math.PI/2 ? Math.PI : Math.min(Math.PI, radius + 16 * 2 ** -23));
         const globalForest = roots.length === 12 && roots.every(root => root.order === 0);
         const coverage = globalForest
-          ? selector.compute(frame.view, frame.projection, state.bounds.shell, frame.requestedOrder,
+          ? selector.compute(frame.view, frame.projection, shell, frame.requestedOrder,
             this._descriptor.maxCachedTiles, padding)
-          : selector.computeRegional(frame.view, frame.projection, state.bounds.shell, frame.requestedOrder,
+          : selector.computeRegional(frame.view, frame.projection, shell, frame.requestedOrder,
             this._descriptor.maxCachedTiles, padding, roots);
         const ancestorsMap = new Map<number, number[]>();
         for (let order = this.minOrder; order <= coverage.order; order++) {
@@ -366,7 +429,7 @@ export class MeshHiPS extends AbstractSkyEntity {
           ancestorsMap.clear();
           ancestorsMap.set(this.minOrder, coverage.pixels);
         }
-        state.cached = { key, coarseFallback, frame, coverage, visibility: {
+        state.cached = { key, coarseFallback, frame, displayCamera, coverage, visibility: {
           visibleTilesByOrder: { order: coverage.order, pixels: coverage.pixels }, ancestorsMap,
         } };
       } catch (error) {

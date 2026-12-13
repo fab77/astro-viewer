@@ -1274,6 +1274,15 @@ class AstroSphere {
     return this.meshOrbitActive() ? this._activeMeshHiPS!.getOrbitStats() : null;
   }
 
+  setMeshHiPSVerticalExaggeration(factor: number): void {
+    if (!this.meshOrbitActive()) throw new Error("Vertical exaggeration requires surface inspection");
+    this._activeMeshHiPS!.setVerticalExaggeration(factor);
+  }
+
+  getMeshHiPSVerticalExaggeration(): number {
+    return this.meshOrbitActive() ? this._activeMeshHiPS!.getVerticalExaggeration() : 1;
+  }
+
   setMeshHiPSColor(color: [number, number, number, number]): void {
     this._activeMeshHiPS?.setColor(color);
   }
