@@ -59,7 +59,7 @@ import {
   type SensorConeOptions,
 } from "./model/terra/SensorConeGL.js";
 import { MeshHiPSDescriptor } from "./model/meships/MeshHiPSDescriptor.js";
-import type { MeshHiPSOrbitStats } from "./model/meships/MeshHiPS.js";
+import type { MeshHiPSOrbitStats, MeshHiPSOrbitTarget } from "./model/meships/MeshHiPS.js";
 import type {
   MeshHiPSConfig,
   MeshHiPSDebugStats,
@@ -686,6 +686,18 @@ export class AstroViewer {
 
   setMeshHiPSOrbitDistance(distanceMeters: number): void {
     this.astroSphere.setMeshHiPSOrbitDistance(distanceMeters);
+  }
+
+  getMeshHiPSOrbitTarget(): MeshHiPSOrbitTarget | null {
+    return this.astroSphere.getMeshHiPSOrbitTarget();
+  }
+
+  setMeshHiPSOrbitTarget(longitude: number, latitude: number, altitudeMeters = 0): void {
+    this.astroSphere.setMeshHiPSOrbitTarget(longitude, latitude, altitudeMeters);
+  }
+
+  setMeshHiPSOrbitTargetSelection(enabled: boolean): void {
+    this.astroSphere.setMeshHiPSOrbitTargetSelection(enabled);
   }
 
   getMeshHiPSOrbitStats(): MeshHiPSOrbitStats | null {

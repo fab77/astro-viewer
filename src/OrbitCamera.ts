@@ -65,6 +65,12 @@ class OrbitCamera {
     this.inclination = inclination;
   }
 
+  getOrientation(): { azimuth: number; inclination: number } {
+    return { azimuth: this.azimuth, inclination: this.inclination };
+  }
+
+  getHeading(): Vec3Tuple { return [...this.heading]; }
+
   orbit(deltaAzimuth: number, deltaInclination: number): void {
     if (!Number.isFinite(deltaAzimuth) || !Number.isFinite(deltaInclination)) {
       throw new RangeError("OrbitCamera orbit deltas must be finite");

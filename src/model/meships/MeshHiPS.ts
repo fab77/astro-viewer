@@ -19,12 +19,29 @@ import type { SphericalFrustumCoverage } from "../../SphericalFrustumFoV.js";
 import MeshHiPSOrbitView from "./MeshHiPSOrbitView.js";
 import type { MeshHiPSOrbitFrame } from "./MeshHiPSOrbitView.js";
 import type { MeshHiPSFrustumBounds } from "./MeshHiPSDescriptor.js";
+import RayPickingUtils from "../../utils/RayPickingUtils.js";
+import { sphericalToCartesian } from "../../utils/Utils.js";
 import { bootSetup } from "../../Config.js";
+
+export interface MeshHiPSOrbitTarget {
+  longitude: number;
+  latitude: number;
+  altitudeMeters: number;
+  worldXYZMeters: [number, number, number];
+  referenceRadiusMeters: number;
+  frame: "dataset-body-fixed";
+  provenance: "reference-sphere" | "explicit-coordinates" | "pan-projected";
+}
 
 export interface MeshHiPSOrbitStats {
   target: [number, number, number];
   position: [number, number, number];
   distanceMeters: number;
+  azimuthDeg: number;
+  inclinationDeg: number;
+  verticalFovDeg: number;
+  horizontalFovDeg?: number;
+  selectingTarget: boolean;
   boundsStatus: MeshHiPSFrustumBounds["status"];
   requestedOrder?: number;
   selectedOrder?: number;
@@ -41,6 +58,8 @@ export interface MeshHiPSOrbitStats {
 interface MeshHiPSOrbitState {
   camera: OrbitCamera;
   radialOrder: number;
+  provenance: MeshHiPSOrbitTarget["provenance"];
+  selectingTarget: boolean;
   bounds: MeshHiPSFrustumBounds;
   error?: string;
   cached?: { key: string; coarseFallback: boolean; frame: MeshHiPSOrbitFrame; coverage: SphericalFrustumCoverage; visibility: HealpixVisibilityState };
@@ -164,7 +183,8 @@ export class MeshHiPS extends AbstractSkyEntity {
     if (!Number.isFinite(r) || r <= 1) throw new Error("Start orbital inspection from an exterior radial view");
     const target: [number, number, number] = [eye[0]/r, eye[1]/r, eye[2]/r];
     const camera = new OrbitCamera(target, target, r - 1, heading);
-    this._orbit = { camera, bounds, radialOrder: this._currentOrder };
+    this._orbit = { camera, bounds, radialOrder: this._currentOrder,
+      provenance: "reference-sphere", selectingTarget: false };
   }
 
   disableOrbit(): void {
@@ -191,17 +211,119 @@ export class MeshHiPS extends AbstractSkyEntity {
     this._orbit.error = undefined;
   }
 
+  getOrbitTarget(): MeshHiPSOrbitTarget | null {
+    const state = this._orbit;
+    if (!state) return null;
+    const [x,y,z] = state.camera.getTarget();
+    const radius = Math.hypot(x,y,z), reference = this._descriptor.meshRadius;
+    return { longitude: Math.atan2(y,x) * 180 / Math.PI,
+      latitude: Math.atan2(z, Math.hypot(x,y)) * 180 / Math.PI,
+      altitudeMeters: (radius - 1) * reference,
+      worldXYZMeters: [x*reference,y*reference,z*reference], referenceRadiusMeters: reference,
+      frame: "dataset-body-fixed", provenance: state.provenance };
+  }
+
+  setOrbitTarget(longitude: number, latitude: number, altitudeMeters = 0): void {
+    if (!this._orbit) throw new Error("MeshHiPS orbital inspection is not active");
+    const radius = 1 + altitudeMeters / this._descriptor.meshRadius;
+    if (![longitude, latitude, radius].every(Number.isFinite) || latitude < -90 || latitude > 90 || radius <= 0) {
+      throw new RangeError("Invalid planetocentric orbit target");
+    }
+    this.replaceOrbitTarget(sphericalToCartesian(longitude % 360, 90-latitude, radius), "explicit-coordinates");
+  }
+
+  private replaceOrbitTarget(target: [number,number,number], provenance: MeshHiPSOrbitTarget["provenance"]): void {
+    const state = this._orbit!;
+    const old = state.camera;
+    const orientation = old.getOrientation();
+    // Rebase the local zenith. Keep the prior reference heading when it is
+    // usable; the generic camera chooses a stable tangent at a singularity.
+    const heading = old.getHeading(), r = Math.hypot(...target);
+    if (!Number.isFinite(r) || r <= 0) throw new RangeError("Invalid orbital target radius");
+    const dot = (heading[0]*target[0]+heading[1]*target[1]+heading[2]*target[2])/r;
+    const camera = new OrbitCamera(target, target, old.getDistance(), Math.abs(dot) > 0.999999 ? undefined : heading);
+    camera.setOrientation(orientation.azimuth, orientation.inclination);
+    state.camera = camera;
+    state.provenance = provenance;
+    state.selectingTarget = false;
+    state.cached = undefined;
+    state.error = undefined;
+  }
+
+  setOrbitTargetSelection(enabled: boolean): void {
+    if (!this._orbit) throw new Error("MeshHiPS orbital inspection is not active");
+    this._orbit.selectingTarget = enabled;
+  }
+
+  /** A deliberate point pick, not a visibility sampling algorithm. CSS pixels. */
+  pickOrbitTarget(x: number, y: number): boolean {
+    const state = this._orbit;
+    if (!state?.cached) return false;
+    const gl = this._webgl;
+    const rect = (gl.canvas as HTMLCanvasElement).getBoundingClientRect();
+    if (![x,y].every(Number.isFinite) || rect.width <= 0 || rect.height <= 0 ||
+        x < 0 || y < 0 || x > rect.width || y > rect.height ||
+        state.cached.key !== `${gl.drawingBufferWidth}/${gl.drawingBufferHeight}`) return false;
+    // RayPickingUtils uses the existing unit reference sphere (not mesh.radius in metres).
+    if (this._healpixGrid.radius !== 1 || Array.from(this._healpixGrid.center).some(v => v !== 0)) return false;
+    const frame = state.cached.frame;
+    const ray = RayPickingUtils.getRayFromMouse(x,y,frame.projection,gl,frame.view);
+    const eye = state.camera.getCameraPosition();
+    // From inside the nominal sphere the positive hit is the far side, not a local POI.
+    if (Math.hypot(...eye) <= 1) return false;
+    const t = RayPickingUtils.raySphere(eye,ray,this._healpixGrid);
+    if (!(t > 0) || !Number.isFinite(t)) return false;
+    const hit: [number,number,number] = [eye[0]+t*ray[0], eye[1]+t*ray[1], eye[2]+t*ray[2]];
+    const r = Math.hypot(...hit);
+    if (!(r > 0) || !Number.isFinite(r)) return false;
+    this.replaceOrbitTarget([hit[0]/r,hit[1]/r,hit[2]/r], "reference-sphere");
+    return true;
+  }
+
+  orbitByPixels(dx: number, dy: number, width: number, height: number, pan: boolean): void {
+    const state = this._orbit;
+    if (!state || ![dx,dy,width,height].every(Number.isFinite) || width <= 0 || height <= 0 || (!dx && !dy)) return;
+    if (pan) {
+      // Reuse screen-plane pan, then reproject to the existing pivot radius.
+      // This is surface navigation, not a free translation into the body.
+      const old = state.camera, target = old.getTarget(), r = Math.hypot(...target);
+      const copy = new OrbitCamera(target,target,old.getDistance(),old.getHeading());
+      const orientation = old.getOrientation();
+      copy.setOrientation(orientation.azimuth,orientation.inclination);
+      const units = 2*old.getDistance()*Math.tan(bootSetup.camera_fov_deg*Math.PI/360)/height;
+      copy.pan(-dx*units,dy*units);
+      const next = copy.getTarget(), length = Math.hypot(...next);
+      if (length > 0 && Number.isFinite(length)) this.replaceOrbitTarget([next[0]*r/length,next[1]*r/length,next[2]*r/length], "pan-projected");
+    } else {
+      const orientation = state.camera.getOrientation();
+      this.setOrbitOrientation(orientation.azimuth*180/Math.PI - dx*180/width,
+        Math.max(0,Math.min(80,orientation.inclination*180/Math.PI + dy*180/height)));
+    }
+  }
+
+  zoomOrbitByWheel(deltaPixels: number): void {
+    const state = this._orbit;
+    if (!state || !Number.isFinite(deltaPixels) || !deltaPixels) return;
+    const factor = Math.exp(Math.max(-2,Math.min(2,deltaPixels*0.002)));
+    const distance = Math.max(1.000001e-6, Math.min(Math.max(100,state.camera.getDistance()),state.camera.getDistance()*factor));
+    this.setOrbitDistance(distance*this._descriptor.meshRadius);
+  }
+
   getOrbitStats(): MeshHiPSOrbitStats | null {
     const state = this._orbit;
     if (!state) return null;
     const cached = state.cached;
     return { target: state.camera.getTarget(), position: state.camera.getCameraPosition(),
       distanceMeters: state.camera.getDistance() * this._descriptor.meshRadius, boundsStatus: state.bounds.status,
+      azimuthDeg: state.camera.getOrientation().azimuth * 180 / Math.PI,
+      inclinationDeg: state.camera.getOrientation().inclination * 180 / Math.PI,
+      verticalFovDeg: bootSetup.camera_fov_deg, selectingTarget: state.selectingTarget,
       ...(state.error ? { error: state.error } : {}),
       ...(cached ? { requestedOrder: cached.frame.requestedOrder, selectedOrder: cached.coverage.order,
         candidateCount: cached.coverage.pixels.length, coarseFallback: cached.coarseFallback, budgetLimited: cached.coverage.budgetLimited,
         queryCount: cached.coverage.queryCount, near: cached.frame.near, far: cached.frame.far,
-        lodFoVDeg: cached.frame.lodFoVDeg } : {}) };
+        lodFoVDeg: cached.frame.lodFoVDeg,
+        horizontalFovDeg: 2*Math.atan(1/cached.frame.projection[0])*180/Math.PI } : {}) };
   }
 
   drawOrbit(width: number, height: number): void {

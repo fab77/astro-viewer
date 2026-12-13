@@ -120,4 +120,131 @@ describe('MeshHiPS orbital integration (opt-in)',()=>{
       assert.deepEqual(t.api.getMeshHiPSOrbitStats(),before);
     } finally {global.insideSphere=old;}
   });
+  it('exposes an explicit planetocentric pivot, stable through orbit, zoom and LOD selection',()=>{
+    const t=subject(), old=global.insideSphere; global.insideSphere=false;
+    try {
+      assert.equal(t.api.getMeshHiPSOrbitTarget(),null);
+      t.api.setMeshHiPSOrbitMode(true,true);
+      assert.equal(t.api.getMeshHiPSOrbitTarget()?.provenance,'reference-sphere');
+      t.api.setMeshHiPSOrbitTarget(56.689453125,10.99686056558896,12);
+      const target=t.api.getMeshHiPSOrbitTarget()!;
+      assert.ok(Math.abs(target.longitude-56.689453125)<1e-10);
+      assert.ok(Math.abs(target.latitude-10.99686056558896)<1e-10);
+      assert.ok(Math.abs(target.altitudeMeters-12)<1e-6);
+      assert.ok(Math.abs(Math.hypot(...target.worldXYZMeters)-1737412)<1e-6);
+      assert.equal(target.provenance,'explicit-coordinates');
+      t.api.setMeshHiPSOrbitOrientation(45,55);
+      t.api.setMeshHiPSOrbitDistance(4000);
+      t.sphere.draw({} as HTMLCanvasElement);
+      assert.equal(t.api.getMeshHiPSOrbitStats()?.selectedOrder,11);
+      t.mesh.zoomOrbitByWheel(100);
+      t.mesh.orbitByPixels(10,-10,900,600,false);
+      assert.deepEqual(t.api.getMeshHiPSOrbitTarget(),target);
+      assert.ok(t.api.getMeshHiPSOrbitStats()!.distanceMeters>4000);
+      assert.ok(Math.abs(t.api.getMeshHiPSOrbitStats()!.inclinationDeg-52)<1e-10);
+      assert.throws(()=>t.api.setMeshHiPSOrbitTarget(0,91,0),RangeError);
+      assert.throws(()=>t.api.setMeshHiPSOrbitTarget(0,0,-1737400),RangeError);
+      assert.deepEqual(t.api.getMeshHiPSOrbitTarget(),target);
+      t.api.setMeshHiPSOrbitMode(false);
+      assert.equal(t.api.getMeshHiPSOrbitTarget(),null);
+    } finally {global.insideSphere=old;}
+  });
+  it('reuses screen-plane pan but rebases the pivot onto its original radial surface',()=>{
+    const t=subject(), old=global.insideSphere; global.insideSphere=false;
+    try {
+      t.api.setMeshHiPSOrbitMode(true,true);
+      t.api.setMeshHiPSOrbitTarget(56,11,-30);
+      t.api.setMeshHiPSOrbitDistance(4000);
+      t.api.setMeshHiPSOrbitOrientation(45,55);
+      const oldTarget=t.api.getMeshHiPSOrbitTarget()!;
+      t.mesh.orbitByPixels(40,-30,900,600,true);
+      const next=t.api.getMeshHiPSOrbitTarget()!;
+      assert.notDeepEqual(next.worldXYZMeters,oldTarget.worldXYZMeters);
+      assert.equal(next.provenance,'pan-projected');
+      assert.ok(Math.abs(next.altitudeMeters+30)<1e-6);
+      assert.ok(Math.abs(t.api.getMeshHiPSOrbitStats()!.distanceMeters-4000)<1e-6);
+      t.mesh.orbitByPixels(0,10000,900,600,false);
+      assert.equal(t.api.getMeshHiPSOrbitStats()!.inclinationDeg,80);
+      t.mesh.zoomOrbitByWheel(-1e9);
+      assert.ok(t.api.getMeshHiPSOrbitStats()!.distanceMeters>=1.7374);
+    } finally {global.insideSphere=old;}
+  });
+  it('picks the nominal sphere with the actual orbital matrices and leaves a missed pivot untouched',()=>{
+    const t=subject(), old=global.insideSphere; global.insideSphere=false;
+    try {
+      const gl={drawingBufferWidth:900,drawingBufferHeight:600,canvas:{getBoundingClientRect:()=>({width:450,height:300})}};
+      Object.assign(t.internal,{_webgl:gl,_healpixGrid:{radius:1,center:[0,0,0]}});
+      t.api.setMeshHiPSOrbitMode(true,true);
+      t.api.setMeshHiPSOrbitOrientation(45,55);
+      t.api.setMeshHiPSOrbitDistance(4000);
+      t.api.setMeshHiPSOrbitTargetSelection(true);
+      assert.equal(t.mesh.pickOrbitTarget(225,150),false); // no rendered frame yet
+      t.mesh.drawOrbit(900,600);
+      assert.equal(t.mesh.pickOrbitTarget(240,150),true);
+      const target=t.api.getMeshHiPSOrbitTarget()!;
+      assert.equal(target.provenance,'reference-sphere');
+      assert.ok(Math.abs(target.altitudeMeters)<1e-6);
+      assert.equal(t.api.getMeshHiPSOrbitStats()?.selectingTarget,false);
+      t.api.setMeshHiPSOrbitDistance(17374000);
+      t.api.setMeshHiPSOrbitOrientation(0,0);
+      t.mesh.drawOrbit(900,600);
+      t.api.setMeshHiPSOrbitTargetSelection(true);
+      assert.equal(t.mesh.pickOrbitTarget(0,0),false);
+      assert.equal(t.api.getMeshHiPSOrbitStats()?.selectingTarget,true);
+      assert.deepEqual(t.api.getMeshHiPSOrbitTarget(),target);
+    } finally {global.insideSphere=old;}
+  });
+  it('routes actual registered pointer, wheel and keyboard handlers only to the orbit, cancelling capture on exit',()=>{
+    const t=subject(), old=global.insideSphere; global.insideSphere=false;
+    const originalDocument=Object.getOwnPropertyDescriptor(globalThis,'document');
+    const handlers=new Map<string,(event:any)=>void>();
+    const captured=new Set<number>();
+    let tabindex=false, focused=false;
+    const canvas:any={width:900,height:600,getBoundingClientRect:()=>({left:10,top:20,width:450,height:300}),
+      addEventListener:(name:string,fn:(event:any)=>void)=>handlers.set(name,fn),
+      setPointerCapture:(id:number)=>captured.add(id),hasPointerCapture:(id:number)=>captured.has(id),releasePointerCapture:(id:number)=>captured.delete(id),
+      hasAttribute:()=>tabindex,removeAttribute:()=>{tabindex=false;},set tabIndex(_v:number){tabindex=true;},focus:()=>{focused=true;},matches:()=>true};
+    const body={};
+    Object.defineProperty(globalThis,'document',{configurable:true,value:{body,addEventListener:(name:string,fn:(event:any)=>void)=>handlers.set(name,fn)}});
+    Object.assign(t.sphere,{canvas});
+    try {
+      (t.sphere as any).addEventListeners(canvas);
+      t.api.setMeshHiPSOrbitMode(true,true);
+      t.api.setMeshHiPSOrbitDistance(4000);
+      t.api.setMeshHiPSOrbitOrientation(45,55);
+      const before=t.api.getMeshHiPSOrbitTarget();
+      let prevented=0;
+      const evt=(extra:object={})=>({pointerId:1,button:0,clientX:100,clientY:100,shiftKey:false,preventDefault(){prevented++;},...extra});
+      canvas.onpointerdown(evt());
+      assert.equal(focused,true); assert.equal(captured.has(1),true);
+      canvas.onpointermove(evt({clientX:145,clientY:115}));
+      canvas.onpointerup(evt({clientX:145,clientY:115}));
+      assert.equal(captured.size,0);
+      assert.deepEqual(t.api.getMeshHiPSOrbitTarget(),before);
+      assert.ok(Math.abs(t.api.getMeshHiPSOrbitStats()!.azimuthDeg-27)<1e-10);
+      handlers.get('wheel')!(evt({deltaY:-100,deltaMode:0}));
+      assert.ok(t.api.getMeshHiPSOrbitStats()!.distanceMeters<4000);
+      const stats=t.api.getMeshHiPSOrbitStats();
+      handlers.get('keydown')!(evt({key:'ArrowUp',target:{}}));
+      assert.deepEqual(t.api.getMeshHiPSOrbitStats(),stats); // text fields are not intercepted
+      handlers.get('keydown')!(evt({key:'ArrowUp',target:canvas}));
+      assert.ok(t.api.getMeshHiPSOrbitStats()!.inclinationDeg<stats!.inclinationDeg);
+      canvas.onpointerdown(evt());
+      handlers.get('pointercancel')!(evt());
+      assert.equal(captured.size,0);
+      canvas.onpointerdown(evt());
+      Object.assign(t.sphere,{clearGridLabelsForDomain(){},applyDomainBackground(){},updateHiPSTileAcquisition(){},emitCameraChanged(){},updateCentralPoint(){}});
+      t.sphere.setActiveDomain('earth');
+      assert.equal(captured.size,0); assert.equal(tabindex,false);
+      canvas.onpointerup(evt()); // late release must not enter radial picking
+      assert.equal(t.api.getMeshHiPSOrbitTarget(),null);
+      assert.deepEqual(Array.from(t.view),Array.from(t.parked.getCameraMatrix()));
+      assert.ok(prevented>=6);
+    } finally {
+      global.insideSphere=old;
+      if(originalDocument) Object.defineProperty(globalThis,'document',originalDocument);
+      else delete (globalThis as any).document;
+    }
+  });
+
 });
