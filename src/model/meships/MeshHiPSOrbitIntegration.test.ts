@@ -179,7 +179,7 @@ describe('MeshHiPS orbital integration (opt-in)',()=>{
       t.api.setMeshHiPSOrbitMode(true,true);
       t.api.setMeshHiPSOrbitOrientation(45,55);
       t.api.setMeshHiPSOrbitDistance(4000);
-      t.api.setMeshHiPSOrbitTargetSelection(true);
+      t.api.setMeshHiPSOrbitTargetSelection(true,"reference-sphere");
       assert.equal(t.mesh.pickOrbitTarget(225,150),false); // no rendered frame yet
       t.mesh.drawOrbit(900,600);
       assert.equal(t.mesh.pickOrbitTarget(240,150),true);
@@ -190,10 +190,52 @@ describe('MeshHiPS orbital integration (opt-in)',()=>{
       t.api.setMeshHiPSOrbitDistance(17374000);
       t.api.setMeshHiPSOrbitOrientation(0,0);
       t.mesh.drawOrbit(900,600);
-      t.api.setMeshHiPSOrbitTargetSelection(true);
+      t.api.setMeshHiPSOrbitTargetSelection(true,"reference-sphere");
       assert.equal(t.mesh.pickOrbitTarget(0,0),false);
       assert.equal(t.api.getMeshHiPSOrbitStats()?.selectingTarget,true);
       assert.deepEqual(t.api.getMeshHiPSOrbitTarget(),target);
+    } finally {global.insideSphere=old;}
+  });
+  it('picks the nearest submitted real geometry, retains the physical anchor and never falls back to the sphere on a miss',()=>{
+    const t=subject(), old=global.insideSphere; global.insideSphere=false;
+    try {
+      const gl={drawingBufferWidth:900,drawingBufferHeight:600,canvas:{getBoundingClientRect:()=>({width:450,height:300})}};
+      Object.assign(t.internal,{_webgl:gl,_wireframe:false});
+      t.api.setMeshHiPSOrbitMode(true,true);
+      t.api.setMeshHiPSOrbitDistance(4000);
+      t.api.setMeshHiPSOrbitOrientation(45,0);
+      t.mesh.drawOrbit(900,600);
+      const camera=t.api.getMeshHiPSOrbitStats()!;
+      const target=camera.target, ref=1737400;
+      const makeGeometry=(height:number)=>{
+        const v=target.map(x=>x*(1+height/ref));
+        const p=[v[0]-.0002,v[1],v[2]-.0002,v[0]+.0002,v[1],v[2]-.0002,v[0],v[1],v[2]+.0002];
+        return {positions:new Float32Array(p),indices:new Uint32Array([0,1,2]),sourceXYZ:Float64Array.from(p,x=>x*ref),referenceRadius:ref};
+      };
+      const tile={order:10,ipix:65975};
+      Object.assign(t.internal,{_coverageTiles:[tile],_tiles:new Map([
+        ['10/65975',{pickGeometry:()=>[{kind:'surface',geometry:makeGeometry(0)},{kind:'feature',geometry:makeGeometry(12)}]}],
+        ['11/263900',{pickGeometry:()=>{throw Error('unsubmitted tile picked')}}],
+      ])});
+      t.api.setMeshHiPSOrbitTargetSelection(true,'surface');
+      assert.equal(t.mesh.pickOrbitTarget(225,150),true);
+      const picked=t.api.getMeshHiPSOrbitTarget()!;
+      assert.equal(picked.provenance,'mesh-feature');
+      assert.deepEqual(picked.pickedTile,tile);
+      assert.equal(picked.pickedTriangle,0);
+      assert.ok(Math.abs(picked.altitudeMeters-12)<0.2);
+      t.api.setMeshHiPSVerticalExaggeration(50);
+      t.mesh.drawOrbit(900,600);
+      assert.deepEqual(t.api.getMeshHiPSOrbitTarget(),picked);
+      assert.notDeepEqual(t.api.getMeshHiPSOrbitStats()!.displayTarget,t.api.getMeshHiPSOrbitStats()!.target);
+      t.api.setMeshHiPSOrbitTargetSelection(true,'surface');
+      Object.assign(t.internal,{_coverageTiles:[]});
+      assert.equal(t.mesh.pickOrbitTarget(225,150),false);
+      assert.deepEqual(t.api.getMeshHiPSOrbitTarget(),picked);
+      assert.equal(t.api.getMeshHiPSOrbitStats()!.selectingTarget,true);
+      assert.match(t.api.getMeshHiPSOrbitStats()!.pickMessage!,/No displayed triangle/);
+      t.api.setMeshHiPSOrbitTarget(56,11,0);
+      assert.equal(t.api.getMeshHiPSOrbitTarget()!.pickedTile,undefined);
     } finally {global.insideSphere=old;}
   });
   it('routes actual registered pointer, wheel and keyboard handlers only to the orbit, cancelling capture on exit',()=>{

@@ -19,9 +19,13 @@ import type { RadialShell, SphericalFrustumCoverage } from "../../SphericalFrust
 import MeshHiPSOrbitView from "./MeshHiPSOrbitView.js";
 import type { MeshHiPSOrbitFrame } from "./MeshHiPSOrbitView.js";
 import type { MeshHiPSFrustumBounds } from "./MeshHiPSDescriptor.js";
+import MeshHiPSSurfacePicker from "./MeshHiPSSurfacePicker.js";
+import type { MeshHiPSSurfaceHit } from "./MeshHiPSSurfacePicker.js";
 import RayPickingUtils from "../../utils/RayPickingUtils.js";
 import { sphericalToCartesian } from "../../utils/Utils.js";
 import { bootSetup } from "../../Config.js";
+
+export type MeshHiPSOrbitPickMode = "surface" | "reference-sphere";
 
 export interface MeshHiPSOrbitTarget {
   longitude: number;
@@ -30,7 +34,10 @@ export interface MeshHiPSOrbitTarget {
   worldXYZMeters: [number, number, number];
   referenceRadiusMeters: number;
   frame: "dataset-body-fixed";
-  provenance: "reference-sphere" | "explicit-coordinates" | "pan-projected";
+  provenance: "reference-sphere" | "explicit-coordinates" | "pan-projected" | "mesh-surface" | "mesh-feature";
+  /** Selection provenance at the moment of picking, not the current LOD. */
+  pickedTile?: MeshHiPSTileCoord;
+  pickedTriangle?: number;
 }
 
 export interface MeshHiPSOrbitStats {
@@ -45,6 +52,8 @@ export interface MeshHiPSOrbitStats {
   verticalFovDeg: number;
   horizontalFovDeg?: number;
   selectingTarget: boolean;
+  pickMode: MeshHiPSOrbitPickMode;
+  pickMessage?: string;
   verticalExaggeration: number;
   maxVerticalExaggeration: number;
   boundsStatus: MeshHiPSFrustumBounds["status"];
@@ -65,6 +74,9 @@ interface MeshHiPSOrbitState {
   radialOrder: number;
   provenance: MeshHiPSOrbitTarget["provenance"];
   selectingTarget: boolean;
+  pickMode: MeshHiPSOrbitPickMode;
+  pickMessage?: string;
+  anchor?: { hit: MeshHiPSSurfaceHit; tile: MeshHiPSTileCoord };
   bounds: MeshHiPSFrustumBounds;
   exaggeration: number;
   error?: string;
@@ -190,7 +202,7 @@ export class MeshHiPS extends AbstractSkyEntity {
     const target: [number, number, number] = [eye[0]/r, eye[1]/r, eye[2]/r];
     const camera = new OrbitCamera(target, target, r - 1, heading);
     this._orbit = { camera, bounds, radialOrder: this._currentOrder,
-      provenance: "reference-sphere", selectingTarget: false, exaggeration: 1 };
+      provenance: "reference-sphere", selectingTarget: false, pickMode: "surface", exaggeration: 1 };
   }
 
   disableOrbit(): void {
@@ -238,12 +250,13 @@ export class MeshHiPS extends AbstractSkyEntity {
   }
 
   private displayOrbitCamera(state: MeshHiPSOrbitState): OrbitCamera {
-    if (state.exaggeration === 1) return state.camera;
+    if (state.exaggeration === 1 && !state.anchor) return state.camera;
     const physical = state.camera, target = physical.getTarget();
     const radius = Math.hypot(...target);
     const displayRadius = 1 + state.exaggeration * (radius - 1);
     if (!(displayRadius > 0)) throw new RangeError("Exaggerated pivot radius must be positive");
-    const displayed = target.map(v => v * displayRadius / radius) as [number, number, number];
+    const displayed = state.anchor ? MeshHiPSSurfacePicker.displayPoint(state.anchor.hit,state.exaggeration)
+      : target.map(v => v * displayRadius / radius) as [number, number, number];
     const camera = new OrbitCamera(displayed, target, physical.getDistance(), physical.getHeading());
     const orientation = physical.getOrientation();
     camera.setOrientation(orientation.azimuth, orientation.inclination);
@@ -278,7 +291,8 @@ export class MeshHiPS extends AbstractSkyEntity {
       latitude: Math.atan2(z, Math.hypot(x,y)) * 180 / Math.PI,
       altitudeMeters: (radius - 1) * reference,
       worldXYZMeters: [x*reference,y*reference,z*reference], referenceRadiusMeters: reference,
-      frame: "dataset-body-fixed", provenance: state.provenance };
+      frame: "dataset-body-fixed", provenance: state.provenance,
+      ...(state.anchor ? { pickedTile: {...state.anchor.tile}, pickedTriangle: state.anchor.hit.triangle } : {}) };
   }
 
   setOrbitTarget(longitude: number, latitude: number, altitudeMeters = 0): void {
@@ -303,14 +317,19 @@ export class MeshHiPS extends AbstractSkyEntity {
     camera.setOrientation(orientation.azimuth, orientation.inclination);
     state.camera = camera;
     state.provenance = provenance;
+    state.anchor = undefined;
+    state.pickMessage = undefined;
     state.selectingTarget = false;
     state.cached = undefined;
     state.error = undefined;
   }
 
-  setOrbitTargetSelection(enabled: boolean): void {
+  setOrbitTargetSelection(enabled: boolean, mode: MeshHiPSOrbitPickMode = this._orbit?.pickMode ?? "surface"): void {
     if (!this._orbit) throw new Error("MeshHiPS orbital inspection is not active");
+    if (mode !== "surface" && mode !== "reference-sphere") throw new RangeError("Invalid orbit picking mode");
     this._orbit.selectingTarget = enabled;
+    this._orbit.pickMode = mode;
+    this._orbit.pickMessage = undefined;
   }
 
   /** A deliberate point pick, not a visibility sampling algorithm. CSS pixels. */
@@ -322,11 +341,34 @@ export class MeshHiPS extends AbstractSkyEntity {
     if (![x,y].every(Number.isFinite) || rect.width <= 0 || rect.height <= 0 ||
         x < 0 || y < 0 || x > rect.width || y > rect.height ||
         state.cached.key !== `${gl.drawingBufferWidth}/${gl.drawingBufferHeight}`) return false;
-    // RayPickingUtils uses the existing unit reference sphere (not mesh.radius in metres).
-    if (this._healpixGrid.radius !== 1 || Array.from(this._healpixGrid.center).some(v => v !== 0)) return false;
     const frame = state.cached.frame;
     const ray = RayPickingUtils.getRayFromMouse(x,y,frame.projection,gl,frame.view);
     const eye = state.cached.displayCamera.getCameraPosition();
+    if (state.pickMode === "surface") {
+      if (this._wireframe) { state.pickMessage = "Disable wireframe to pick a filled triangle."; return false; }
+      // Near/far are eye-space depths; convert to distance along this ray.
+      const forward = -(frame.view[2]*ray[0]+frame.view[6]*ray[1]+frame.view[10]*ray[2]);
+      const originDepth = -(frame.view[2]*eye[0]+frame.view[6]*eye[1]+frame.view[10]*eye[2]+frame.view[14]);
+      if (!(forward > 0)) return false;
+      const nearT = Math.max(0,(frame.near-originDepth)/forward);
+      let farT = (frame.far-originDepth)/forward;
+      let best: { hit: MeshHiPSSurfaceHit; tile: MeshHiPSTileCoord; kind: "surface" | "feature" } | undefined;
+      const drawnFeatures = new Set<string>();
+      // Only the last successfully drawn coverage, never requested/cached ancestors.
+      for (const coord of this._coverageTiles) {
+        const tile = this._tiles.get(this.tileKey(coord));
+        for (const {geometry,kind} of tile?.pickGeometry(drawnFeatures) ?? []) {
+          const hit = MeshHiPSSurfacePicker.pick(geometry,eye,ray,state.exaggeration,nearT,farT);
+          if (hit) { best={hit,tile:coord,kind}; farT=hit.distance; }
+        }
+      }
+      if (!best) { state.pickMessage = "No displayed triangle at this point; previous pivot retained."; return false; }
+      this.replaceOrbitTarget(best.hit.physical,best.kind === "feature" ? "mesh-feature" : "mesh-surface");
+      state.anchor = {hit:best.hit,tile:{...best.tile}};
+      return true;
+    }
+    // Explicit alternative: existing unit reference sphere, not a miss fallback.
+    if (this._healpixGrid.radius !== 1 || Array.from(this._healpixGrid.center).some(v => v !== 0)) return false;
     // From inside the nominal sphere the positive hit is the far side, not a local POI.
     if (Math.hypot(...eye) <= 1) return false;
     const t = RayPickingUtils.raySphere(eye,ray,this._healpixGrid);
@@ -376,6 +418,7 @@ export class MeshHiPS extends AbstractSkyEntity {
       azimuthDeg: state.camera.getOrientation().azimuth * 180 / Math.PI,
       inclinationDeg: state.camera.getOrientation().inclination * 180 / Math.PI,
       verticalFovDeg: bootSetup.camera_fov_deg, selectingTarget: state.selectingTarget,
+      pickMode: state.pickMode, ...(state.pickMessage ? {pickMessage:state.pickMessage} : {}),
       verticalExaggeration: state.exaggeration, maxVerticalExaggeration: this.maxExaggeration(state),
       ...(state.error ? { error: state.error } : {}),
       ...(cached ? { displayTarget: cached.displayCamera.getTarget(), displayPosition: cached.displayCamera.getCameraPosition(),

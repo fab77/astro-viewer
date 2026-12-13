@@ -60,7 +60,7 @@ import { xyzTileRequestScheduler } from "./model/earth/XYZTileRequestScheduler.j
 import { WMTSAdapter } from "./model/earth/WMTSAdapter.js";
 import { XYZMapDescriptor } from "./model/earth/XYZMapDescriptor.js";
 import { XYZMap } from "./model/earth/XYZMap.js";
-import { MeshHiPS, type MeshHiPSOrbitStats, type MeshHiPSOrbitTarget } from "./model/meships/MeshHiPS.js";
+import { MeshHiPS, type MeshHiPSOrbitStats, type MeshHiPSOrbitTarget, type MeshHiPSOrbitPickMode } from "./model/meships/MeshHiPS.js";
 import { MeshHiPSDescriptor } from "./model/meships/MeshHiPSDescriptor.js";
 import type { MeshHiPSDebugStats } from "./model/meships/MeshHiPSTypes.js";
 import { TerraPolylineSetGL } from "./model/terra/TerraPolylineSetGL.js";
@@ -1265,9 +1265,9 @@ class AstroSphere {
     this._activeMeshHiPS!.setOrbitTarget(longitude, latitude, altitudeMeters);
   }
 
-  setMeshHiPSOrbitTargetSelection(enabled: boolean): void {
+  setMeshHiPSOrbitTargetSelection(enabled: boolean, mode?: MeshHiPSOrbitPickMode): void {
     if (!this.meshOrbitActive()) throw new Error("MeshHiPS orbital inspection is not active");
-    this._activeMeshHiPS!.setOrbitTargetSelection(enabled);
+    this._activeMeshHiPS!.setOrbitTargetSelection(enabled, mode);
   }
 
   getMeshHiPSOrbitStats(): MeshHiPSOrbitStats | null {

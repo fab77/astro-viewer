@@ -45,18 +45,21 @@ function wireMeshOrbitControls() {
     </select>
     <label><input id="meshOrbitDiagnostic" type="checkbox"> Allow diagnostic bounds</label>
     <div id="meshOrbitDetails" class="stack" hidden>
+      <label for="meshOrbitPickMode">Target picking</label>
+      <select id="meshOrbitPickMode"><option value="surface">Real surface</option><option value="reference-sphere">Reference sphere</option></select>
       <button id="meshOrbitPick" type="button" class="secondary">Select target</button>
       <div id="meshOrbitPivot" class="mono" aria-live="off"></div>
       <div id="meshOrbitReadout" class="mono"></div>
       <div id="meshOrbitFov" class="mono"></div>
       <div id="meshOrbitLOD" class="mono"></div>
       <button id="meshOrbitReset" type="button" class="secondary">Reset orientation</button>
-      <small id="meshOrbitHelp">Drag: orbit · Shift+drag: pan · Scroll: zoom. Click canvas for keyboard arrows and +/−. Target picking uses the nominal sphere.</small>
+      <small id="meshOrbitHelp">Drag: orbit · Shift+drag: pan · Scroll: zoom. Click canvas for keyboard arrows and +/−. Select a target on the displayed mesh.</small>
     </div>`;
   panel.append(controls);
   const mode = controls.querySelector("#meshOrbitMode");
   const diagnostic = controls.querySelector("#meshOrbitDiagnostic");
   const details = controls.querySelector("#meshOrbitDetails");
+  const pickMode = controls.querySelector("#meshOrbitPickMode");
   const pick = controls.querySelector("#meshOrbitPick");
   const pivot = controls.querySelector("#meshOrbitPivot");
   const readout = controls.querySelector("#meshOrbitReadout");
@@ -91,10 +94,11 @@ function wireMeshOrbitControls() {
     details.style.display = stats ? "" : "none";
     for (const element of legacyReadouts) element.style.display = stats ? "none" : "";
     if (!stats || !target) return;
+    pickMode.value = stats.pickMode;
     pick.textContent = stats.selectingTarget ? "Cancel target selection" : "Select target";
     help.textContent = stats.selectingTarget
-      ? "Click a point on the nominal sphere; a miss leaves the previous target unchanged. Esc cancels."
-      : "Drag: orbit · Shift+drag: pan · Scroll: zoom. Click canvas for keyboard arrows and +/−. Target picking uses the nominal sphere.";
+      ? (stats.pickMessage || `Click ${stats.pickMode === "surface" ? "a displayed triangle" : "the nominal sphere"}; Esc cancels.`)
+      : "Drag: orbit · Shift+drag: pan · Scroll: zoom. Click canvas for keyboard arrows and +/−. Select a target on the displayed mesh.";
     pivot.textContent = `Pivot: ${target.longitude.toFixed(5)}°, ${target.latitude.toFixed(5)}° · ${target.altitudeMeters.toFixed(1)} m (${target.provenance})`;
     readout.textContent = `Distance: ${(stats.distanceMeters/1000).toFixed(3)} km · Az: ${stats.azimuthDeg.toFixed(1)}° · Tilt: ${stats.inclinationDeg.toFixed(1)}°`;
     fov.textContent = `Camera FoV Y: ${stats.verticalFovDeg.toFixed(1)}° · X: ${stats.horizontalFovDeg?.toFixed(1) ?? "—"}° · LOD FoV: ${stats.lodFoVDeg?.toFixed(4) ?? "—"}°`;
@@ -109,7 +113,8 @@ function wireMeshOrbitControls() {
   };
   scale.addEventListener("input", () => run(api => api.setMeshHiPSVerticalExaggeration(Number(scale.value))));
   mode.addEventListener("change", () => run(api => api.setMeshHiPSOrbitMode(mode.value === "orbit", diagnostic.checked)));
-  pick.addEventListener("click", () => run(api => api.setMeshHiPSOrbitTargetSelection(!api.getMeshHiPSOrbitStats()?.selectingTarget)));
+  pickMode.addEventListener("change", () => run(api => api.setMeshHiPSOrbitTargetSelection(false, pickMode.value)));
+  pick.addEventListener("click", () => run(api => api.setMeshHiPSOrbitTargetSelection(!api.getMeshHiPSOrbitStats()?.selectingTarget, pickMode.value)));
   controls.querySelector("#meshOrbitReset").addEventListener("click", () => run(api => api.setMeshHiPSOrbitOrientation(0,0)));
   // Refresh only while the Mesh tab is displayed (including API-driven mode changes).
   let timer;

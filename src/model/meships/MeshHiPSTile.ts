@@ -16,9 +16,12 @@ import type { MeshHiPSPublishedAsset, MeshHiPSRuntimeTile } from './MeshHiPSRunt
 import type { MeshHiPSAsset } from './MeshHiPSHierarchy.js'
 import type { MeshHiPSGpuMesh, MeshHiPSMesh, MeshHiPSTileCoord } from './MeshHiPSTypes.js'
 
+import type { MeshHiPSPickGeometry } from './MeshHiPSSurfacePicker.js'
+
 type Mat4 = Float32Array
 
 export class MeshHiPSTile {
+  private readonly _pickGeometry = new WeakMap<MeshHiPSGpuMesh, MeshHiPSPickGeometry>()
   private readonly _renderRadii = new WeakMap<MeshHiPSGpuMesh, number>()
   private _gpuMesh: MeshHiPSGpuMesh | null = null
   private _displayMesh: MeshHiPSGpuMesh | null = null
@@ -115,6 +118,22 @@ export class MeshHiPSTile {
     return true
   }
 
+  /** Geometry of the same complete surface/FEATURE selected by draw(). */
+  pickGeometry(drawnFeatures: Set<string>): { geometry: MeshHiPSPickGeometry; kind: 'surface' | 'feature' }[] {
+    const mesh = this._displayMesh ?? this._gpuMesh
+    if (this._disposed || !this._ready || !mesh) return []
+    const result: { geometry: MeshHiPSPickGeometry; kind: 'surface' | 'feature' }[] = []
+    const surface = this._pickGeometry.get(mesh)
+    if (surface) result.push({ geometry: surface, kind: 'surface' })
+    const sha = this._verifiedRuntimeTile?.featureAsset?.sha256
+    if (this._featureMesh && sha && !drawnFeatures.has(sha)) {
+      const feature = this._pickGeometry.get(this._featureMesh)
+      if (feature) result.push({ geometry: feature, kind: 'feature' })
+      drawnFeatures.add(sha)
+    }
+    return result
+  }
+
   private drawMesh(gpuMesh: MeshHiPSGpuMesh, wireframe: boolean, quadrants?: ReadonlySet<number>): void {
     const gl = this._webgl
     gl.bindBuffer(gl.ARRAY_BUFFER, gpuMesh.positionBuffer)
@@ -202,7 +221,7 @@ export class MeshHiPSTile {
     const indices = Uint32Array.from(mesh.triangles.flat())
     if (this._diagnosticN2 && !normals) throw new Error('N2 diagnostic repair normals missing')
     return this.uploadMesh(MHRHPMeshParser.toRenderMesh(positions, indices,
-      this._verifiedSurface.referenceRadiusMeters, normals), false)
+      this._verifiedSurface.referenceRadiusMeters, normals), false, positions, this._verifiedSurface.referenceRadiusMeters)
   }
 
   replaceDisplayMesh(mesh: MeshHiPSGpuMesh | null): MeshHiPSGpuMesh | null {
@@ -213,6 +232,7 @@ export class MeshHiPSTile {
 
   releaseMesh(mesh: MeshHiPSGpuMesh | null): void {
     if (!mesh) return
+    this._pickGeometry.delete(mesh)
     const gl = this._webgl
     if (mesh.positionBuffer) gl.deleteBuffer(mesh.positionBuffer)
     if (mesh.normalBuffer) gl.deleteBuffer(mesh.normalBuffer)
@@ -243,12 +263,17 @@ export class MeshHiPSTile {
 
       let mesh: MeshHiPSMesh
       let featureMesh: MeshHiPSMesh | undefined
+      let sourceXYZ: Float64Array | undefined
+      let featureXYZ: Float64Array | undefined
+      let referenceRadius: number | undefined
       let runtimeTile: MeshHiPSRuntimeTile | undefined
       if (typeof data === 'string') {
         mesh = OBJMeshParser.parse(data)
       } else if (mhrhp && this._asset) {
         if (data.byteLength !== this._asset.bytes) throw new Error('MHRHP asset byte count mismatch')
         const surface = await MHRHPMeshParser.decode(data, this.coord, this._asset.sha256)
+        sourceXYZ = surface.worldXYZ
+        referenceRadius = surface.referenceRadiusMeters
         if (this._asset.publication) {
           if (!this._url.endsWith(this._asset.file)) throw new Error('Public MHRHP asset URL mismatch')
           const baseUrl = this._url.slice(0, -this._asset.file.length)
@@ -257,6 +282,7 @@ export class MeshHiPSTile {
           if (runtimeTile.feature) {
             const feature = runtimeTile.feature
             const localXYZ = Float64Array.from(feature.worldXYZ, (value, i) => value - runtimeTile!.bodyCenterXYZ[i % 3])
+            featureXYZ = localXYZ
             featureMesh = MHRHPMeshParser.toRenderMesh(localXYZ, feature.indices, surface.referenceRadiusMeters)
           }
         } else {
@@ -285,9 +311,9 @@ export class MeshHiPSTile {
       }
       if (this._disposed) return
 
-      const surfaceMesh = this.uploadMesh(mesh, !mhrhp)
+      const surfaceMesh = this.uploadMesh(mesh, !mhrhp, sourceXYZ, referenceRadius)
       try {
-        this._featureMesh = featureMesh ? this.uploadMesh(featureMesh, false) : null
+        this._featureMesh = featureMesh ? this.uploadMesh(featureMesh, false, featureXYZ, referenceRadius) : null
       } catch (error) {
         this.releaseMesh(surfaceMesh)
         throw error
@@ -311,7 +337,7 @@ export class MeshHiPSTile {
     }
   }
 
-  private uploadMesh(mesh: MeshHiPSMesh, useQuadrants: boolean): MeshHiPSGpuMesh {
+  private uploadMesh(mesh: MeshHiPSMesh, useQuadrants: boolean, sourceXYZ?: Float64Array, referenceRadius?: number): MeshHiPSGpuMesh {
     const gl = this._webgl
     const allocatedBuffers: WebGLBuffer[] = []
     const createBuffer = (): WebGLBuffer => {
@@ -373,6 +399,9 @@ export class MeshHiPSTile {
         radiusSquared = Math.max(radiusSquared, x * x + y * y + z * z)
       }
       this._renderRadii.set(uploaded, Math.sqrt(radiusSquared))
+      if (sourceXYZ && referenceRadius) this._pickGeometry.set(uploaded, {
+        positions: mesh.positions, indices: mesh.indices, sourceXYZ, referenceRadius,
+      })
       return uploaded
     } catch (error) {
       for (const buffer of allocatedBuffers) gl.deleteBuffer(buffer)
