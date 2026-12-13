@@ -18,6 +18,11 @@ export interface RadialShell {
   maxRadius: number;
 }
 
+export interface SphericalFrustumRoot {
+  order: number;
+  ipix: number;
+}
+
 export interface SphericalFrustumCoverage {
   requestedOrder: number;
   order: number;
@@ -42,6 +47,81 @@ export default class SphericalFrustumFoV {
   compute(view: ReadonlyMat4, projection: ReadonlyMat4, shell: RadialShell,
           requestedOrder: number, maxTiles: number,
           ownerAngularRadii?: readonly number[]): SphericalFrustumCoverage {
+    return this.query(view, projection, shell, requestedOrder, maxTiles, ownerAngularRadii);
+  }
+
+  /**
+   * Restrict a small verified regional forest to its published NESTED roots.
+   * Bound the complete descendant set before visiting it; cap each root by
+   * the actual descendant centres, then use the same inclusive multi-disc
+   * query as the global path. No sampled screen rays or DEM intersections.
+   * A large regional forest may deliberately stay at a coarser uniform order.
+   */
+  computeRegional(view: ReadonlyMat4, projection: ReadonlyMat4, shell: RadialShell,
+                  requestedOrder: number, maxTiles: number,
+                  ownerAngularRadii: readonly number[],
+                  roots: readonly SphericalFrustumRoot[]): SphericalFrustumCoverage {
+    const rootOrder = roots[0]?.order;
+    if (!Number.isInteger(requestedOrder) || requestedOrder < 0 || requestedOrder > SphericalFrustumFoV.MAX_ORDER ||
+        !Number.isSafeInteger(maxTiles) || maxTiles < 12 || !roots.length || roots.length > maxTiles ||
+        !Number.isInteger(rootOrder) || rootOrder < 0 || rootOrder > requestedOrder ||
+        roots.some(root => root.order !== rootOrder || !Number.isSafeInteger(root.ipix) ||
+          root.ipix < 0 || root.ipix >= 12 * 4 ** rootOrder) ||
+        new Set(roots.map(root => root.ipix)).size !== roots.length ||
+        ownerAngularRadii.length !== requestedOrder + 1 ||
+        ownerAngularRadii.some(r => !Number.isFinite(r) || r < 0 || r > Math.PI)) {
+      throw new RangeError("Invalid regional spherical frustum scope");
+    }
+    let targetOrder = requestedOrder;
+    while (roots.length * 4 ** (targetOrder - rootOrder) > maxTiles) targetOrder--;
+    const rootHealpix = new Healpix(2 ** rootOrder);
+
+    let queryCount = 0;
+    let order = targetOrder;
+    const results: Array<{ root: SphericalFrustumRoot; coverage: SphericalFrustumCoverage }> = [];
+    // Preserve the maximum finer-owner padding at the budget-limited order.
+    const padding = ownerAngularRadii.slice(0, targetOrder + 1);
+    padding[targetOrder] = Math.max(...ownerAngularRadii.slice(targetOrder));
+    for (const root of roots) {
+      const center = rootHealpix.pix2vec(root.ipix);
+      let radius = 0;
+      for (let o = rootOrder; o <= targetOrder; o++) {
+        const healpix = new Healpix(2 ** o);
+        const count = 4 ** (o - rootOrder);
+        for (let pixel = root.ipix * count; pixel < (root.ipix + 1) * count; pixel++) {
+          const v = healpix.pix2vec(pixel);
+          radius = Math.max(radius, Math.acos(Math.max(-1, Math.min(1, center.dot(v)))));
+        }
+      }
+      const coverage = this.query(view, projection, shell, targetOrder, maxTiles, padding,
+        { normal: center, radius: Math.min(Math.PI, radius + 1e-7) });
+      queryCount += coverage.queryCount;
+      if (coverage.pixels.length) order = Math.min(order, Math.max(rootOrder, coverage.order));
+      results.push({ root, coverage });
+    }
+    const pixels = new Set<number>();
+    for (const { root, coverage } of results) {
+      if (coverage.order < rootOrder) {
+        const ancestor = Math.floor(root.ipix / 4 ** (rootOrder - coverage.order));
+        if (coverage.pixels.includes(ancestor)) {
+          // This branch can only occur when the common order is rootOrder.
+          pixels.add(root.ipix);
+        }
+        continue;
+      }
+      const rootScale = 4 ** (coverage.order - rootOrder);
+      for (const pixel of coverage.pixels) {
+        if (Math.floor(pixel / rootScale) !== root.ipix) continue;
+        pixels.add(Math.floor(pixel / 4 ** (coverage.order - order)));
+      }
+    }
+    return { requestedOrder, order, pixels: [...pixels].sort((a,b) => a-b),
+      budgetLimited: order < requestedOrder, queryCount };
+  }
+
+  private query(view: ReadonlyMat4, projection: ReadonlyMat4, shell: RadialShell,
+                requestedOrder: number, maxTiles: number, ownerAngularRadii?: readonly number[],
+                scope?: { normal: Vec3; radius: number }): SphericalFrustumCoverage {
     if (!Number.isInteger(requestedOrder) || requestedOrder < 0 ||
         requestedOrder > SphericalFrustumFoV.MAX_ORDER) {
       throw new RangeError("Unsupported spherical frustum order");
@@ -105,6 +185,10 @@ export default class SphericalFrustumFoV {
           normals.push(caps.normals[i]);
           radii.push(radius);
         }
+      }
+      if (scope && scope.radius < Math.PI) {
+        normals.push(scope.normal);
+        radii.push(scope.radius);
       }
       pixels = new Healpix(2 ** order).queryMultiDisc(normals, radii, 1).toArray();
       queryCount++;

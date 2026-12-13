@@ -59,6 +59,7 @@ import {
   type SensorConeOptions,
 } from "./model/terra/SensorConeGL.js";
 import { MeshHiPSDescriptor } from "./model/meships/MeshHiPSDescriptor.js";
+import type { MeshHiPSOrbitStats } from "./model/meships/MeshHiPS.js";
 import type {
   MeshHiPSConfig,
   MeshHiPSDebugStats,
@@ -672,6 +673,23 @@ export class AstroViewer {
 
   activateMeshHiPS(config: MeshHiPSConfig): void {
     this.astroSphere.activateMeshHiPS(new MeshHiPSDescriptor(config));
+  }
+
+  /** Opt-in physical 1x inspection; diagnostic metadata requires explicit consent. */
+  setMeshHiPSOrbitMode(enabled: boolean, allowDiagnostic = false): void {
+    this.astroSphere.setMeshHiPSOrbitMode(enabled, allowDiagnostic);
+  }
+
+  setMeshHiPSOrbitOrientation(azimuthDeg: number, inclinationDeg: number): void {
+    this.astroSphere.setMeshHiPSOrbitOrientation(azimuthDeg, inclinationDeg);
+  }
+
+  setMeshHiPSOrbitDistance(distanceMeters: number): void {
+    this.astroSphere.setMeshHiPSOrbitDistance(distanceMeters);
+  }
+
+  getMeshHiPSOrbitStats(): MeshHiPSOrbitStats | null {
+    return this.astroSphere.getMeshHiPSOrbitStats();
   }
 
   setMeshHiPSColor(color: [number, number, number, number]): void {

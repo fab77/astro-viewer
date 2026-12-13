@@ -59,6 +59,8 @@ export class MeshHiPSHierarchy {
       new URL('./MeshHiPSSeamWorker.js', import.meta.url), { type: 'module' })) {}
 
   get frontier(): MeshHiPSTileCoord[] { return this._frontier.slice() }
+  /** Published roots are exposed only after the existing metadata gate. */
+  get roots(): MeshHiPSTileCoord[] { return this._roots.map(root => ({ ...root })) }
   get error(): string | undefined { return this._error }
 
   asset(coord: MeshHiPSTileCoord): MeshHiPSAsset | undefined {

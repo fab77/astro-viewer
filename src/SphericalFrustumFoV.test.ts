@@ -249,3 +249,40 @@ describe("SphericalFrustumFoV (isolated conservative coverage)", () => {
   });
 
 });
+
+describe("SphericalFrustumFoV regional forest", () => {
+  it("retains regional O11 DIRECT owners with a full-depth frustum", () => {
+    const hp = new Healpix(2 ** 10), v = hp.pix2vec(65975);
+    const p = pose([v.x,v.y,v.z],55,1.4,0.0023);
+    const projection = mat4.perspective(mat4.create(),34*Math.PI/180,1.4,0.0001,Infinity);
+    const bounds = { minRadius:1737384/1737400, maxRadius:1737425/1737400 };
+    const padding = [...new Array<number>(10).fill(0),0.000752906737286812,0.0008510961748966465];
+    const selected = selector.computeRegional(p.view,projection,bounds,11,384,padding,[{order:10,ipix:65975}]);
+    assert.equal(selected.order,11);
+    assert.ok(selected.pixels.includes(263901));
+    assert.ok(selected.pixels.every(id=>Math.floor(id/4)===65975));
+    assert.equal(selected.budgetLimited,false);
+  });
+  it("retains the off-owner DIRECT feature when the scope is regional", () => {
+    const point: XYZ = [0.5394999530097184,0.820123929251525,0.19067580356468358];
+    const eye = point.map(x=>x*(1+0.0005/Math.hypot(...point))) as XYZ;
+    const view = mat4.lookAt(mat4.create(),eye,point,[0,0,1]);
+    const projection = mat4.ortho(mat4.create(),-0.000002,0.000002,-0.000002,0.000002,0.0001,0.001);
+    const padding = [...new Array<number>(10).fill(0),0.000752906737286812,0.0008510961748966465];
+    const result = selector.computeRegional(view,projection,{minRadius:1737384/1737400,maxRadius:1737425/1737400},11,384,padding,[{order:10,ipix:65975}]);
+    assert.equal(result.order,11);
+    assert.ok(result.pixels.includes(263901));
+    assert.ok(result.pixels.every(id=>Math.floor(id/4)===65975));
+  });
+  it("limits a multi-root forest without truncating descendants", () => {
+    const view = mat4.lookAt(mat4.create(),[0,0,3],[0,0,0],[0,1,0]);
+    const projection = mat4.ortho(mat4.create(),-2,2,-2,2,0.1,6);
+    const roots = [{order:10,ipix:65975},{order:10,ipix:65981}];
+    const result = selector.computeRegional(view,projection,shell,13,12,new Array(14).fill(0),roots);
+    assert.ok(result.order>=10 && result.order<=11);
+    assert.equal(result.budgetLimited,true);
+    const n = 4**(result.order-10);
+    assert.deepEqual(result.pixels,roots.flatMap(root=>Array.from({length:n},(_,i)=>root.ipix*n+i)));
+    assert.throws(()=>selector.computeRegional(view,projection,shell,13,12,new Array(14).fill(0),[roots[0],roots[0]]),RangeError);
+  });
+});

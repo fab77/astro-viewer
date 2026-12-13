@@ -13,6 +13,38 @@ import { MeshHiPSTile } from "./MeshHiPSTile.js";
 import { MeshHiPSHierarchy } from "./MeshHiPSHierarchy.js";
 import type { MeshHiPSDebugStats, MeshHiPSTileCoord } from "./MeshHiPSTypes.js";
 import type { HealpixVisibilityState } from "../hips/VisibleTilesManager.js";
+import OrbitCamera from "../../OrbitCamera.js";
+import SphericalFrustumFoV from "../../SphericalFrustumFoV.js";
+import type { SphericalFrustumCoverage } from "../../SphericalFrustumFoV.js";
+import MeshHiPSOrbitView from "./MeshHiPSOrbitView.js";
+import type { MeshHiPSOrbitFrame } from "./MeshHiPSOrbitView.js";
+import type { MeshHiPSFrustumBounds } from "./MeshHiPSDescriptor.js";
+import { bootSetup } from "../../Config.js";
+
+export interface MeshHiPSOrbitStats {
+  target: [number, number, number];
+  position: [number, number, number];
+  distanceMeters: number;
+  boundsStatus: MeshHiPSFrustumBounds["status"];
+  requestedOrder?: number;
+  selectedOrder?: number;
+  candidateCount?: number;
+  coarseFallback?: boolean;
+  budgetLimited?: boolean;
+  queryCount?: number;
+  near?: number;
+  far?: number;
+  lodFoVDeg?: number;
+  error?: string;
+}
+
+interface MeshHiPSOrbitState {
+  camera: OrbitCamera;
+  radialOrder: number;
+  bounds: MeshHiPSFrustumBounds;
+  error?: string;
+  cached?: { key: string; coarseFallback: boolean; frame: MeshHiPSOrbitFrame; coverage: SphericalFrustumCoverage; visibility: HealpixVisibilityState };
+}
 
 export class MeshHiPS extends AbstractSkyEntity {
   private _shaderProgram: MeshHiPSShaderProgram;
@@ -25,6 +57,7 @@ export class MeshHiPS extends AbstractSkyEntity {
   private _wireframe: boolean;
   private _disposed = false;
   private _hierarchy?: MeshHiPSHierarchy;
+  private _orbit?: MeshHiPSOrbitState;
 
   constructor(
     radius: number,
@@ -112,25 +145,138 @@ export class MeshHiPS extends AbstractSkyEntity {
     return this._currentOrder;
   }
 
+  get orbitEnabled(): boolean { return this._orbit !== undefined; }
+
+  /** First opt-in physical 1x mode. The radial camera remains parked. */
+  enableOrbit(eye: [number, number, number], heading: [number, number, number], allowDiagnostic: boolean): void {
+    if (this._disposed || !this._hierarchy) throw new Error("Orbital inspection requires a hierarchical MHRHP dataset");
+    const bounds = this._descriptor.readFrustumBounds(allowDiagnostic);
+    if (!bounds) throw new Error("Orbital inspection requires accepted frustum bounds metadata");
+    if (this._descriptor.maxOrder > 13 || this._descriptor.maxCachedTiles < 12) {
+      throw new Error("Orbital inspection requires Order <= 13 and a visibility budget of at least 12");
+    }
+    // The existing MeshHiPS layer is body-centred, with an identity model
+    // matrix. Do not mix body-space coverage with a transformed model.
+    if (Array.from(this.getModelMatrix()).some((v, i) => v !== (i % 5 === 0 ? 1 : 0))) {
+      throw new Error("Orbital inspection currently requires a body-centred untransformed mesh");
+    }
+    const r = Math.hypot(...eye);
+    if (!Number.isFinite(r) || r <= 1) throw new Error("Start orbital inspection from an exterior radial view");
+    const target: [number, number, number] = [eye[0]/r, eye[1]/r, eye[2]/r];
+    const camera = new OrbitCamera(target, target, r - 1, heading);
+    this._orbit = { camera, bounds, radialOrder: this._currentOrder };
+  }
+
+  disableOrbit(): void {
+    if (this._orbit) this._currentOrder = this._orbit.radialOrder;
+    this._orbit = undefined;
+  }
+
+  setOrbitOrientation(azimuthDeg: number, inclinationDeg: number): void {
+    if (!this._orbit) throw new Error("MeshHiPS orbital inspection is not active");
+    if (!Number.isFinite(azimuthDeg) || !Number.isFinite(inclinationDeg) || inclinationDeg < 0 || inclinationDeg > 80) {
+      throw new RangeError("Orbital inclination must be in [0, 80] degrees");
+    }
+    this._orbit.camera.setOrientation(azimuthDeg * Math.PI / 180, inclinationDeg * Math.PI / 180);
+    this._orbit.cached = undefined;
+    this._orbit.error = undefined;
+  }
+
+  setOrbitDistance(distanceMeters: number): void {
+    if (!this._orbit) throw new Error("MeshHiPS orbital inspection is not active");
+    const distance = distanceMeters / this._descriptor.meshRadius;
+    if (!Number.isFinite(distance) || distance < 1e-6) throw new RangeError("Orbital distance must be at least one millionth of the reference radius");
+    this._orbit.camera.setDistance(distance);
+    this._orbit.cached = undefined;
+    this._orbit.error = undefined;
+  }
+
+  getOrbitStats(): MeshHiPSOrbitStats | null {
+    const state = this._orbit;
+    if (!state) return null;
+    const cached = state.cached;
+    return { target: state.camera.getTarget(), position: state.camera.getCameraPosition(),
+      distanceMeters: state.camera.getDistance() * this._descriptor.meshRadius, boundsStatus: state.bounds.status,
+      ...(state.error ? { error: state.error } : {}),
+      ...(cached ? { requestedOrder: cached.frame.requestedOrder, selectedOrder: cached.coverage.order,
+        candidateCount: cached.coverage.pixels.length, coarseFallback: cached.coarseFallback, budgetLimited: cached.coverage.budgetLimited,
+        queryCount: cached.coverage.queryCount, near: cached.frame.near, far: cached.frame.far,
+        lodFoVDeg: cached.frame.lodFoVDeg } : {}) };
+  }
+
+  drawOrbit(width: number, height: number): void {
+    const state = this._orbit;
+    if (!state || this._disposed || !this._hierarchy || width <= 0 || height <= 0) return;
+    this._hierarchy.start();
+    const roots = this._hierarchy.roots;
+    // Wait for the existing verified hierarchy metadata, not a second reader.
+    if (!roots.length) return;
+    const key = `${width}/${height}`;
+    if (!state.cached || state.cached.key !== key) {
+      if (state.error) return;
+      try {
+        const frame = new MeshHiPSOrbitView().compute(state.camera, state.bounds.shell, {
+          aspect: width / height, verticalFovDeg: bootSetup.camera_fov_deg, nearPlane: bootSetup.camera_near_plane,
+          minOrder: this.minOrder, maxOrder: this.maxOrder, currentOrder: this._currentOrder,
+          fixedOrder: this._descriptor.fixedOrder ? this._descriptor.selectedOrder : undefined,
+        });
+        const selector = new SphericalFrustumFoV();
+        const padding = state.bounds.ownerAngularRadii.slice(0, frame.requestedOrder + 1);
+        const globalForest = roots.length === 12 && roots.every(root => root.order === 0);
+        const coverage = globalForest
+          ? selector.compute(frame.view, frame.projection, state.bounds.shell, frame.requestedOrder,
+            this._descriptor.maxCachedTiles, padding)
+          : selector.computeRegional(frame.view, frame.projection, state.bounds.shell, frame.requestedOrder,
+            this._descriptor.maxCachedTiles, padding, roots);
+        const ancestorsMap = new Map<number, number[]>();
+        for (let order = this.minOrder; order <= coverage.order; order++) {
+          ancestorsMap.set(order, [...new Set(coverage.pixels.map(pixel =>
+            Math.floor(pixel / 4 ** (coverage.order - order))))]);
+        }
+        // A coarse fallback may contain geometry not present in the selected
+        // finer cut. Keep all verified regional roots eligible for the existing
+        // hierarchy; the GPU clips their geometry against the same projection.
+        // Empty finer selections deliberately request only the coarse roots.
+        const coarseFallback = !globalForest && !coverage.pixels.length;
+        if (coarseFallback) {
+          coverage.order = this.minOrder;
+          coverage.pixels = roots.map(root => root.ipix);
+          ancestorsMap.clear();
+          ancestorsMap.set(this.minOrder, coverage.pixels);
+        }
+        state.cached = { key, coarseFallback, frame, coverage, visibility: {
+          visibleTilesByOrder: { order: coverage.order, pixels: coverage.pixels }, ancestorsMap,
+        } };
+      } catch (error) {
+        state.cached = undefined;
+        state.error = String(error);
+        console.warn("[MeshHiPS] orbital view refused", error);
+        return;
+      }
+    }
+    if (!state.cached) return;
+    const { frame, visibility } = state.cached;
+    this.drawFrame(frame.view as Float32Array, frame.projection as Float32Array, visibility, false, true);
+  }
+
   draw(input: SkyEntityDrawInput): void {
     if (this._disposed) return;
     const vMatrix = input.camera.getCameraMatrix() as Float32Array;
     if (!vMatrix || !input.pMatrix) return;
+    this.drawFrame(vMatrix, input.pMatrix as Float32Array,
+      this._healpixGrid.visibleTilesManager, input.cameraMoving, false);
+  }
 
+  private drawFrame(vMatrix: Float32Array, pMatrix: Float32Array, visibility: HealpixVisibilityState,
+                    cameraMoving: boolean | undefined, orbital: boolean): void {
     const surfaceOnly = this._descriptor.tileFormat === "mhrhp" && !this._hierarchy;
     this._currentOrder = surfaceOnly
       ? this._descriptor.selectedOrder
-      : Math.max(
-        this._descriptor.minOrder,
-        Math.min(
-          this._descriptor.maxOrder,
-          this._healpixGrid.visibleTilesManager.visibleTilesByOrder.order,
-        ),
-      );
-    this._visibleTiles = this.resolveVisibleTiles();
+      : Math.max(this._descriptor.minOrder, Math.min(this._descriptor.maxOrder, visibility.visibleTilesByOrder.order));
+    this._visibleTiles = this.resolveVisibleTiles(visibility);
     const hierarchy = surfaceOnly
       ? new Map([[this._currentOrder, this._visibleTiles.map(tile => tile.ipix)]])
-      : this.resolveHierarchyTiles();
+      : this.resolveHierarchyTiles(visibility);
     this._coverageTiles = [];
     if (this._hierarchy) {
       this._hierarchy.start();
@@ -139,7 +285,7 @@ export class MeshHiPS extends AbstractSkyEntity {
       // coverage resident until the complete replacement passes the seam gate.
       this._requestedTiles = [...this._hierarchy.frontier, ...candidate];
       this.ensureTiles(this._requestedTiles);
-      if (!input.cameraMoving || !this._hierarchy.frontier.length) {
+      if (!cameraMoving || !this._hierarchy.frontier.length) {
         this._hierarchy.commit(candidate, this._tiles);
       }
       if (candidate.length) this._coverageTiles = this._hierarchy.frontier;
@@ -152,7 +298,6 @@ export class MeshHiPS extends AbstractSkyEntity {
     this.evictCached();
 
     const gl = this._webgl;
-    const pMatrix = input.pMatrix as Float32Array;
     const mMatrix = this.getModelMatrix() as Float32Array;
     const wasCullFace = gl.isEnabled(gl.CULL_FACE);
     const wasDepthTest = gl.isEnabled(gl.DEPTH_TEST);
@@ -167,7 +312,7 @@ export class MeshHiPS extends AbstractSkyEntity {
       // Draw the complete decoded triangles, never regenerate quadrant indices.
       const drawTiles = this._hierarchy ? this._coverageTiles.slice() : this._visibleTiles;
       this._coverageTiles = [];
-      const meshProjection = this.meshProjection(pMatrix, vMatrix, mMatrix, drawTiles);
+      const meshProjection = orbital ? pMatrix : this.meshProjection(pMatrix, vMatrix, mMatrix, drawTiles);
       const drawnFeatures = new Set<string>();
       for (const coord of drawTiles) {
         const tile = this._tiles.get(this.tileKey(coord));
@@ -256,6 +401,7 @@ export class MeshHiPS extends AbstractSkyEntity {
   dispose(): void {
     if (this._disposed) return;
     this._disposed = true;
+    this.disableOrbit();
     this._hierarchy?.dispose();
 
     for (const tile of this._tiles.values()) tile.dispose();
@@ -278,9 +424,7 @@ export class MeshHiPS extends AbstractSkyEntity {
     this.shaderProgram = null;
   }
 
-  private resolveVisibleTiles(): MeshHiPSTileCoord[] {
-    const manager: HealpixVisibilityState | undefined =
-      this._healpixGrid.visibleTilesManager;
+  private resolveVisibleTiles(manager: HealpixVisibilityState | undefined): MeshHiPSTileCoord[] {
 
     const byOrder = manager?.visibleTilesByOrder;
     const pixels =
@@ -298,9 +442,9 @@ export class MeshHiPS extends AbstractSkyEntity {
     return [];
   }
 
-  private resolveHierarchyTiles(): Map<number, number[]> {
+  private resolveHierarchyTiles(visibility: HealpixVisibilityState): Map<number, number[]> {
     const hierarchy = new Map<number, number[]>();
-    for (const [order, ipixes] of this._healpixGrid.visibleTilesManager.ancestorsMap) {
+    for (const [order, ipixes] of visibility.ancestorsMap) {
       if (order >= this._descriptor.minOrder && order <= this._currentOrder) {
         hierarchy.set(order, ipixes);
       }
