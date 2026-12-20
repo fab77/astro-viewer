@@ -267,10 +267,19 @@ describe('MeshHiPSTile lifecycle', () => {
   })
 
 
-  it('uploads a SHA-verified independent public FEATURE and refuses corrupt FEATURE bytes', async () => {
+  it.each(['legacy', 'shared'] as const)('uploads a SHA-verified %s public FEATURE and refuses corrupt bytes', async layout => {
     if (!globalThis.crypto?.subtle) Object.defineProperty(globalThis, 'crypto', { value: webcrypto, configurable: true })
     const data = JSON.parse(readFileSync(new URL('../../../test/fixtures/meships/f15-public-families.json', import.meta.url), 'utf8')).direct
     const root = { order: 10, ipix: 65975 }
+    if (layout === 'shared') {
+      const feature = data.index.assets.feature
+      const oldFile = feature.file
+      const sharedFile = `feature/${feature.sha256}.glb`
+      data.files[sharedFile] = data.files[oldFile]
+      delete data.files[oldFile]
+      feature.file = sharedFile
+      for (const record of data.index.tiles) if (record.feature) record.feature.file = sharedFile
+    }
     const asset = MeshHiPSRuntime.readFamily(data.index, root, 11, 1737400).find(a => a.ipix === root.ipix)!
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined)
     for (const corrupt of [false, true]) {
@@ -288,6 +297,7 @@ describe('MeshHiPSTile lifecycle', () => {
       expect(tile.failed).toBe(corrupt)
       expect(gl.createBuffer).toHaveBeenCalledTimes(corrupt ? 0 : 8)
       expect(fetchMock).toHaveBeenCalledTimes(2)
+      expect(fetchMock).toHaveBeenCalledWith('/moon/' + asset.publication.feature!.file, expect.anything())
       const drawn = new Set<string>()
       if (!corrupt) {
         expect(tile.pickGeometry(drawn).map(p=>p.kind)).toEqual(['surface','feature'])
@@ -299,5 +309,25 @@ describe('MeshHiPSTile lifecycle', () => {
     }
     expect(warn).toHaveBeenCalledTimes(1)
   })
+
+  it.each(['wrong-hash', 'foreign-path', 'traversal', 'absolute', 'query', 'child-mismatch'] as const)(
+    'refuses an invalid shared FEATURE reference: %s', mode => {
+      const data = JSON.parse(readFileSync(new URL('../../../test/fixtures/meships/f15-public-families.json', import.meta.url), 'utf8')).direct
+      const root = { order: 10, ipix: 65975 }
+      const feature = data.index.assets.feature
+      const sharedFile = `feature/${feature.sha256}.glb`
+      const invalid = {
+        'wrong-hash': `feature/${'0'.repeat(64)}.glb`,
+        'foreign-path': `other/${feature.sha256}.glb`,
+        traversal: `feature/../${sharedFile}`,
+        absolute: `https://example.invalid/${sharedFile}`,
+        query: `${sharedFile}?v=1`,
+        'child-mismatch': sharedFile,
+      }[mode]
+      feature.file = invalid
+      for (const record of data.index.tiles) if (record.feature) record.feature.file = invalid
+      if (mode === 'child-mismatch') data.index.tiles.find((record: { order: number }) => record.order === 11).feature.file = `feature/${'0'.repeat(64)}.glb`
+      expect(() => MeshHiPSRuntime.readFamily(data.index, root, 11, 1737400)).toThrow('MHRHP runtime:')
+    })
 
 })

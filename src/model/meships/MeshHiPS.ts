@@ -10,6 +10,7 @@ import { fovHelper } from "../hips/FoVHelper.js";
 import { MeshHiPSShaderProgram } from "../../shader/MeshHiPSShaderProgram.js";
 import { MeshHiPSDescriptor } from "./MeshHiPSDescriptor.js";
 import { MeshHiPSTile } from "./MeshHiPSTile.js";
+import { MeshHiPSRuntimeAssetStore } from "./MeshHiPSRuntime.js";
 import { MeshHiPSHierarchy } from "./MeshHiPSHierarchy.js";
 import type { MeshHiPSDebugStats, MeshHiPSTileCoord } from "./MeshHiPSTypes.js";
 import type { HealpixVisibilityState } from "../hips/VisibleTilesManager.js";
@@ -86,6 +87,9 @@ interface MeshHiPSOrbitState {
 export class MeshHiPS extends AbstractSkyEntity {
   private _shaderProgram: MeshHiPSShaderProgram;
   private _tiles = new Map<string, MeshHiPSTile>();
+  private readonly _runtimeAssets = new MeshHiPSRuntimeAssetStore();
+  private _showPatch = false;
+  private _showFeature = false;
   private _currentOrder: number;
   private _visibleTiles: MeshHiPSTileCoord[] = [];
   private _requestedTiles: MeshHiPSTileCoord[] = [];
@@ -112,6 +116,8 @@ export class MeshHiPS extends AbstractSkyEntity {
     this._currentOrder = _descriptor.selectedOrder;
     this._color = [..._descriptor.color];
     this._wireframe = _descriptor.wireframe;
+    this._showPatch = _descriptor.showPatch;
+    this._showFeature = _descriptor.showFeature;
     if (_descriptor.hierarchyCheckpoint || _descriptor.nativeManifest || _descriptor.runtimeRoots.length) this._hierarchy = new MeshHiPSHierarchy(_descriptor);
   }
 
@@ -149,6 +155,37 @@ export class MeshHiPS extends AbstractSkyEntity {
 
   setWireframe(wireframe: boolean): void {
     this._wireframe = wireframe;
+  }
+
+  /** Independent display switches; neither can disable a required geometry proof. */
+  setPatchVisible(visible: boolean): void {
+    if (this._disposed) return;
+    this._showPatch = visible;
+    this.refreshAuxiliaryVisibility(this._coverageTiles);
+  }
+
+  setFeatureVisible(visible: boolean): void {
+    if (this._disposed) return;
+    this._showFeature = visible;
+    this.refreshAuxiliaryVisibility(this._coverageTiles);
+  }
+
+  private refreshAuxiliaryVisibility(coverage: MeshHiPSTileCoord[]): void {
+    if (!this._descriptor.runtimeRoots.length) return;
+    const visible = new Set(coverage.map(coord => this.tileKey(coord)));
+    // One resident draw owner per immutable FEATURE identity. Core still
+    // receives all required proof records; GPU copies are not needed on siblings.
+    const featureOwners = new Set<string>(), featureShas = new Set<string>();
+    if (this._showFeature) for (const coord of coverage) {
+      const key = this.tileKey(coord), tile = this._tiles.get(key);
+      const sha = tile?.verifiedRuntimeTile?.featureAsset?.sha256;
+      if (tile?.ready && sha && !featureShas.has(sha)) {
+        featureShas.add(sha); featureOwners.add(key);
+      }
+    }
+    for (const [key, tile] of this._tiles) {
+      tile.setAuxiliaryVisibility(visible.has(key) && this._showPatch, featureOwners.has(key));
+    }
   }
 
   // Diagnostic only: compare GLB normals with radial normals.
@@ -540,6 +577,7 @@ export class MeshHiPS extends AbstractSkyEntity {
       // Draw the complete decoded triangles, never regenerate quadrant indices.
       const drawTiles = this._hierarchy ? this._coverageTiles.slice() : this._visibleTiles;
       this._coverageTiles = [];
+      this.refreshAuxiliaryVisibility(drawTiles);
       const meshProjection = orbital ? pMatrix : this.meshProjection(pMatrix, vMatrix, mMatrix, drawTiles);
       const drawnFeatures = new Set<string>();
       for (const coord of drawTiles) {
@@ -736,6 +774,7 @@ export class MeshHiPS extends AbstractSkyEntity {
           asset,
           this._descriptor.meshRadius,
           this._descriptor.maxOrder,
+          { showPatch: false, showFeature: false, store: this._runtimeAssets },
         ),
       );
     }

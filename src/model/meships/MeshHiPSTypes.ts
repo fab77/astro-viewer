@@ -19,6 +19,9 @@ export type MeshHiPSConfig = {
   maxCachedTiles?: number
   color?: [number, number, number, number]
   wireframe?: boolean
+  /** Optional MHRHP assets; PATCH is the published directed contour, not a cap. */
+  showPatch?: boolean
+  showFeature?: boolean
 }
 
 export type MeshHiPSDebugStats = {

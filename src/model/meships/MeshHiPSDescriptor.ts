@@ -24,6 +24,8 @@ export class MeshHiPSDescriptor {
   // default neutral color (contrasts with page background)
   private _color: [number, number, number, number] = [0.32, 0.34, 0.36, 1.0]
   private _wireframe = false
+  readonly showPatch: boolean
+  readonly showFeature: boolean
   private _propertiesRawText = ''
   private _propertiesMap: Map<string, string> = new Map()
   private _meshRadius: number | null = null
@@ -114,6 +116,8 @@ export class MeshHiPSDescriptor {
       this._color = this._color
     }
     this._wireframe = config.wireframe ?? this._wireframe
+    this.showPatch = config.showPatch === true
+    this.showFeature = config.showFeature === true
 
     this._selectedOrder = this.clampOrder(this._selectedOrder)
     // mesh radius: prefer explicit value from config, otherwise read mandatory property

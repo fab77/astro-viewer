@@ -8,7 +8,7 @@ import type { MHRHPDisplayTile, MHRHPPosition, MHRHPSurface } from 'astrospatial
 import { GLBMeshParser } from './GLBMeshParser.js'
 import type { MeshHiPSTileCoord } from './MeshHiPSTypes.js'
 
-interface RuntimeAsset {
+export interface RuntimeAsset {
   file: string
   bytes: number
   sha256: string
@@ -35,6 +35,7 @@ interface RuntimeRecord extends RuntimeAsset, MeshHiPSTileCoord {
   encoding: 'MHR15B01'
   sourceKind: 'SYNTHETIC' | 'MEASURED'
   patchEdges: [number, number][]
+  patchRef?: RuntimeAsset
   feature?: RuntimeAsset
   runtime?: RuntimeDescriptor
 }
@@ -60,6 +61,7 @@ export interface MeshHiPSPublication {
   referenceRadiusMeters: number
   gridSize: number
   patchEdges: [number, number][]
+  patchRef?: RuntimeAsset
   feature?: RuntimeAsset
   featureOriginWorldXYZ: MHRHPPosition | null
   runtime?: RuntimeDescriptor
@@ -71,6 +73,7 @@ export interface MeshHiPSPublishedAsset extends RuntimeAsset, MeshHiPSTileCoord 
 }
 
 export interface MeshHiPSRuntimeTile extends MHRHPDisplayTile {
+  patchVerified?: boolean
   feature?: { worldXYZ: Float64Array; indices: Uint32Array }
 }
 
@@ -96,11 +99,13 @@ export class MeshHiPSRuntime {
     const parent = cp.tiles.find(t => t.order === root.order && t.ipix === root.ipix)
     this.check(parent?.runtime && this.sameAsset(parent, cp.assets.surface) &&
       this.sameAsset(parent.feature, cp.assets.feature) &&
-      (!parent.feature || parent.feature.file === parent.file.replace(/\.mhrhp$/, '.feature.glb')),
+      (!parent.feature || parent.feature.file === parent.file.replace(/\.mhrhp$/, '.feature.glb') ||
+        parent.feature.file === `feature/${parent.feature.sha256}.glb`),
       'public parent descriptor missing or unlinked')
     const gridSize = parent.runtime.gridSize
     this.check(Number.isInteger(gridSize) && gridSize >= 2 && gridSize <= 4097, 'invalid grid size')
     const keys = new Set<string>()
+    const patches = new Map<string, RuntimeAsset>()
     return cp.tiles.map(tile => {
       const key = `${tile.order}/${tile.ipix}`
       const file = `Norder${tile.order}/Dir${Math.floor(tile.ipix / 10000) * 10000}/Npix${tile.ipix}.mhrhp`
@@ -113,8 +118,16 @@ export class MeshHiPSRuntime {
         !('companion' in tile) && (!tile.feature || this.sameAsset(tile.feature, parent.feature)) &&
         Array.isArray(tile.patchEdges) && tile.patchEdges.every(edge => Array.isArray(edge) &&
           edge.length === 2 && edge.every(id => Number.isSafeInteger(id) && id >= 0) && edge[0] !== edge[1]) &&
+        (!tile.patchRef || this.isAsset(tile.patchRef) && tile.patchEdges.length > 0 &&
+          (tile.patchRef.file === `Norder${tile.order}/patch/Npix${tile.ipix}.json` ||
+            tile.order > 0 && tile.patchRef.file === `Norder${tile.order}/patch/family-${Math.floor(tile.ipix / 4)}.json`)) &&
         (tile.order === leafOrder || tile.runtime), 'invalid public family asset')
       keys.add(key)
+      if (tile.patchRef) {
+        const previous = patches.get(tile.patchRef.file)
+        this.check(!previous || this.sameAsset(previous, tile.patchRef), 'conflicting shared PATCH references')
+        patches.set(tile.patchRef.file, tile.patchRef)
+      }
       const r = tile.runtime
       if (r) {
         const allowed = ['schema', 'coordinateFrame', 'tile', 'gridSize', 'leafOrder', 'referenceRadiusMeters',
@@ -137,16 +150,32 @@ export class MeshHiPSRuntime {
       }
       return { order: tile.order, ipix: tile.ipix, file: tile.file, bytes: tile.bytes, sha256: tile.sha256,
         encoding: tile.encoding, publication: { sourceKind: cp.sourceKind, bodyCenterXYZ: cp.bodyCenterXYZ,
-          referenceRadiusMeters: radius, gridSize, patchEdges: tile.patchEdges, feature: tile.feature,
+          referenceRadiusMeters: radius, gridSize, patchEdges: tile.patchEdges, patchRef: tile.patchRef, feature: tile.feature,
           featureOriginWorldXYZ: tile.feature ? cp.featureOriginWorldXYZ : null, runtime: r } }
     })
+  }
+
+  /** Generator derived NONE children deliberately omit the shared FEATURE.
+   * Project the already-verified parent identity only into the temporary
+   * protected-family proof, exactly as the minimal-v2 generator gate does.
+   * A missing reference on a DIRECT or original child is not excused. */
+  static protectedProof(parent: MeshHiPSRuntimeTile, children: MeshHiPSRuntimeTile[]): {
+    parent: MeshHiPSRuntimeTile; children: MeshHiPSRuntimeTile[]
+  } {
+    return { parent, children: children.map(child => {
+      if (!parent.feature || child.feature || child.featureAsset) return child
+      const manifest = child.manifest as RuntimeDescriptor | undefined
+      if (manifest?.connection !== 'NONE' || child.patchEdges?.length) return child
+      return { ...child, feature: parent.feature, featureAsset: parent.featureAsset,
+        featureOriginWorldXYZ: parent.featureOriginWorldXYZ }
+    }) }
   }
 
   /** Repeated child records in the next family must agree with their parent index. */
   static sameRecord(a: MeshHiPSPublishedAsset, b: MeshHiPSPublishedAsset): boolean {
     const p = a.publication, q = b.publication
     return this.sameAsset(a, b) && a.encoding === b.encoding && this.sameFrame(p, q) &&
-      this.sameAsset(p.feature, q.feature) && this.sameEdges(p.patchEdges, q.patchEdges) &&
+      this.sameAsset(p.feature, q.feature) && this.sameAsset(p.patchRef, q.patchRef) && this.sameEdges(p.patchEdges, q.patchEdges) &&
       this.equal(p.featureOriginWorldXYZ, q.featureOriginWorldXYZ) && this.equal(p.runtime ?? null, q.runtime ?? null)
   }
 
@@ -163,7 +192,7 @@ export class MeshHiPSRuntime {
    * SHA of SURFACE has already been checked by MHRHPDecoder. FEATURE uses the
    * existing GLB parser and is bound by its complete-file SHA. */
   static async verifyTile(surface: MHRHPSurface, asset: MeshHiPSPublishedAsset,
-    baseUrl: string, signal: AbortSignal, leafOrder: number): Promise<MeshHiPSRuntimeTile> {
+    baseUrl: string, signal: AbortSignal, leafOrder: number, loadAuxiliary = true): Promise<MeshHiPSRuntimeTile> {
     const p = asset.publication, r = p.runtime
     this.check(surface.encoding === 'MHR15B01' && surface.order === asset.order && surface.ipix === asset.ipix &&
       surface.referenceRadiusMeters === p.referenceRadiusMeters && surface.gridSize === p.gridSize &&
@@ -172,47 +201,87 @@ export class MeshHiPSRuntime {
       'public surface identity/frame/packing mismatch')
     const worldXYZ = Float64Array.from(surface.worldXYZ, (value, i) => value + p.bodyCenterXYZ[i % 3])
     this.check(worldXYZ.every(Number.isFinite), 'nonfinite public surface')
-    let feature: MeshHiPSRuntimeTile['feature']
-    if (p.feature) {
-      const response = await fetch(baseUrl + p.feature.file, { signal })
-      this.check(response.ok, `FEATURE HTTP ${response.status}`)
-      const binary = await response.arrayBuffer()
-      this.check(binary.byteLength === p.feature.bytes, 'FEATURE length mismatch')
-      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', binary))
-      this.check(Array.from(digest, v => v.toString(16).padStart(2, '0')).join('') === p.feature.sha256,
-        'FEATURE SHA mismatch')
-      // Same tightly packed GLB subset as the published F1.5-C writer.
-      this.checkFeatureGlb(binary)
-      const mesh = await GLBMeshParser.parse(binary)
-      const xyz = Float64Array.from(mesh.positions, (v, i) => v + p.featureOriginWorldXYZ![i % 3])
-      this.check(xyz.every(Number.isFinite) && mesh.indices.length > 0 && mesh.indices.length % 3 === 0 &&
-        mesh.indices.every(id => id < xyz.length / 3), 'invalid FEATURE geometry')
-      feature = { worldXYZ: xyz, indices: mesh.indices }
-    }
     this.check(p.patchEdges.every(edge => edge.every(id => id < surface.vertexCount)), 'PATCH fragment out of range')
-    if (r?.patch) {
-      const { rim, contourXYZ } = r.patch
-      this.check(rim.length >= 3 && new Set(rim).size === rim.length &&
-        rim.every(id => Number.isSafeInteger(id) && id >= 0 && id < surface.vertexCount) &&
-        contourXYZ.length === rim.length && contourXYZ.every(point => this.vec3(point)), 'invalid PATCH correspondence')
-      const edges = this.orientedEdges(surface.indices)
-      const featureEdges = feature ? this.orientedEdges(feature.indices) : null
-      this.check(!feature || feature.worldXYZ.length >= rim.length * 3, 'FEATURE entrance missing')
-      for (let i = 0; i < rim.length; i++) {
-        const j = (i + 1) % rim.length, a = rim[i], b = rim[j]
-        this.check(edges.get(`${a}:${b}`) === 1 && !edges.has(`${b}:${a}`) &&
-          (!featureEdges || featureEdges.get(`${j}:${i}`) === 1 && !featureEdges.has(`${i}:${j}`)),
-          'PATCH/FEATURE rim is not physical, open or opposite-oriented')
-        const point = worldXYZ.slice(a * 3, a * 3 + 3)
-        this.check(Math.hypot(...point.map((v, k) => v - contourXYZ[i][k])) <= 1e-8 &&
-          (!feature || Math.hypot(...point.map((v, k) => v - feature!.worldXYZ[i * 3 + k])) <= r.directToleranceMeters!),
-          'PATCH moved or FEATURE DIRECT seam failed')
-      }
+    const tile: MeshHiPSRuntimeTile = { tile: { order: asset.order, ipix: asset.ipix },
+      surface: { ...surface, worldXYZ }, assetShaVerified: true, geometryDecoded: true,
+      bodyCenterXYZ: p.bodyCenterXYZ, patchEdges: p.patchEdges, manifest: r,
+      featureAsset: p.feature, featureOriginWorldXYZ: p.featureOriginWorldXYZ ?? undefined }
+    this.verifyRim(tile, r)
+    if (!loadAuxiliary) return tile
+    const read = (ref: RuntimeAsset) => this.readAsset(baseUrl, ref, signal)
+    const patchVerified = await this.verifyPatch(tile, asset, read)
+    const feature = await this.verifyFeature(tile, asset, read)
+    return { ...tile, patchVerified, feature }
+  }
+
+  /** The immutable order-local PATCH carries directed boundary IDs, not triangles. */
+  static async verifyPatch(tile: MeshHiPSRuntimeTile, asset: MeshHiPSPublishedAsset,
+    read: (ref: RuntimeAsset) => Promise<ArrayBuffer>): Promise<boolean> {
+    const p = asset.publication
+    if (!p.patchEdges.length) return true
+    const edges = this.orientedEdges(tile.surface.indices)
+    this.check(new Set(p.patchEdges.map(e => e.join(':'))).size === p.patchEdges.length &&
+      p.patchEdges.every(([a,b]) => edges.get(`${a}:${b}`) === 1 && !edges.has(`${b}:${a}`)),
+      'PATCH fragment is not a physical directed boundary')
+    if (!p.patchRef) return true // Legacy inline publication.
+    const bytes = await read(p.patchRef)
+    const doc = JSON.parse(new TextDecoder().decode(bytes))
+    const members = Array.isArray(doc?.members) ? doc.members.filter((m: { ipix: number }) => m?.ipix === asset.ipix) : []
+    const member = members[0]
+    this.check(doc?.schema === 'MHRHP-G3-PATCH-MEMBERS-PILOT-v1' && doc.order === asset.order &&
+      members.length === 1 && member.surfaceSha256 === asset.sha256 &&
+      this.equal(member.edges, p.patchEdges) && this.equal(member.contourXYZ, p.runtime?.patch?.contourXYZ) &&
+      this.sameAsset(member.feature, p.feature), 'PATCH member mismatch')
+    return true
+  }
+
+  /** Verify independently downloaded FEATURE against this tile's original physical rim. */
+  static async verifyFeature(tile: MeshHiPSRuntimeTile, asset: MeshHiPSPublishedAsset,
+    read: (ref: RuntimeAsset) => Promise<ArrayBuffer>): Promise<MeshHiPSRuntimeTile['feature']> {
+    const p = asset.publication
+    if (!p.feature) return undefined
+    const binary = await read(p.feature)
+    this.checkFeatureGlb(binary)
+    const mesh = await GLBMeshParser.parse(binary)
+    const xyz = Float64Array.from(mesh.positions, (v, i) => v + p.featureOriginWorldXYZ![i % 3])
+    this.check(xyz.every(Number.isFinite) && mesh.indices.length > 0 && mesh.indices.length % 3 === 0 &&
+      mesh.indices.every(id => id < xyz.length / 3), 'invalid FEATURE geometry')
+    const feature = { worldXYZ: xyz, indices: mesh.indices }
+    this.verifyRim({ ...tile, feature }, p.runtime)
+    return feature
+  }
+
+  static async readAsset(baseUrl: string, ref: RuntimeAsset, signal: AbortSignal): Promise<ArrayBuffer> {
+    const response = await fetch(baseUrl + ref.file, { signal })
+    this.check(response.ok, `auxiliary asset HTTP ${response.status}`)
+    const binary = await response.arrayBuffer()
+    this.check(binary.byteLength === ref.bytes, 'auxiliary asset length mismatch')
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', binary))
+    this.check(Array.from(digest, v => v.toString(16).padStart(2, '0')).join('') === ref.sha256,
+      'auxiliary asset SHA mismatch')
+    return binary
+  }
+
+  private static verifyRim(tile: MeshHiPSRuntimeTile, r?: RuntimeDescriptor): void {
+    if (!r?.patch) return
+    const { surface, feature } = tile
+    const { rim, contourXYZ } = r.patch
+    this.check(rim.length >= 3 && new Set(rim).size === rim.length &&
+      rim.every(id => Number.isSafeInteger(id) && id >= 0 && id < surface.vertexCount) &&
+      contourXYZ.length === rim.length && contourXYZ.every(point => this.vec3(point)), 'invalid PATCH correspondence')
+    const edges = this.orientedEdges(surface.indices)
+    const featureEdges = feature ? this.orientedEdges(feature.indices) : null
+    this.check(!feature || feature.worldXYZ.length >= rim.length * 3, 'FEATURE entrance missing')
+    for (let i = 0; i < rim.length; i++) {
+      const j = (i + 1) % rim.length, a = rim[i], b = rim[j]
+      this.check(edges.get(`${a}:${b}`) === 1 && !edges.has(`${b}:${a}`) &&
+        (!featureEdges || featureEdges.get(`${j}:${i}`) === 1 && !featureEdges.has(`${i}:${j}`)),
+        'PATCH/FEATURE rim is not physical, open or opposite-oriented')
+      const point = surface.worldXYZ.slice(a * 3, a * 3 + 3)
+      this.check(Math.hypot(...point.map((v, k) => v - contourXYZ[i][k])) <= 1e-8 &&
+        (!feature || Math.hypot(...point.map((v, k) => v - feature.worldXYZ[i * 3 + k])) <= r.directToleranceMeters!),
+        'PATCH moved or FEATURE DIRECT seam failed')
     }
-    return { tile: { order: asset.order, ipix: asset.ipix }, surface: { ...surface, worldXYZ },
-      assetShaVerified: true, geometryDecoded: true, bodyCenterXYZ: p.bodyCenterXYZ,
-      patchEdges: p.patchEdges, manifest: r, feature, featureAsset: p.feature,
-      featureOriginWorldXYZ: p.featureOriginWorldXYZ ?? undefined }
   }
 
   private static checkFeatureGlb(binary: ArrayBuffer): void {
@@ -276,5 +345,32 @@ export class MeshHiPSRuntime {
   private static equal(a: unknown, b: unknown): boolean { return JSON.stringify(a) === JSON.stringify(b) }
   private static check(condition: unknown, message: string): asserts condition {
     if (!condition) throw new Error(`MHRHP runtime: ${message}`)
+  }
+}
+
+/** A layer-scoped immutable transport cache. Tiles own leases; eviction or disposal
+ * releases them. A single tile cannot cancel a different tile's shared request. */
+export class MeshHiPSRuntimeAssetStore {
+  private readonly entries = new Map<string, { users: number; controller: AbortController; bytes: Promise<ArrayBuffer> }>()
+
+  acquire(baseUrl: string, asset: RuntimeAsset): { bytes: Promise<ArrayBuffer>; release: () => void } {
+    const key = JSON.stringify([baseUrl, asset.file, asset.sha256, asset.bytes])
+    let entry = this.entries.get(key)
+    if (!entry) {
+      const controller = new AbortController()
+      entry = { users: 0, controller, bytes: MeshHiPSRuntime.readAsset(baseUrl, asset, controller.signal) }
+      this.entries.set(key, entry)
+    }
+    const held = entry
+    held.users++
+    let released = false
+    return { bytes: held.bytes, release: () => {
+      if (released) return
+      released = true
+      if (--held.users === 0) {
+        held.controller.abort()
+        this.entries.delete(key)
+      }
+    } }
   }
 }

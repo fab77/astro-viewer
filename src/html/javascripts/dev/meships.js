@@ -22,6 +22,8 @@ export async function loadMeshHiPS(baseUrl, options = {}) {
       ? options.maxCachedTiles
       : undefined,
     wireframe: !!options.wireframe,
+    showPatch: options.showPatch === true,
+    showFeature: options.showFeature === true,
     color: options.color,
   });
 

@@ -12,7 +12,7 @@ import type { N2Source } from './MeshHiPSN2Diagnostics.js'
 import { MHRHPMeshParser } from './MHRHPMeshParser.js'
 import type { MHRHPDisplayMesh, MHRHPSurface } from 'astrospatial-core/mhrhp'
 import { MeshHiPSRuntime } from './MeshHiPSRuntime.js'
-import type { MeshHiPSPublishedAsset, MeshHiPSRuntimeTile } from './MeshHiPSRuntime.js'
+import type { MeshHiPSPublishedAsset, MeshHiPSRuntimeTile, MeshHiPSRuntimeAssetStore, RuntimeAsset } from './MeshHiPSRuntime.js'
 import type { MeshHiPSAsset } from './MeshHiPSHierarchy.js'
 import type { MeshHiPSGpuMesh, MeshHiPSMesh, MeshHiPSTileCoord } from './MeshHiPSTypes.js'
 
@@ -26,6 +26,15 @@ export class MeshHiPSTile {
   private _gpuMesh: MeshHiPSGpuMesh | null = null
   private _displayMesh: MeshHiPSGpuMesh | null = null
   private _featureMesh: MeshHiPSGpuMesh | null = null
+  private _patchIndex: WebGLBuffer | null = null
+  private _patchPending?: Promise<void>
+  private _featurePending?: Promise<void>
+  private _patchError?: Error
+  private _featureError?: Error
+  private _auxiliaryController = new AbortController()
+  private _leases = new Map<string, { bytes: Promise<ArrayBuffer>; release: () => void }>()
+  private _showPatch = false
+  private _showFeature = true
   private _verifiedRuntimeTile: MeshHiPSRuntimeTile | null = null
   private _diagnosticN2?: N2Source
   private _verifiedSurface: MHRHPSurface | null = null
@@ -45,7 +54,12 @@ export class MeshHiPSTile {
     private _asset?: MeshHiPSAsset,
     private _referenceRadius?: number,
     private _leafOrder?: number,
+    private _auxiliaryOptions?: { showPatch: boolean; showFeature: boolean; store?: MeshHiPSRuntimeAssetStore },
   ) {
+    if (_auxiliaryOptions) {
+      this._showPatch = _auxiliaryOptions.showPatch
+      this._showFeature = _auxiliaryOptions.showFeature
+    }
     void this.load()
   }
 
@@ -110,6 +124,12 @@ export class MeshHiPSTile {
 
     this._shaderProgram.enableShaders(pMatrix, vMatrix, mMatrix, color)
     this.drawMesh(gpuMesh, wireframe, quadrants)
+    if (this._patchIndex && this._gpuMesh && this._verifiedRuntimeTile?.patchEdges?.length) {
+      // Draw the original directed boundary only; never generate a cap.
+      const source = this._gpuMesh
+      this.drawMesh({ ...source, lineIndexBuffer: this._patchIndex,
+        lineIndexCount: this._verifiedRuntimeTile.patchEdges.length * 2 }, true)
+    }
     const featureSha = this._verifiedRuntimeTile?.featureAsset?.sha256
     if (this._featureMesh && featureSha && !drawnFeatures?.has(featureSha)) {
       this.drawMesh(this._featureMesh, wireframe)
@@ -199,6 +219,10 @@ export class MeshHiPSTile {
     this._disposed = true
     this._abortController?.abort()
     this._abortController = null
+    this._auxiliaryController.abort()
+    for (const lease of this._leases.values()) lease.release()
+    this._leases.clear()
+    this.releasePatch()
     this.releaseMesh(this._displayMesh)
     this.releaseMesh(this._gpuMesh)
     this.releaseMesh(this._featureMesh)
@@ -278,7 +302,7 @@ export class MeshHiPSTile {
           if (!this._url.endsWith(this._asset.file)) throw new Error('Public MHRHP asset URL mismatch')
           const baseUrl = this._url.slice(0, -this._asset.file.length)
           runtimeTile = await MeshHiPSRuntime.verifyTile(surface, this._asset as MeshHiPSPublishedAsset,
-            baseUrl, controller.signal, this._leafOrder!)
+            baseUrl, controller.signal, this._leafOrder!, !this._auxiliaryOptions)
           if (runtimeTile.feature) {
             const feature = runtimeTile.feature
             const localXYZ = Float64Array.from(feature.worldXYZ, (value, i) => value - runtimeTile!.bodyCenterXYZ[i % 3])
@@ -322,6 +346,7 @@ export class MeshHiPSTile {
       this._verifiedRuntimeTile = runtimeTile ?? null
       this._ready = true
       this._failed = false
+      this.refreshAuxiliary()
     } catch (error) {
       if (!this._disposed && !controller.signal.aborted) {
         console.warn('[MeshHiPSTile] load failed', this._url, error)
@@ -335,6 +360,114 @@ export class MeshHiPSTile {
       if (this._abortController === controller) this._abortController = null
       this._loading = false
     }
+  }
+
+  /** Visibility and proof are independent. GPU allocations are dropped on OFF;
+   * proof arrays are retained only for the lifetime of the resident SURFACE. */
+  setAuxiliaryVisibility(showPatch: boolean, showFeature: boolean): void {
+    if (this._disposed || this._showPatch === showPatch && this._showFeature === showFeature) return
+    this._showPatch = showPatch
+    this._showFeature = showFeature
+    if (!showPatch) this.releasePatch()
+    if (!showFeature) {
+      this.releaseMesh(this._featureMesh)
+      this._featureMesh = null
+    }
+    this.refreshAuxiliary()
+  }
+
+  /** A protected cut must wait for the full existing proof, even with display OFF. */
+  ensureProtectedAssets(): boolean {
+    if (!this._verifiedRuntimeTile) return false
+    if (this._patchError) throw this._patchError
+    if (this._featureError) throw this._featureError
+    const p = this._asset?.publication
+    if (!p) return true
+    if (p.patchEdges.length && !this._verifiedRuntimeTile.patchVerified) this.requestPatch()
+    if (p.feature && !this._verifiedRuntimeTile.feature) this.requestFeature()
+    return (!p.patchEdges.length || !!this._verifiedRuntimeTile.patchVerified) &&
+      (!p.feature || !!this._verifiedRuntimeTile.feature)
+  }
+
+  private readAuxiliary(ref: RuntimeAsset): Promise<ArrayBuffer> {
+    const base = this._url.slice(0, -this._asset!.file.length)
+    const store = this._auxiliaryOptions?.store
+    if (!store) return MeshHiPSRuntime.readAsset(base, ref, this._auxiliaryController.signal)
+    let lease = this._leases.get(ref.file)
+    if (!lease) {
+      lease = store.acquire(base, ref)
+      this._leases.set(ref.file, lease)
+    }
+    return lease.bytes
+  }
+
+  private requestPatch(): void {
+    if (this._disposed || this._patchPending || this._patchError || !this._verifiedRuntimeTile) return
+    const source = this._verifiedRuntimeTile
+    this._patchPending = MeshHiPSRuntime.verifyPatch(source, this._asset as MeshHiPSPublishedAsset,
+      ref => this.readAuxiliary(ref)).then(patchVerified => {
+      if (!this._disposed && this._verifiedRuntimeTile?.surface === source.surface) {
+        this._verifiedRuntimeTile = { ...this._verifiedRuntimeTile, patchVerified }
+        this.refreshAuxiliary()
+      }
+    }).catch(error => {
+      if (!this._disposed) {
+        this._patchError = error instanceof Error ? error : new Error(String(error))
+        console.warn('[MeshHiPSTile] PATCH proof failed', this._url, error)
+      }
+    }).finally(() => { this._patchPending = undefined })
+  }
+
+  private requestFeature(): void {
+    if (this._disposed || this._featurePending || this._featureError || !this._verifiedRuntimeTile) return
+    const source = this._verifiedRuntimeTile
+    this._featurePending = MeshHiPSRuntime.verifyFeature(source, this._asset as MeshHiPSPublishedAsset,
+      ref => this.readAuxiliary(ref)).then(feature => {
+      if (!this._disposed && this._verifiedRuntimeTile?.surface === source.surface) {
+        this._verifiedRuntimeTile = { ...this._verifiedRuntimeTile, feature }
+        this.refreshAuxiliary()
+      }
+    }).catch(error => {
+      if (!this._disposed) {
+        this._featureError = error instanceof Error ? error : new Error(String(error))
+        console.warn('[MeshHiPSTile] FEATURE proof failed', this._url, error)
+      }
+    }).finally(() => { this._featurePending = undefined })
+  }
+
+  private refreshAuxiliary(): void {
+    const tile = this._verifiedRuntimeTile
+    if (this._disposed || !this._ready || !tile) return
+    if (this._showPatch && tile.patchEdges?.length && !this._patchIndex) {
+      if (!tile.patchVerified) this.requestPatch()
+      else if (!this._patchError) {
+        try {
+          const gl = this._webgl
+          const buffer = gl.createBuffer()
+          if (!buffer) throw new Error('Could not allocate PATCH contour')
+          try {
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffer)
+            gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, Uint32Array.from(tile.patchEdges.flat()), gl.STATIC_DRAW)
+            this._patchIndex = buffer
+          } catch (error) { gl.deleteBuffer(buffer); throw error }
+        } catch (error) { console.warn('[MeshHiPSTile] PATCH display failed', this._url, error) }
+      }
+    }
+    if (this._showFeature && tile.featureAsset && !this._featureMesh) {
+      if (!tile.feature) this.requestFeature()
+      else if (!this._featureError) {
+        try {
+          const positions = Float64Array.from(tile.feature.worldXYZ, (value, i) => value - tile.bodyCenterXYZ[i % 3])
+          this._featureMesh = this.uploadMesh(MHRHPMeshParser.toRenderMesh(positions, tile.feature.indices,
+            tile.surface.referenceRadiusMeters), false, positions, tile.surface.referenceRadiusMeters)
+        } catch (error) { console.warn('[MeshHiPSTile] FEATURE display failed', this._url, error) }
+      }
+    }
+  }
+
+  private releasePatch(): void {
+    if (this._patchIndex) this._webgl.deleteBuffer(this._patchIndex)
+    this._patchIndex = null
   }
 
   private uploadMesh(mesh: MeshHiPSMesh, useQuadrants: boolean, sourceXYZ?: Float64Array, referenceRadius?: number): MeshHiPSGpuMesh {

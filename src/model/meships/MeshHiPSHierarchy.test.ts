@@ -54,6 +54,7 @@ function surface(order: number, ipix: number): MHRHPSurface {
 class DisplayTile {
   ready = true
   failed = false
+  ensureProtectedAssets = jest.fn(() => true)
   verifiedSurface: MHRHPSurface
   verifiedRuntimeTile?: MeshHiPSRuntimeTile
   display: MeshHiPSGpuMesh | null = null
@@ -313,9 +314,18 @@ describe('MeshHiPS native MHRHP hierarchy', () => {
     hierarchy.dispose()
   })
 
-  it.each(['patch', 'direct', 'bad-rim', 'stale'] as const)('protected family transition: %s', async mode => {
+  it.each(['patch', 'direct', 'direct-shared', 'bad-rim', 'stale'] as const)('protected family transition: %s', async mode => {
     if (!globalThis.crypto?.subtle) Object.defineProperty(globalThis, 'crypto', { value: webcrypto, configurable: true })
     const data = JSON.parse(readFileSync(new URL('../../../test/fixtures/meships/f15-public-families.json', import.meta.url), 'utf8'))[mode === 'patch' ? 'patch' : 'direct']
+    if (mode === 'direct-shared') {
+      const feature = data.index.assets.feature
+      const oldFile = feature.file
+      const sharedFile = `feature/${feature.sha256}.glb`
+      data.files[sharedFile] = data.files[oldFile]
+      delete data.files[oldFile]
+      feature.file = sharedFile
+      for (const record of data.index.tiles) if (record.feature) record.feature.file = sharedFile
+    }
     const root = { order: 10, ipix: 65975 }
     const desc = new MeshHiPSDescriptor({ baseUrl: '/moon' }, 'mesh_radius=1737400\nhips_order_min=10\nhips_order=11\ntile_format=mhrhp\n' +
       'mhrhp_render_mode=runtime\nmhrhp_runtime_roots=65975')

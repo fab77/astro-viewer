@@ -12,7 +12,7 @@ import type { MeshHiPSDescriptor } from './MeshHiPSDescriptor.js'
 import type { MeshHiPSTile } from './MeshHiPSTile.js'
 import type { MeshHiPSGpuMesh, MeshHiPSTileCoord } from './MeshHiPSTypes.js'
 import { MeshHiPSRuntime } from './MeshHiPSRuntime.js'
-import type { MeshHiPSPublication, MeshHiPSPublishedAsset } from './MeshHiPSRuntime.js'
+import type { MeshHiPSPublication, MeshHiPSPublishedAsset, MeshHiPSRuntimeTile } from './MeshHiPSRuntime.js'
 import type { MeshHiPSSeamRequest, MeshHiPSSeamResult } from './MeshHiPSSeamWorker.js'
 
 interface PendingSeam {
@@ -38,6 +38,7 @@ export class MeshHiPSHierarchy {
   private _records = new Map<string, MeshHiPSAsset>()
   private _roots: MeshHiPSTileCoord[] = []
   private _publicFrame?: MeshHiPSPublication
+  private _featureFrames = new Map<string, string>()
   private _nativeShardOrder?: number
   private _nativeGridSize?: number
   private _failedFamilies = new Set<string>()
@@ -83,6 +84,7 @@ export class MeshHiPSHierarchy {
     this._failedFamilies.clear()
     this._loadedFamilies.clear()
     this._publicFrame = undefined
+    this._featureFrames.clear()
     this._nativeShardOrder = undefined
     this._nativeGridSize = undefined
     this._frontier = []
@@ -256,13 +258,22 @@ export class MeshHiPSHierarchy {
       this._descriptor.maxOrder, this._descriptor.meshRadius)
     if (this._disposed || signal.aborted) return
     const frame = this._publicFrame ?? records[0].publication
+    const newFeatureFrames = new Map<string, string>()
     for (const record of records) {
       const prior = this.asset(record)
       if (!MeshHiPSRuntime.sameFrame(frame, record.publication) || prior &&
           !MeshHiPSRuntime.sameRecord(prior as MeshHiPSPublishedAsset, record)) {
         throw new Error('MHRHP repeated public tile/frame mismatch')
       }
+      const feature = record.publication.feature
+      if (feature) {
+        const identity = JSON.stringify([feature.bytes, record.publication.featureOriginWorldXYZ])
+        const previous = newFeatureFrames.get(feature.sha256) ?? this._featureFrames.get(feature.sha256)
+        if (previous !== undefined && previous !== identity) throw new Error('MHRHP shared FEATURE frame mismatch')
+        newFeatureFrames.set(feature.sha256, identity)
+      }
     }
+    for (const [sha, identity] of newFeatureFrames) this._featureFrames.set(sha, identity)
     this._publicFrame = frame
     for (const record of records) this._records.set(this.key(record), record)
     this._loadedFamilies.add(this.key(tile))
@@ -420,7 +431,7 @@ export class MeshHiPSHierarchy {
       // again. The checkpoint and decoded originals are immutable in this layer.
       const family = this.protectedFamily(candidate)
       if (family === null) return
-      const verifiedFamilyTile = (coord: MeshHiPSTileCoord): MHRHPDisplayTile => {
+      const verifiedFamilyTile = (coord: MeshHiPSTileCoord): MeshHiPSRuntimeTile => {
         const tile = tiles.get(this.key(coord))
         if (!tile?.ready || !tile.verifiedRuntimeTile || tile.verifiedSurface !== tile.verifiedRuntimeTile.surface) {
           throw new Error('MHRHP protected transition requires five resident verified runtime assets')
@@ -428,9 +439,18 @@ export class MeshHiPSHierarchy {
         surfaces.set(this.key(coord), tile.verifiedRuntimeTile.surface)
         return tile.verifiedRuntimeTile
       }
-      const protectedFamily = family ? {
+      if (family) {
+        // Start all resident proof requests concurrently; do not short-circuit
+        // at the first missing asset. Never send an incomplete DIRECT proof.
+        const proofTiles = [family.parent, ...family.children].map(coord => tiles.get(this.key(coord)))
+        if (proofTiles.some(tile => !tile?.ready)) return
+        const complete = proofTiles.map(tile => tile!.ensureProtectedAssets())
+        if (complete.some(ready => !ready)) return
+      }
+      const familySources = family ? {
         parent: verifiedFamilyTile(family.parent), children: family.children.map(verifiedFamilyTile)
       } : undefined
+      const protectedFamily = familySources ? MeshHiPSRuntime.protectedProof(familySources.parent, familySources.children) : undefined
       // A cached uniform seam proof is not a protected transition proof. Bind
       // the worker result to the resident surfaces on BOTH sides of the swap.
       const alreadyVerified = !protectedFamily && cached !== undefined && surfaces.size === inputs.length &&
@@ -440,7 +460,8 @@ export class MeshHiPSHierarchy {
           if (!tile!.diagnosticN2) throw new Error('N2 diagnostic source missing')
           return tile!.diagnosticN2
         }) : undefined
-        const result = this.prepareSeam({ tiles: inputs, roots: this._roots, n2, protectedFamily }, surfaces)
+        const result = this.prepareSeam({ tiles: inputs, roots: this._roots, n2, protectedFamily }, surfaces,
+          familySources ? [familySources.parent, ...familySources.children] : undefined)
         if (!result) return // Keep drawing the previous frontier while the worker runs.
         if ('error' in result) throw new Error(result.error)
         for (const item of result.repairs) {
@@ -471,11 +492,10 @@ export class MeshHiPSHierarchy {
 
   // At most one job in flight. A completed result is consumed only in draw(),
   // for the exact candidate and unchanged source surfaces. No stale GPU upload.
-  private prepareSeam(request: MeshHiPSSeamRequest, surfaces: Map<string, MHRHPSurface>): MeshHiPSSeamResult | undefined {
+  private prepareSeam(request: MeshHiPSSeamRequest, surfaces: Map<string, MHRHPSurface>,
+    protectedAssets?: MHRHPDisplayTile[]): MeshHiPSSeamResult | undefined {
     const signature = this.signature(request.tiles.map(tile => tile.tile)) +
       (request.protectedFamily ? `|protected:${this.key(request.protectedFamily.parent.tile)}` : '')
-    const protectedAssets = request.protectedFamily
-      ? [request.protectedFamily.parent, ...request.protectedFamily.children] : undefined
     const pending = this._pendingSeam
     if (pending) {
       if (!pending.result) return undefined

@@ -136,6 +136,30 @@ describe('MeshHiPS layer lifecycle', () => {
     expect((drawA.mock.calls as unknown as [Float32Array][])[1][0]).toBe(projection)
   })
 
+  it('assigns independent optional display flags to the committed frontier and one FEATURE owner', () => {
+    const layer = Object.create(MeshHiPS.prototype) as MeshHiPS
+    const sha256 = 'a'.repeat(64)
+    const make = () => ({ ready: true, verifiedRuntimeTile: { featureAsset: { sha256 } },
+      setAuxiliaryVisibility: jest.fn() })
+    const a = make(), b = make(), hidden = make()
+    Object.assign(layer, { _descriptor: new MeshHiPSDescriptor({ baseUrl: '/moon' },
+      'mesh_radius=1737400\nhips_order_min=10\nhips_order=11\ntile_format=mhrhp\n' +
+      'mhrhp_render_mode=runtime\nmhrhp_runtime_roots=65975'), _disposed: false,
+      _showPatch: false, _showFeature: false,
+      _coverageTiles: [{ order: 11, ipix: 263900 }, { order: 11, ipix: 263901 }],
+      _tiles: new Map([['11/263900', a], ['11/263901', b], ['10/65975', hidden]]) })
+    layer.setFeatureVisible(true)
+    expect(a.setAuxiliaryVisibility).toHaveBeenLastCalledWith(false, true)
+    expect(b.setAuxiliaryVisibility).toHaveBeenLastCalledWith(false, false)
+    expect(hidden.setAuxiliaryVisibility).toHaveBeenLastCalledWith(false, false)
+    layer.setPatchVisible(true)
+    expect(a.setAuxiliaryVisibility).toHaveBeenLastCalledWith(true, true)
+    expect(b.setAuxiliaryVisibility).toHaveBeenLastCalledWith(true, false)
+    layer.setFeatureVisible(false)
+    expect(a.setAuxiliaryVisibility).toHaveBeenLastCalledWith(true, false)
+    expect(b.setAuxiliaryVisibility).toHaveBeenLastCalledWith(true, false)
+  })
+
   it('deletes the MeshHiPS shader program only once', () => {
     const program = {} as WebGLProgram
     const gl = { deleteProgram: jest.fn() }
