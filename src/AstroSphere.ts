@@ -60,7 +60,7 @@ import { xyzTileRequestScheduler } from "./model/earth/XYZTileRequestScheduler.j
 import { WMTSAdapter } from "./model/earth/WMTSAdapter.js";
 import { XYZMapDescriptor } from "./model/earth/XYZMapDescriptor.js";
 import { XYZMap } from "./model/earth/XYZMap.js";
-import { MeshHiPS } from "./model/meships/MeshHiPS.js";
+import { MeshHiPS, type MeshHiPSOrbitStats, type MeshHiPSOrbitTarget, type MeshHiPSOrbitPickMode } from "./model/meships/MeshHiPS.js";
 import { MeshHiPSDescriptor } from "./model/meships/MeshHiPSDescriptor.js";
 import type { MeshHiPSDebugStats } from "./model/meships/MeshHiPSTypes.js";
 import { TerraPolylineSetGL } from "./model/terra/TerraPolylineSetGL.js";
@@ -127,6 +127,10 @@ class AstroSphere {
   private mousePointCoords: PointCoordinates | undefined;
 
   private canvas: HTMLCanvasElement;
+  private meshOrbitPointer?: { id: number; x: number; y: number; startX: number; startY: number; moved: boolean };
+  private meshOrbitCancelledPointer?: number;
+  private meshOrbitAddedTabIndex = false;
+
   private _healpixGrid: HealpixGrid;
   private _equatorialGrid: EquatorialGrid;
 
@@ -241,6 +245,7 @@ class AstroSphere {
   }
 
   setCamera(camera: Camera) {
+    if (this.meshOrbitActive()) this.setMeshHiPSOrbitMode(false);
     this._camera = camera;
   }
 
@@ -554,6 +559,17 @@ class AstroSphere {
     this.lastMouseY = rect.top;
 
     const handleMouseDown = (event: PointerEvent) => {
+      if (this.meshOrbitCancelledPointer === event.pointerId) this.meshOrbitCancelledPointer = undefined;
+      if (this.meshOrbitActive()) {
+        if (event.button === 0 && !this.meshOrbitPointer) {
+          canvas.focus({ preventScroll: true });
+          canvas.setPointerCapture(event.pointerId);
+          this.meshOrbitPointer = { id: event.pointerId, x: event.clientX, y: event.clientY,
+            startX: event.clientX, startY: event.clientY, moved: false };
+        }
+        event.preventDefault();
+        return;
+      }
       canvas.setPointerCapture(event.pointerId);
       this.mouseDown = true;
       this.cancelFlyToAnimation();
@@ -589,6 +605,25 @@ class AstroSphere {
     };
 
     const handleMouseUp = (event: PointerEvent) => {
+      if (this.meshOrbitCancelledPointer === event.pointerId) {
+        this.meshOrbitCancelledPointer = undefined;
+        event.preventDefault();
+        return;
+      }
+      if (this.meshOrbitActive()) {
+        const pointer = this.meshOrbitPointer;
+        if (pointer?.id === event.pointerId) {
+          const mesh = this._activeMeshHiPS!;
+          const rect = canvas.getBoundingClientRect();
+          const click = !pointer.moved && Math.hypot(event.clientX-pointer.startX,event.clientY-pointer.startY) <= CLICK_MAX_DISTANCE_PX;
+          this.finishMeshOrbitGesture(false);
+          if (click && mesh.getOrbitStats()?.selectingTarget) {
+            mesh.pickOrbitTarget(event.clientX-rect.left,event.clientY-rect.top);
+          }
+        }
+        event.preventDefault();
+        return;
+      }
       canvas.releasePointerCapture(event.pointerId);
       this.mouseDown = false;
       document.body.style.cursor = "auto";
@@ -673,6 +708,22 @@ class AstroSphere {
     };
 
     const handleMouseMove = (event: PointerEvent) => {
+      if (this.meshOrbitActive()) {
+        const pointer = this.meshOrbitPointer;
+        if (pointer?.id === event.pointerId) {
+          const rect = canvas.getBoundingClientRect();
+          const dx = event.clientX-pointer.x, dy = event.clientY-pointer.y;
+          if (Math.hypot(event.clientX-pointer.startX,event.clientY-pointer.startY) > CLICK_MAX_DISTANCE_PX) pointer.moved = true;
+          // Keep the pivot-selection click still; normal dragging starts at once.
+          if (!this._activeMeshHiPS!.getOrbitStats()?.selectingTarget || pointer.moved) {
+            this._activeMeshHiPS!.orbitByPixels(dx,dy,rect.width,rect.height,event.shiftKey);
+          }
+          pointer.x = event.clientX;
+          pointer.y = event.clientY;
+        }
+        event.preventDefault();
+        return;
+      }
       const rect = canvas.getBoundingClientRect();
 
       // 🔹 canvas-local coordinates
@@ -745,6 +796,12 @@ class AstroSphere {
     };
 
     const handleMouseWheel = (event: WheelEvent) => {
+      if (this.meshOrbitActive()) {
+        const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.getBoundingClientRect().height : 1);
+        this._activeMeshHiPS!.zoomOrbitByWheel(pixels);
+        event.preventDefault();
+        return;
+      }
       const currentFov = this._healpixGrid.getMinFoV();
       const zoomStep = this.computeZoomStep(currentFov, event.deltaY);
       this.cancelFlyToAnimation();
@@ -768,6 +825,7 @@ class AstroSphere {
     };
 
     const handleContextMenu = (event: MouseEvent) => {
+      if (this.meshOrbitActive()) { event.preventDefault(); return; }
       event.preventDefault();
 
       const rect = canvas.getBoundingClientRect();
@@ -839,6 +897,25 @@ class AstroSphere {
     };
 
     const onKeyDown = (evt: KeyboardEvent) => {
+      if (this.meshOrbitActive()) {
+        // Never intercept typing in controls, browser shortcuts or another canvas.
+        if (evt.ctrlKey || evt.metaKey || evt.altKey ||
+            (evt.target !== canvas && !(evt.target === document.body && canvas.matches(":hover")))) return;
+        const mesh = this._activeMeshHiPS!;
+        const rect = canvas.getBoundingClientRect();
+        switch (evt.key) {
+          case "ArrowLeft": mesh.orbitByPixels(-rect.width/36,0,rect.width,rect.height,evt.shiftKey); break;
+          case "ArrowRight": mesh.orbitByPixels(rect.width/36,0,rect.width,rect.height,evt.shiftKey); break;
+          case "ArrowUp": mesh.orbitByPixels(0,-rect.height/36,rect.width,rect.height,evt.shiftKey); break;
+          case "ArrowDown": mesh.orbitByPixels(0,rect.height/36,rect.width,rect.height,evt.shiftKey); break;
+          case "+": case "=": mesh.zoomOrbitByWheel(-100); break;
+          case "-": mesh.zoomOrbitByWheel(100); break;
+          case "Escape": mesh.setOrbitTargetSelection(false); break;
+          default: return;
+        }
+        evt.preventDefault();
+        return;
+      }
       if (!evt.ctrlKey) {
         return;
       }
@@ -874,6 +951,7 @@ class AstroSphere {
     canvas.onpointerup = handleMouseUp;
     canvas.onpointermove = handleMouseMove;
     canvas.onpointerleave = () => {
+      if (this.meshOrbitActive()) return;
       this.clearLastMousePoint();
       this._cameraStatusChanged = true;
       this.emitCameraChanged("pointerleave");
@@ -882,6 +960,12 @@ class AstroSphere {
     console.log(
       "[AstroSphere] adding wheel event listener with passive: false",
     );
+    canvas.addEventListener("pointercancel", event => {
+      if (this.meshOrbitPointer?.id === event.pointerId) this.finishMeshOrbitGesture(true);
+    });
+    canvas.addEventListener("lostpointercapture", event => {
+      if (this.meshOrbitPointer?.id === event.pointerId) this.finishMeshOrbitGesture(true);
+    });
     canvas.addEventListener("wheel", handleMouseWheel, { passive: false });
     canvas.addEventListener("contextmenu", handleContextMenu);
 
@@ -968,8 +1052,10 @@ class AstroSphere {
     const hips = this.createHiPS(hipsDescriptor);
 
     this._activeHiPS = hips;
+    if (this._activeMeshHiPS?.orbitEnabled) this.stopMeshOrbit();
     this._activeDomain = "astronomy";
     this._activeBaseLayer = "hips";
+    this.updateHiPSTileAcquisition();
 
     return hips;
   }
@@ -1013,8 +1099,10 @@ class AstroSphere {
 
     this._activeHiPSLayers.push(hips);
     this._activeHiPS = hips;
+    if (this._activeMeshHiPS?.orbitEnabled) this.stopMeshOrbit();
     this._activeDomain = "astronomy";
     this._activeBaseLayer = "hips";
+    this.updateHiPSTileAcquisition();
 
     return hips;
   }
@@ -1106,10 +1194,93 @@ class AstroSphere {
       this._webgl,
       this._healpixGrid,
     );
+    if (this._activeMeshHiPS?.orbitEnabled) this.stopMeshOrbit();
     this._activeMeshHiPS?.dispose();
     this._activeMeshHiPS = nextMeshHiPS;
     this._activeDomain = "mesh";
     this._activeBaseLayer = "meships";
+    this.updateHiPSTileAcquisition();
+  }
+
+  private meshOrbitActive(): boolean {
+    return this._activeDomain === "mesh" && this._activeBaseLayer === "meships" && this._activeMeshHiPS?.orbitEnabled === true;
+  }
+
+  private finishMeshOrbitGesture(cancelled: boolean): void {
+    const pointer = this.meshOrbitPointer;
+    if (!pointer) return;
+    this.meshOrbitPointer = undefined;
+    if (cancelled) this.meshOrbitCancelledPointer = pointer.id;
+    if (this.canvas?.hasPointerCapture(pointer.id)) this.canvas.releasePointerCapture(pointer.id);
+  }
+
+  private stopMeshOrbit(): void {
+    this.finishMeshOrbitGesture(true);
+    if (this.meshOrbitAddedTabIndex) this.canvas?.removeAttribute("tabindex");
+    this.meshOrbitAddedTabIndex = false;
+    this._activeMeshHiPS?.disableOrbit();
+  }
+
+  setMeshHiPSOrbitMode(enabled: boolean, allowDiagnostic = false): void {
+    if (!enabled) {
+      if (this.meshOrbitActive()) {
+        this.stopMeshOrbit();
+        this._cameraStatusChanged = true;
+      }
+      return;
+    }
+    if (this._activeDomain !== "mesh" || this._activeBaseLayer !== "meships" || !this._activeMeshHiPS || global.insideSphere) {
+      throw new Error("Activate an exterior MeshHiPS layer before orbital inspection");
+    }
+    if (this.mouseDown) throw new Error("Release the pointer before activating orbital inspection");
+    if (this.meshOrbitActive()) return;
+    const view = this._camera.getCameraMatrix();
+    this._activeMeshHiPS.enableOrbit(this._camera.getCameraPosition(), [view[1], view[5], view[9]], allowDiagnostic);
+    if (this.canvas && !this.canvas.hasAttribute("tabindex")) {
+      this.canvas.tabIndex = -1;
+      this.meshOrbitAddedTabIndex = true;
+    }
+    this.cancelFlyToAnimation();
+    this.cancelFoVAnimation();
+    this.inertiaX = this.inertiaY = this.zoomInertia = 0;
+    this.clearLastMousePoint();
+  }
+
+  setMeshHiPSOrbitOrientation(azimuthDeg: number, inclinationDeg: number): void {
+    if (!this.meshOrbitActive()) throw new Error("MeshHiPS orbital inspection is not active");
+    this._activeMeshHiPS!.setOrbitOrientation(azimuthDeg, inclinationDeg);
+  }
+
+  setMeshHiPSOrbitDistance(distanceMeters: number): void {
+    if (!this.meshOrbitActive()) throw new Error("MeshHiPS orbital inspection is not active");
+    this._activeMeshHiPS!.setOrbitDistance(distanceMeters);
+  }
+
+  getMeshHiPSOrbitTarget(): MeshHiPSOrbitTarget | null {
+    return this.meshOrbitActive() ? this._activeMeshHiPS!.getOrbitTarget() : null;
+  }
+
+  setMeshHiPSOrbitTarget(longitude: number, latitude: number, altitudeMeters = 0): void {
+    if (!this.meshOrbitActive()) throw new Error("MeshHiPS orbital inspection is not active");
+    this._activeMeshHiPS!.setOrbitTarget(longitude, latitude, altitudeMeters);
+  }
+
+  setMeshHiPSOrbitTargetSelection(enabled: boolean, mode?: MeshHiPSOrbitPickMode): void {
+    if (!this.meshOrbitActive()) throw new Error("MeshHiPS orbital inspection is not active");
+    this._activeMeshHiPS!.setOrbitTargetSelection(enabled, mode);
+  }
+
+  getMeshHiPSOrbitStats(): MeshHiPSOrbitStats | null {
+    return this.meshOrbitActive() ? this._activeMeshHiPS!.getOrbitStats() : null;
+  }
+
+  setMeshHiPSVerticalExaggeration(factor: number): void {
+    if (!this.meshOrbitActive()) throw new Error("Vertical exaggeration requires surface inspection");
+    this._activeMeshHiPS!.setVerticalExaggeration(factor);
+  }
+
+  getMeshHiPSVerticalExaggeration(): number {
+    return this.meshOrbitActive() ? this._activeMeshHiPS!.getVerticalExaggeration() : 1;
   }
 
   setMeshHiPSColor(color: [number, number, number, number]): void {
@@ -1118,6 +1289,14 @@ class AstroSphere {
 
   setMeshHiPSWireframe(wireframe: boolean): void {
     this._activeMeshHiPS?.setWireframe(wireframe);
+  }
+
+  setMeshHiPSRadialNormalsForDiagnostics(enabled: boolean): void {
+    this._activeMeshHiPS?.setRadialNormalsForDiagnostics(enabled);
+  }
+
+  setMeshHiPSGeometricNormalsForDiagnostics(enabled: boolean): void {
+    this._activeMeshHiPS?.setGeometricNormalsForDiagnostics(enabled);
   }
 
   activateWMTS(config: WMTSLayerConfig) {
@@ -1267,6 +1446,7 @@ class AstroSphere {
 
   setActiveDomain(domain: ViewerDomain): void {
     if (domain !== this._activeDomain) {
+      if (this._activeMeshHiPS?.orbitEnabled) this.stopMeshOrbit();
       this.clearGridLabelsForDomain(this._activeDomain);
       this.domainCameraStates[this._activeDomain] = this._camera.getViewState();
 
@@ -1292,9 +1472,21 @@ class AstroSphere {
       this._activeBaseLayer = this._activeMeshHiPS ? "meships" : null;
     }
 
+    this.updateHiPSTileAcquisition();
+
     // A hover from the previous vertical must not leak into the new one.
     this.lastHoveredSource = null;
     this.lastHoveredCatalogue = null;
+  }
+
+  private updateHiPSTileAcquisition(
+    cameraFlying = this._camera.isFlyToActive(),
+  ): void {
+    // MeshHiPS shares the HEALPix visibility calculation, not HiPS downloads.
+    // Keep the existing flyTo suspension when a HiPS base layer is active.
+    this._healpixGrid.visibleTilesManager.tileBuffer.setTileAcquisitionEnabled(
+      this._activeBaseLayer === "hips" && !cameraFlying,
+    );
   }
 
   private applyDomainBackground(domain: ViewerDomain): void {
@@ -1733,6 +1925,7 @@ class AstroSphere {
   // End Footprint section
 
   goTo(raDeg: number, decDeg: number): void {
+    if (this.meshOrbitActive()) this.setMeshHiPSOrbitMode(false);
     this.cancelFlyToAnimation();
     this._camera.goTo(raDeg, decDeg);
   }
@@ -1742,6 +1935,7 @@ class AstroSphere {
     decDeg: number,
     durationMs = 1200,
   ): Promise<void> {
+    if (this.meshOrbitActive()) this.setMeshHiPSOrbitMode(false);
     if (!Number.isFinite(durationMs) || durationMs < 0) {
       throw new RangeError(
         `Camera animation duration must be >= 0 ms. Received ${durationMs}.`,
@@ -1872,6 +2066,7 @@ class AstroSphere {
   }
 
   getFoVPolygon(): Point[] {
+    if (this.meshOrbitActive()) return [];
     if (this.healpixGrid == null)
       throw new Error(`healpixGrid is ${this.healpixGrid}`);
     return FoVUtils.getFoVPolygon(
@@ -2046,6 +2241,7 @@ class AstroSphere {
 
   /** Set the minimum angular field of view immediately, in degrees. */
   setFoV(deg: number): void {
+    if (this.meshOrbitActive()) this.setMeshHiPSOrbitMode(false);
     this.validateFoV(deg);
     this.cancelFoVAnimation();
     this.cancelFlyToAnimation();
@@ -2072,6 +2268,7 @@ class AstroSphere {
   }
 
   async flyToFoV(deg: number, durationMs = 1200): Promise<void> {
+    if (this.meshOrbitActive()) this.setMeshHiPSOrbitMode(false);
     this.validateFoV(deg);
 
     if (!Number.isFinite(durationMs) || durationMs < 0) {
@@ -2138,6 +2335,7 @@ class AstroSphere {
   }
 
   toggleInsideSphere() {
+    if (this.meshOrbitActive()) this.setMeshHiPSOrbitMode(false);
     const centerBeforeToggle = this.updateCentralPoint();
     this.inertiaX = 0;
     this.inertiaY = 0;
@@ -2171,6 +2369,7 @@ class AstroSphere {
 
   // imposta posizione camera
   public setCameraPosition(pos: [number, number, number]) {
+    if (this.meshOrbitActive()) this.setMeshHiPSOrbitMode(false);
     this._camera.setCameraPosition(pos);
     this._perspectiveMatrixManager.computePerspectiveMatrix(
       this.canvas,
@@ -2183,6 +2382,7 @@ class AstroSphere {
 
   // imposta orientamento camera tramite view matrix
   public setCameraMatrix(viewMatrix: Float32Array) {
+    if (this.meshOrbitActive()) this.setMeshHiPSOrbitMode(false);
     this._camera.setCameraMatrix(viewMatrix);
 
     this._perspectiveMatrixManager.computePerspectiveMatrix(
@@ -2216,6 +2416,7 @@ class AstroSphere {
   }
 
   public getCurrentStatus(): CameraChangedDetail | null {
+    if (this.meshOrbitActive()) return null; // No radial camera snapshot for an orbital view.
     this.updateCentralPoint();
     const centralradeg = this.centralPoinCoords?.astroDeg.ra;
     const centraldecdeg = this.centralPoinCoords?.astroDeg.dec;
@@ -2281,7 +2482,9 @@ class AstroSphere {
     }
 
     this._activeHiPS = hips;
+    if (this._activeMeshHiPS?.orbitEnabled) this.stopMeshOrbit();
     this._activeBaseLayer = "hips";
+    this.updateHiPSTileAcquisition();
   }
 
   get activeXYZ(): XYZMap | null {
@@ -2349,6 +2552,23 @@ class AstroSphere {
   draw(canvas: HTMLCanvasElement) {
     if (this._refreshingStatus) return;
     if (!this._webgl) return;
+
+    // Only the explicit MeshHiPS inspection mode takes this path. No radial
+    // FoV, picking, camera animation or shared visibility state is updated.
+    if (this.meshOrbitActive()) {
+      const gl = this._webgl;
+      this.applyDomainBackground(this._activeDomain);
+      gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+      gl.depthMask(true);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      this.updateHiPSTileAcquisition(false);
+      this._activeMeshHiPS!.drawOrbit(gl.drawingBufferWidth, gl.drawingBufferHeight);
+      gl.enable(gl.DEPTH_TEST);
+      gl.disable(gl.CULL_FACE);
+      return;
+    }
 
     if (!this._healpixGrid || Object.keys(this._healpixGrid).length === 0)
       return;
@@ -2552,11 +2772,9 @@ class AstroSphere {
       this._webgl.ONE_MINUS_SRC_ALPHA,
     );
 
-    if (this._activeBaseLayer === "hips" && this._activeHiPS) {
-      this._healpixGrid.visibleTilesManager.tileBuffer.setTileAcquisitionEnabled(
-        !cameraFlying,
-      );
+    this.updateHiPSTileAcquisition(cameraFlying);
 
+    if (this._activeBaseLayer === "hips" && this._activeHiPS) {
       const maxHiPSOrder =
         this._activeHiPSLayers.length > 0
           ? Math.max(...this._activeHiPSLayers.map((hips) => hips.maxOrder))

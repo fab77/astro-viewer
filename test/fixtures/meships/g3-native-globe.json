@@ -1,0 +1,2673 @@
+{
+  "indices": {
+    "manifest.json": {
+      "schema": "MHRHP-G3-GLOBAL-MOON-MANIFEST-v1",
+      "targetFaceOrder0": null,
+      "faceComplete": false,
+      "status": "GLOBAL_SOURCE_COVERAGE_GENERATED__SCIENCE_NOT_CERTIFIED",
+      "scienceCertified": false,
+      "globalComplete": true,
+      "leafOrder": 2,
+      "gridSize": 9,
+      "shardOrder": 1,
+      "countsByOrder": [
+        12,
+        48,
+        192
+      ],
+      "tilesIndex": "tiles.jsonl",
+      "sourceCatalogSha256": "8ff9cb3bbe875a4f8288a99988b1bf30abd95aaf789d1b41337ca0467bd549d4",
+      "coverage": {
+        "supportedLatitudeDegrees": [
+          -90,
+          90
+        ],
+        "boundaryStraddlingTilesDropped": false,
+        "parentRequiresFourChildren": true,
+        "fullMoon": true
+      },
+      "limitations": [
+        "Geographic coverage does not certify local DEM observation support",
+        "SLDEM2015/LOLA boundary offsets at +/-60 degrees remain to be characterized",
+        "HCMD morphology and shading require global scientific audit",
+        "Diagnostic viewer may require indexed-tiles adapter"
+      ]
+    },
+    "checkpoints/Norder0/Dir0/Npix0.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 0,
+      "ipix": 0,
+      "tiles": [
+        {
+          "order": 0,
+          "ipix": 0,
+          "file": "Norder0/Dir0/Npix0.mhrhp",
+          "bytes": 801,
+          "sha256": "cdf658d08a9deaaa864c92d629129599521772c4c3e84d51d9974fd44fc20836",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder0/Dir0/Npix1.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 0,
+      "ipix": 1,
+      "tiles": [
+        {
+          "order": 0,
+          "ipix": 1,
+          "file": "Norder0/Dir0/Npix1.mhrhp",
+          "bytes": 782,
+          "sha256": "998e6c3fe028038d9858851c8c001204c97f981cba4ce0e57598835795594eab",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder0/Dir0/Npix2.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 0,
+      "ipix": 2,
+      "tiles": [
+        {
+          "order": 0,
+          "ipix": 2,
+          "file": "Norder0/Dir0/Npix2.mhrhp",
+          "bytes": 780,
+          "sha256": "261caa02c5118e53ffbb4f24b012476eb94c7fe1682d5d648c21ea701553c1ac",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder0/Dir0/Npix3.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 0,
+      "ipix": 3,
+      "tiles": [
+        {
+          "order": 0,
+          "ipix": 3,
+          "file": "Norder0/Dir0/Npix3.mhrhp",
+          "bytes": 863,
+          "sha256": "6e35b7d5ad48ec1314b98cf5d15d03981f2f2ea2b061a2cd518864982afa974b",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder0/Dir0/Npix4.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 0,
+      "ipix": 4,
+      "tiles": [
+        {
+          "order": 0,
+          "ipix": 4,
+          "file": "Norder0/Dir0/Npix4.mhrhp",
+          "bytes": 804,
+          "sha256": "fb3bfefaaf89b92d60f7272a85b12c86e39d3492394c464e5cb410d90909717a",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder0/Dir0/Npix5.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 0,
+      "ipix": 5,
+      "tiles": [
+        {
+          "order": 0,
+          "ipix": 5,
+          "file": "Norder0/Dir0/Npix5.mhrhp",
+          "bytes": 784,
+          "sha256": "2e726f902d49135a2331e885e54aab252269a2113a71dbecc1f2149f2b5c31ab",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder0/Dir0/Npix6.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 0,
+      "ipix": 6,
+      "tiles": [
+        {
+          "order": 0,
+          "ipix": 6,
+          "file": "Norder0/Dir0/Npix6.mhrhp",
+          "bytes": 822,
+          "sha256": "35a1f43e3427e7b7836a8bf9fd553f08d070184f66bdc41a0fed7ea54c2ee5ca",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder0/Dir0/Npix7.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 0,
+      "ipix": 7,
+      "tiles": [
+        {
+          "order": 0,
+          "ipix": 7,
+          "file": "Norder0/Dir0/Npix7.mhrhp",
+          "bytes": 785,
+          "sha256": "0dad5e3036c13b2116771ef16d53cd486c1cce1ccb999f72eccd6cb90cb0db49",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder0/Dir0/Npix8.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 0,
+      "ipix": 8,
+      "tiles": [
+        {
+          "order": 0,
+          "ipix": 8,
+          "file": "Norder0/Dir0/Npix8.mhrhp",
+          "bytes": 766,
+          "sha256": "2325858688d9ac402399fa1f7b4c728b597ec61abe0582dc185cfc6e394c5603",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder0/Dir0/Npix9.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 0,
+      "ipix": 9,
+      "tiles": [
+        {
+          "order": 0,
+          "ipix": 9,
+          "file": "Norder0/Dir0/Npix9.mhrhp",
+          "bytes": 766,
+          "sha256": "07f832873225ce1e2a674815300d35028b6d210c0c20e918a1537796bb405b30",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder0/Dir0/Npix10.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 0,
+      "ipix": 10,
+      "tiles": [
+        {
+          "order": 0,
+          "ipix": 10,
+          "file": "Norder0/Dir0/Npix10.mhrhp",
+          "bytes": 782,
+          "sha256": "911f218333215fbc3dec9feb7b2d89d61f61ee3ecd80921015b1df081c827740",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder0/Dir0/Npix11.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 0,
+      "ipix": 11,
+      "tiles": [
+        {
+          "order": 0,
+          "ipix": 11,
+          "file": "Norder0/Dir0/Npix11.mhrhp",
+          "bytes": 783,
+          "sha256": "97798f76f18196a9daa7f0bfe5317f8fa8d3027fc2e8deeb97bca6bdc2735801",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder1/Dir0/Npix0.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 1,
+      "ipix": 0,
+      "tiles": [
+        {
+          "order": 2,
+          "ipix": 0,
+          "file": "Norder2/Dir0/Npix0.mhrhp",
+          "bytes": 364,
+          "sha256": "3618af55b3016cd1cb7ca71c830bb2bd8dc1caed5b3759afa96d4827f03c0d26",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 2,
+          "ipix": 1,
+          "file": "Norder2/Dir0/Npix1.mhrhp",
+          "bytes": 364,
+          "sha256": "4502c7502d4d88885855e1bf1eadc877217eb1255fb1bf3e19f9a00997a20267",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 2,
+          "ipix": 2,
+          "file": "Norder2/Dir0/Npix2.mhrhp",
+          "bytes": 364,
+          "sha256": "a46dccf66a84d05116f3e3168f02c5ba6e30665db0da29d6fc7c59506a9db82c",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 2,
+          "ipix": 3,
+          "file": "Norder2/Dir0/Npix3.mhrhp",
+          "bytes": 364,
+          "sha256": "3406e43d095cc8c3228d70bbca52083f66533f688ae4ffae61407299a9acae60",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 1,
+          "ipix": 0,
+          "file": "Norder1/Dir0/Npix0.mhrhp",
+          "bytes": 799,
+          "sha256": "c4554769542d6f82be381bed612c06a2b86723bb8781d191162cd61244e2db34",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder1/Dir0/Npix1.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 1,
+      "ipix": 1,
+      "tiles": [
+        {
+          "order": 2,
+          "ipix": 4,
+          "file": "Norder2/Dir0/Npix4.mhrhp",
+          "bytes": 364,
+          "sha256": "e308c9f7f4e0e956d3bfcbf4bd618081af3e3ef9d8bcae101d2a8ba20941a4d7",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 2,
+          "ipix": 5,
+          "file": "Norder2/Dir0/Npix5.mhrhp",
+          "bytes": 364,
+          "sha256": "4d2751e5c466e3604f86b8f5fa8dabbb6612db9f01edfff2508d3a9f437de642",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 2,
+          "ipix": 6,
+          "file": "Norder2/Dir0/Npix6.mhrhp",
+          "bytes": 364,
+          "sha256": "7b32efe27a593441363328ed8440d3952dab874fcfe1d2bb29bc3ab29e5575e7",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 2,
+          "ipix": 7,
+          "file": "Norder2/Dir0/Npix7.mhrhp",
+          "bytes": 364,
+          "sha256": "f1c1c0d52a620a3721b6a0113c2a9754c7e8baef059a3fc36e0e3d39d83a2f7d",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 1,
+          "ipix": 1,
+          "file": "Norder1/Dir0/Npix1.mhrhp",
+          "bytes": 840,
+          "sha256": "86a77e93f045bf5d747ae9063667827f1bc4aacd5b387b31b254ae29f8207b45",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder1/Dir0/Npix2.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 1,
+      "ipix": 2,
+      "tiles": [
+        {
+          "order": 2,
+          "ipix": 8,
+          "file": "Norder2/Dir0/Npix8.mhrhp",
+          "bytes": 364,
+          "sha256": "3a6681b8988c001fb557be375e04f3f0f6ee87ddcb33e39aa14d9c518bb0f87a",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 2,
+          "ipix": 9,
+          "file": "Norder2/Dir0/Npix9.mhrhp",
+          "bytes": 364,
+          "sha256": "9194e74f817fa2e82bd06598c925357a4cb1c9f84fbe40d3c886fa14723a379d",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 2,
+          "ipix": 10,
+          "file": "Norder2/Dir0/Npix10.mhrhp",
+          "bytes": 364,
+          "sha256": "43426c782c55bfcabb38e29c261453b7f4a4fd74eefa64eb2464f62534787228",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 2,
+          "ipix": 11,
+          "file": "Norder2/Dir0/Npix11.mhrhp",
+          "bytes": 364,
+          "sha256": "318a0ded11564d11508a596b67d954db62f2e387fe34ba5772a75b3342aea55a",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 1,
+          "ipix": 2,
+          "file": "Norder1/Dir0/Npix2.mhrhp",
+          "bytes": 803,
+          "sha256": "49c2867f6e1fbf78423f8a18f94c9192b43f0d2f4ee051934fdc43a4d8030d2c",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder1/Dir0/Npix3.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "status": "COMPLETE",
+      "order": 1,
+      "ipix": 3,
+      "tiles": [
+        {
+          "order": 2,
+          "ipix": 12,
+          "file": "Norder2/Dir0/Npix12.mhrhp",
+          "bytes": 364,
+          "sha256": "31fcebb846f2ee797a1b5afd4363d8ead482e212160827e4106852bc5ef8660d",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 2,
+          "ipix": 13,
+          "file": "Norder2/Dir0/Npix13.mhrhp",
+          "bytes": 364,
+          "sha256": "1d7fc33314fc30f55b35ab9969a40f1b7333a071cb3e6ce5c8573df9eddaecf4",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 2,
+          "ipix": 14,
+          "file": "Norder2/Dir0/Npix14.mhrhp",
+          "bytes": 364,
+          "sha256": "6988229f81419c363844c6201fcfb2f0709fce35d3030c1147f6ab18920d7d2c",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 2,
+          "ipix": 15,
+          "file": "Norder2/Dir0/Npix15.mhrhp",
+          "bytes": 364,
+          "sha256": "c0d99da0b8db49a70df29dbef5688604c3ec85c6f03d2b41f055f6a2f63b78b0",
+          "encoding": "RADIAL_F32",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "order": 1,
+          "ipix": 3,
+          "file": "Norder1/Dir0/Npix3.mhrhp",
+          "bytes": 801,
+          "sha256": "9bc9bcc26dcb0858891f510e46f960007dbadde4646787287ed704fe40b065a5",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "checkpoints/Norder1/Dir0/Npix16.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "order": 1,
+      "ipix": 16,
+      "status": "COMPLETE",
+      "tiles": [
+        {
+          "order": 2,
+          "ipix": 64,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix64.mhrhp",
+          "sha256": "0fcd1cc158ab7f542b39afa5a6682380653450c08b2aeb6be245dfa1c5a82302",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix64.mhrhp.source.json.gz",
+            "sha256": "0dac0251234a17070b66bb58bd038277d6a8bec6b83f3032817234fc0d9761cf",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 65,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix65.mhrhp",
+          "sha256": "8a127e2566d1b6a104a9ec0f8a34f7695b9eb330ed28c2fd84b605220c20544a",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix65.mhrhp.source.json.gz",
+            "sha256": "d905b5fc6b789de04bf36563e23a5dfa73ac5b9618296688877394b6d04ac854",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 66,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix66.mhrhp",
+          "sha256": "07ae39af01c253d75bc76b18aefc9b1301bb88cf0a05177a701f524bc86c3488",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix66.mhrhp.source.json.gz",
+            "sha256": "c22ba42c401f59f5e3f804d4531caaba4c837e0a64c4d77fe7e584eeccc43520",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 67,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix67.mhrhp",
+          "sha256": "71023adf476bd306da1e0696690daa4c7792d65ea2d6cff9ce8cfdbd6ada8eee",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix67.mhrhp.source.json.gz",
+            "sha256": "68f43a7a9f126f34e7d4cabd606af1424f9790f5011f0564c743c0d648d60642",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 1,
+          "ipix": 16,
+          "face": 4,
+          "file": "Norder1/Dir0/Npix16.mhrhp",
+          "sha256": "6c6d504e8b4a9413cce96bb20ec6a7b4c7d1c2824eec26f00ccea2b7769b7fe6",
+          "bytes": 762,
+          "vertices": 82,
+          "triangles": 130,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat64Offset",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "edgeDfsProof": {
+            "status": "F15B_RADIAL_MULTIHIT_EDGE_DFS_ROUNDTRIP_PASS__NOT_G3_OR_V76_CERTIFIED",
+            "headerAndRayOffsetsExact": true,
+            "float64DeltaHExact": true,
+            "orientedTopology": {
+              "pass": true,
+              "triangleCount": 130,
+              "usedVertices": 82,
+              "edgeCount": 211,
+              "boundaryEdges": 32,
+              "boundaryComponents": 1,
+              "boundaryNonCycleVertices": 0,
+              "nonmanifoldEdges": 0,
+              "inconsistentWindingEdges": 0,
+              "connectedVertexComponents": 1,
+              "eulerCharacteristic": 1,
+              "orientedFacesExact": true,
+              "orientedBoundariesExact": true
+            },
+            "maxPositionErrorMeters": 0,
+            "rayCount": 82,
+            "vertexCount": 82,
+            "triangleCount": 130,
+            "sourceRadialSha256": "8bc65358f5b7372fe594fd8b7b6359fcbfd63cced76ee52fcd2a5c268e6bd966"
+          },
+          "derivation": {
+            "status": "BOTTOM_UP_PARENT_DERIVED_LOCAL_PASS",
+            "sourceChildren": [
+              "2:64",
+              "2:65",
+              "2:66",
+              "2:67"
+            ],
+            "originalVertices": 289,
+            "originalTriangles": 512,
+            "parentVertices": 82,
+            "parentTriangles": 130,
+            "hcmdAcceptedCollapses": 207,
+            "hcmdAttemptedCollapses": 759,
+            "hcmdRejections": {
+              "PROJECTED_SINGLE_HIT_ORIENTATION": 440,
+              "MINIMUM_ANGLE": 31,
+              "LINK_CONDITION": 81
+            },
+            "hcmdEngine": "incremental",
+            "hcmdTargetReduction": null,
+            "hcmdActualReduction": 0.74609375,
+            "hcmdVariant": "top2",
+            "hcmdMaxLocalTopChangeMeters": 4391.092922338364,
+            "hcmdMaxRemovedPointDistanceMeters": 30000,
+            "hcmdStopReason": "NO_ADMISSIBLE_COLLAPSES",
+            "hcmdTargetReached": null,
+            "hcmdElapsedMs": 36.02492499999994,
+            "inheritedRayDifferences": 0,
+            "sourceTopology": {
+              "triangles": 512,
+              "vertices": 289,
+              "degenerate": 0,
+              "nonmanifoldEdges": 0,
+              "windingMismatchEdges": 0,
+              "pass": true
+            },
+            "maxSerializationErrorMeters": 0,
+            "vertexPrecision": "radialFloat32Offset",
+            "encoding": "RADIAL_PARENT_F32",
+            "limitations": [
+              "Single-hit only",
+              "Four children with conforming shared edges",
+              "Local topology checks are not independent planet-wide mixed-face seam certification",
+              "HCMD is the existing local constrained implementation, not a new algorithm"
+            ]
+          },
+          "topology": {
+            "triangles": 130,
+            "vertices": 82,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          }
+        }
+      ],
+      "rootCache": {
+        "file": "hcmd-cache/Norder1/Dir0/Npix16.mesh.json.gz",
+        "sha256": "b98fe7c43d1fd12ac562e8e18412bb3138270e0dcd302ae3d5e3ba2b091209ca",
+        "bytes": 1542
+      }
+    },
+    "checkpoints/Norder1/Dir0/Npix17.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "order": 1,
+      "ipix": 17,
+      "status": "COMPLETE",
+      "tiles": [
+        {
+          "order": 2,
+          "ipix": 68,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix68.mhrhp",
+          "sha256": "7caefcba332cb83709860c0e3267707f27f5a7fce082377d41cad6f295a50b10",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix68.mhrhp.source.json.gz",
+            "sha256": "5b3f448d166fb434438e558cbe7e097ea88c58fbb241ebdc0236ce7c146d7b53",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 69,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix69.mhrhp",
+          "sha256": "da6cc8fd29af7f4607d04585b34bc825a2c951b06405f29c23e52b10fe406b82",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix69.mhrhp.source.json.gz",
+            "sha256": "2c71c2e4fb360855c3587ae4c03e8d345f31d0f377ed1851ac7875a5f04ae133",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 70,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix70.mhrhp",
+          "sha256": "7b55e637dd33bfdc701f8c58397a17ab438a0d8588fd2244da1ec5c21cc5ec49",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix70.mhrhp.source.json.gz",
+            "sha256": "3bd223e937c218baf6763cc6eb767311c306c03a222264f681b8adfd17d80a71",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 71,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix71.mhrhp",
+          "sha256": "9ecc3d157d71a563cb21f711428a1cdf33d9968890fc541379e6bd91f7cc6da9",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix71.mhrhp.source.json.gz",
+            "sha256": "7fe21433b592e413772cde527eb14d1e3d3d534c6d6b2cfd6a5b20941f7177ab",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 1,
+          "ipix": 17,
+          "face": 4,
+          "file": "Norder1/Dir0/Npix17.mhrhp",
+          "sha256": "f24d8f7e827647d4a39043151ca87001e169d89c9acd99d729e428f887f754f1",
+          "bytes": 866,
+          "vertices": 87,
+          "triangles": 140,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat64Offset",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "edgeDfsProof": {
+            "status": "F15B_RADIAL_MULTIHIT_EDGE_DFS_ROUNDTRIP_PASS__NOT_G3_OR_V76_CERTIFIED",
+            "headerAndRayOffsetsExact": true,
+            "float64DeltaHExact": true,
+            "orientedTopology": {
+              "pass": true,
+              "triangleCount": 140,
+              "usedVertices": 87,
+              "edgeCount": 226,
+              "boundaryEdges": 32,
+              "boundaryComponents": 1,
+              "boundaryNonCycleVertices": 0,
+              "nonmanifoldEdges": 0,
+              "inconsistentWindingEdges": 0,
+              "connectedVertexComponents": 1,
+              "eulerCharacteristic": 1,
+              "orientedFacesExact": true,
+              "orientedBoundariesExact": true
+            },
+            "maxPositionErrorMeters": 0,
+            "rayCount": 87,
+            "vertexCount": 87,
+            "triangleCount": 140,
+            "sourceRadialSha256": "bb72e38a3a0245f737dd95a70ec421facdcb179c65e44c12b41ead3bb13974ea"
+          },
+          "derivation": {
+            "status": "BOTTOM_UP_PARENT_DERIVED_LOCAL_PASS",
+            "sourceChildren": [
+              "2:68",
+              "2:69",
+              "2:70",
+              "2:71"
+            ],
+            "originalVertices": 289,
+            "originalTriangles": 512,
+            "parentVertices": 87,
+            "parentTriangles": 140,
+            "hcmdAcceptedCollapses": 202,
+            "hcmdAttemptedCollapses": 1174,
+            "hcmdRejections": {
+              "MINIMUM_ANGLE": 310,
+              "PROJECTED_SINGLE_HIT_ORIENTATION": 596,
+              "LINK_CONDITION": 66
+            },
+            "hcmdEngine": "incremental",
+            "hcmdTargetReduction": null,
+            "hcmdActualReduction": 0.7265625,
+            "hcmdVariant": "top2",
+            "hcmdMaxLocalTopChangeMeters": 4422.0425079567885,
+            "hcmdMaxRemovedPointDistanceMeters": 30000,
+            "hcmdStopReason": "NO_ADMISSIBLE_COLLAPSES",
+            "hcmdTargetReached": null,
+            "hcmdElapsedMs": 29.799328999999943,
+            "inheritedRayDifferences": 0,
+            "sourceTopology": {
+              "triangles": 512,
+              "vertices": 289,
+              "degenerate": 0,
+              "nonmanifoldEdges": 0,
+              "windingMismatchEdges": 0,
+              "pass": true
+            },
+            "maxSerializationErrorMeters": 0,
+            "vertexPrecision": "radialFloat32Offset",
+            "encoding": "RADIAL_PARENT_F32",
+            "limitations": [
+              "Single-hit only",
+              "Four children with conforming shared edges",
+              "Local topology checks are not independent planet-wide mixed-face seam certification",
+              "HCMD is the existing local constrained implementation, not a new algorithm"
+            ]
+          },
+          "topology": {
+            "triangles": 140,
+            "vertices": 87,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          }
+        }
+      ],
+      "rootCache": {
+        "file": "hcmd-cache/Norder1/Dir0/Npix17.mesh.json.gz",
+        "sha256": "e721728b7419892c432617d4d81c086e7d2186af8640253b613ba547720ba25f",
+        "bytes": 1663
+      }
+    },
+    "checkpoints/Norder1/Dir0/Npix18.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "order": 1,
+      "ipix": 18,
+      "status": "COMPLETE",
+      "tiles": [
+        {
+          "order": 2,
+          "ipix": 72,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix72.mhrhp",
+          "sha256": "9568386825a683fdc5fb89732c6a94f50b689f51d15eea2ea01646f426136d5b",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix72.mhrhp.source.json.gz",
+            "sha256": "a33d2f47cb91416c0b60ff3c742377e7091fbc664a3e6071bb62ba68ed755bb8",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 73,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix73.mhrhp",
+          "sha256": "f3e4dcc68eefcc695b93852af18bb914fda7cd42b8913164fd2b16e8bdc860cb",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix73.mhrhp.source.json.gz",
+            "sha256": "46f487391099e5364b593a4096007c59cbfd068b0a1973fd2ed00408037a3ceb",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 74,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix74.mhrhp",
+          "sha256": "ffcb74ed8c9965f078a0a556659dceafdd3ed639c729a331198e928f912e5e14",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix74.mhrhp.source.json.gz",
+            "sha256": "ea62cd5c2d8165d08587def9bae731525a0f32665e2f7742303149b8351266f8",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 75,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix75.mhrhp",
+          "sha256": "c3c5867694960420e2580d625de886b99042f2efbe059e7a6ab0cb5a8ed80f4b",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix75.mhrhp.source.json.gz",
+            "sha256": "9b39c2cc3966698a6e6311e5d5af9fe3d0ede7a5bdd8424498e312b5cc419622",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 1,
+          "ipix": 18,
+          "face": 4,
+          "file": "Norder1/Dir0/Npix18.mhrhp",
+          "sha256": "36241fad08168e51f548a9b3d2efb7bd53370547fe23a17b4fa06316b7d0b0cd",
+          "bytes": 844,
+          "vertices": 86,
+          "triangles": 138,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat64Offset",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "edgeDfsProof": {
+            "status": "F15B_RADIAL_MULTIHIT_EDGE_DFS_ROUNDTRIP_PASS__NOT_G3_OR_V76_CERTIFIED",
+            "headerAndRayOffsetsExact": true,
+            "float64DeltaHExact": true,
+            "orientedTopology": {
+              "pass": true,
+              "triangleCount": 138,
+              "usedVertices": 86,
+              "edgeCount": 223,
+              "boundaryEdges": 32,
+              "boundaryComponents": 1,
+              "boundaryNonCycleVertices": 0,
+              "nonmanifoldEdges": 0,
+              "inconsistentWindingEdges": 0,
+              "connectedVertexComponents": 1,
+              "eulerCharacteristic": 1,
+              "orientedFacesExact": true,
+              "orientedBoundariesExact": true
+            },
+            "maxPositionErrorMeters": 0,
+            "rayCount": 86,
+            "vertexCount": 86,
+            "triangleCount": 138,
+            "sourceRadialSha256": "bc6ad57e17870b6873014d1bcd689385f859148c9b2a3a7bbcfa31fc8fe2cbd5"
+          },
+          "derivation": {
+            "status": "BOTTOM_UP_PARENT_DERIVED_LOCAL_PASS",
+            "sourceChildren": [
+              "2:72",
+              "2:73",
+              "2:74",
+              "2:75"
+            ],
+            "originalVertices": 289,
+            "originalTriangles": 512,
+            "parentVertices": 86,
+            "parentTriangles": 138,
+            "hcmdAcceptedCollapses": 203,
+            "hcmdAttemptedCollapses": 875,
+            "hcmdRejections": {
+              "PROJECTED_SINGLE_HIT_ORIENTATION": 475,
+              "MINIMUM_ANGLE": 146,
+              "LINK_CONDITION": 51
+            },
+            "hcmdEngine": "incremental",
+            "hcmdTargetReduction": null,
+            "hcmdActualReduction": 0.73046875,
+            "hcmdVariant": "top2",
+            "hcmdMaxLocalTopChangeMeters": 4422.042507956786,
+            "hcmdMaxRemovedPointDistanceMeters": 30000,
+            "hcmdStopReason": "NO_ADMISSIBLE_COLLAPSES",
+            "hcmdTargetReached": null,
+            "hcmdElapsedMs": 34.99616100000003,
+            "inheritedRayDifferences": 0,
+            "sourceTopology": {
+              "triangles": 512,
+              "vertices": 289,
+              "degenerate": 0,
+              "nonmanifoldEdges": 0,
+              "windingMismatchEdges": 0,
+              "pass": true
+            },
+            "maxSerializationErrorMeters": 0,
+            "vertexPrecision": "radialFloat32Offset",
+            "encoding": "RADIAL_PARENT_F32",
+            "limitations": [
+              "Single-hit only",
+              "Four children with conforming shared edges",
+              "Local topology checks are not independent planet-wide mixed-face seam certification",
+              "HCMD is the existing local constrained implementation, not a new algorithm"
+            ]
+          },
+          "topology": {
+            "triangles": 138,
+            "vertices": 86,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          }
+        }
+      ],
+      "rootCache": {
+        "file": "hcmd-cache/Norder1/Dir0/Npix18.mesh.json.gz",
+        "sha256": "08197aca9d4390451e650ed072df738cf13cd3ab5da5c7df698440e7b1dfa717",
+        "bytes": 1652
+      }
+    },
+    "checkpoints/Norder1/Dir0/Npix19.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "order": 1,
+      "ipix": 19,
+      "status": "COMPLETE",
+      "tiles": [
+        {
+          "order": 2,
+          "ipix": 76,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix76.mhrhp",
+          "sha256": "497448dd287db6631c1255dc1ae53200873f479c34aba338a2820d9de7aba5ac",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix76.mhrhp.source.json.gz",
+            "sha256": "46d9eec3966e0e35214ef0c6867e7e06e200dc43ce3869c895c0edfc2f2803da",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 77,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix77.mhrhp",
+          "sha256": "1bfbde6ad03fdadb53f8b17f45d3f72920c7dcd8bdf2b62d9ab357a97ceda2b9",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix77.mhrhp.source.json.gz",
+            "sha256": "9731199b8109c45b90ff1db91726377819d6f690ad2677c03c737ff74ec4431f",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 78,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix78.mhrhp",
+          "sha256": "7fe3c8489444d147ee94b711124814341f2f76c4ee4a9b404326a35d3ee1c7ef",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix78.mhrhp.source.json.gz",
+            "sha256": "195c0b9f5ef4d2de7114a466bc4320ff0bf68dacf702c77fd0d1be3e7b3ad0c8",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 79,
+          "face": 4,
+          "file": "Norder2/Dir0/Npix79.mhrhp",
+          "sha256": "8ef766b67e43fa07253d71ed02e5de4e44d4a68a33737014b3f583c1828df863",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix79.mhrhp.source.json.gz",
+            "sha256": "586bd8dd0b1ff200f1c4d69949944f908b74ce56b65356567510bb78de4a2ebf",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 1,
+          "ipix": 19,
+          "face": 4,
+          "file": "Norder1/Dir0/Npix19.mhrhp",
+          "sha256": "49251482c387af1b3d71c7dd4f9df8a11fc56a24410d2a2f43b03b955e7cf9bd",
+          "bytes": 761,
+          "vertices": 82,
+          "triangles": 130,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat64Offset",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "edgeDfsProof": {
+            "status": "F15B_RADIAL_MULTIHIT_EDGE_DFS_ROUNDTRIP_PASS__NOT_G3_OR_V76_CERTIFIED",
+            "headerAndRayOffsetsExact": true,
+            "float64DeltaHExact": true,
+            "orientedTopology": {
+              "pass": true,
+              "triangleCount": 130,
+              "usedVertices": 82,
+              "edgeCount": 211,
+              "boundaryEdges": 32,
+              "boundaryComponents": 1,
+              "boundaryNonCycleVertices": 0,
+              "nonmanifoldEdges": 0,
+              "inconsistentWindingEdges": 0,
+              "connectedVertexComponents": 1,
+              "eulerCharacteristic": 1,
+              "orientedFacesExact": true,
+              "orientedBoundariesExact": true
+            },
+            "maxPositionErrorMeters": 0,
+            "rayCount": 82,
+            "vertexCount": 82,
+            "triangleCount": 130,
+            "sourceRadialSha256": "3fddab8e25e9ed0bc8889e832fba3fb4968c687d9b28e7318203a44c6011cb2c"
+          },
+          "derivation": {
+            "status": "BOTTOM_UP_PARENT_DERIVED_LOCAL_PASS",
+            "sourceChildren": [
+              "2:76",
+              "2:77",
+              "2:78",
+              "2:79"
+            ],
+            "originalVertices": 289,
+            "originalTriangles": 512,
+            "parentVertices": 82,
+            "parentTriangles": 130,
+            "hcmdAcceptedCollapses": 207,
+            "hcmdAttemptedCollapses": 312,
+            "hcmdRejections": {
+              "PROJECTED_SINGLE_HIT_ORIENTATION": 101,
+              "MINIMUM_ANGLE": 4
+            },
+            "hcmdEngine": "incremental",
+            "hcmdTargetReduction": null,
+            "hcmdActualReduction": 0.74609375,
+            "hcmdVariant": "top2",
+            "hcmdMaxLocalTopChangeMeters": 4391.092922338364,
+            "hcmdMaxRemovedPointDistanceMeters": 30000,
+            "hcmdStopReason": "NO_ADMISSIBLE_COLLAPSES",
+            "hcmdTargetReached": null,
+            "hcmdElapsedMs": 25.45553700000005,
+            "inheritedRayDifferences": 0,
+            "sourceTopology": {
+              "triangles": 512,
+              "vertices": 289,
+              "degenerate": 0,
+              "nonmanifoldEdges": 0,
+              "windingMismatchEdges": 0,
+              "pass": true
+            },
+            "maxSerializationErrorMeters": 0,
+            "vertexPrecision": "radialFloat32Offset",
+            "encoding": "RADIAL_PARENT_F32",
+            "limitations": [
+              "Single-hit only",
+              "Four children with conforming shared edges",
+              "Local topology checks are not independent planet-wide mixed-face seam certification",
+              "HCMD is the existing local constrained implementation, not a new algorithm"
+            ]
+          },
+          "topology": {
+            "triangles": 130,
+            "vertices": 82,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          }
+        }
+      ],
+      "rootCache": {
+        "file": "hcmd-cache/Norder1/Dir0/Npix19.mesh.json.gz",
+        "sha256": "2c78042b23ef5f1ca776a2209a8787ac343398c9d8c1f28ddf70397dc10bd2a8",
+        "bytes": 1535
+      }
+    },
+    "checkpoints/Norder1/Dir0/Npix20.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "order": 1,
+      "ipix": 20,
+      "status": "COMPLETE",
+      "tiles": [
+        {
+          "order": 2,
+          "ipix": 80,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix80.mhrhp",
+          "sha256": "5454d19b0edef421c0b29070478b9479da8d59ea53e87590db598022097d5170",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix80.mhrhp.source.json.gz",
+            "sha256": "fd9be5d98ac560a9ca8d66fb39e910848fa8d6ab945e5b276a124acc78ae43cd",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 81,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix81.mhrhp",
+          "sha256": "bb3b865e43fbe2b05d7c1fc2c25deeec88d42dfc5446f8046255142c950e8de4",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix81.mhrhp.source.json.gz",
+            "sha256": "604a5286cd854ebafa26758fcca82157b555aa62deee15467b09059e8c7eec04",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 82,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix82.mhrhp",
+          "sha256": "1b6037040cddc13a7f6fe946f29b2e693470a6f1c11f9df36b82bb5debf0cbbc",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix82.mhrhp.source.json.gz",
+            "sha256": "31e8b2ea95b08297753eb63e44e91d5ffce1335f7a3be8a21636385083c357c7",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 83,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix83.mhrhp",
+          "sha256": "084ca88da963ba93bb8c177c062c630437dd95c52138c9151f3b7a84296d6de8",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix83.mhrhp.source.json.gz",
+            "sha256": "7530734259b28cdc003581cbac5cf3d49263cecd4f50e6e05e6b375e58cbd405",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 1,
+          "ipix": 20,
+          "face": 5,
+          "file": "Norder1/Dir0/Npix20.mhrhp",
+          "sha256": "629af4604b60a9b40731e69e7a110ac04fd48bc4d64b23cc1e1ebfcd5e2886f5",
+          "bytes": 761,
+          "vertices": 82,
+          "triangles": 130,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat64Offset",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "edgeDfsProof": {
+            "status": "F15B_RADIAL_MULTIHIT_EDGE_DFS_ROUNDTRIP_PASS__NOT_G3_OR_V76_CERTIFIED",
+            "headerAndRayOffsetsExact": true,
+            "float64DeltaHExact": true,
+            "orientedTopology": {
+              "pass": true,
+              "triangleCount": 130,
+              "usedVertices": 82,
+              "edgeCount": 211,
+              "boundaryEdges": 32,
+              "boundaryComponents": 1,
+              "boundaryNonCycleVertices": 0,
+              "nonmanifoldEdges": 0,
+              "inconsistentWindingEdges": 0,
+              "connectedVertexComponents": 1,
+              "eulerCharacteristic": 1,
+              "orientedFacesExact": true,
+              "orientedBoundariesExact": true
+            },
+            "maxPositionErrorMeters": 0,
+            "rayCount": 82,
+            "vertexCount": 82,
+            "triangleCount": 130,
+            "sourceRadialSha256": "03bf6f49087182a12b5cdd117c742f225d38e3a9baf8c86241469a1047f6a773"
+          },
+          "derivation": {
+            "status": "BOTTOM_UP_PARENT_DERIVED_LOCAL_PASS",
+            "sourceChildren": [
+              "2:80",
+              "2:81",
+              "2:82",
+              "2:83"
+            ],
+            "originalVertices": 289,
+            "originalTriangles": 512,
+            "parentVertices": 82,
+            "parentTriangles": 130,
+            "hcmdAcceptedCollapses": 207,
+            "hcmdAttemptedCollapses": 727,
+            "hcmdRejections": {
+              "PROJECTED_SINGLE_HIT_ORIENTATION": 299,
+              "MINIMUM_ANGLE": 147,
+              "LINK_CONDITION": 74
+            },
+            "hcmdEngine": "incremental",
+            "hcmdTargetReduction": null,
+            "hcmdActualReduction": 0.74609375,
+            "hcmdVariant": "top2",
+            "hcmdMaxLocalTopChangeMeters": 4391.092922338361,
+            "hcmdMaxRemovedPointDistanceMeters": 30000,
+            "hcmdStopReason": "NO_ADMISSIBLE_COLLAPSES",
+            "hcmdTargetReached": null,
+            "hcmdElapsedMs": 32.65576799999985,
+            "inheritedRayDifferences": 0,
+            "sourceTopology": {
+              "triangles": 512,
+              "vertices": 289,
+              "degenerate": 0,
+              "nonmanifoldEdges": 0,
+              "windingMismatchEdges": 0,
+              "pass": true
+            },
+            "maxSerializationErrorMeters": 0,
+            "vertexPrecision": "radialFloat32Offset",
+            "encoding": "RADIAL_PARENT_F32",
+            "limitations": [
+              "Single-hit only",
+              "Four children with conforming shared edges",
+              "Local topology checks are not independent planet-wide mixed-face seam certification",
+              "HCMD is the existing local constrained implementation, not a new algorithm"
+            ]
+          },
+          "topology": {
+            "triangles": 130,
+            "vertices": 82,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          }
+        }
+      ],
+      "rootCache": {
+        "file": "hcmd-cache/Norder1/Dir0/Npix20.mesh.json.gz",
+        "sha256": "0137bf7b5eab271176388e3af7c4f046b8d11e33d86143f8086ddaaf9dad9015",
+        "bytes": 1545
+      }
+    },
+    "checkpoints/Norder1/Dir0/Npix21.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "order": 1,
+      "ipix": 21,
+      "status": "COMPLETE",
+      "tiles": [
+        {
+          "order": 2,
+          "ipix": 84,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix84.mhrhp",
+          "sha256": "767c8de32802d5920b254af347aaa24e71822f6048b7ad8c8df4f5293043b234",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix84.mhrhp.source.json.gz",
+            "sha256": "3201196629fce878fe01fa8aa77653c89a958acddf1f6fced078aca8ba8933bc",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 85,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix85.mhrhp",
+          "sha256": "9ca7d8f6c959e87f9d134068377c6b538067992ca466492e852b0a285819435d",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix85.mhrhp.source.json.gz",
+            "sha256": "0c4d82fa71c162ad83fd27191e0d92abcb6200af595812cb638ff363f60f83e3",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 86,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix86.mhrhp",
+          "sha256": "babfcba85a365f6aecf8e30526f5025c3e3f9e46dfef08907ea98ffae0fc6839",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix86.mhrhp.source.json.gz",
+            "sha256": "71391da0bd1f30569ba34e1ce869d946fa2f633d9a70715aafe20315d1c1b21b",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 87,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix87.mhrhp",
+          "sha256": "78faba8e5d73e9e1254c796f835a839f2de51f898025e7c3cbdb29faaccebb66",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix87.mhrhp.source.json.gz",
+            "sha256": "b11b6aa641bfba0ca354e28b1197af41d925f9859e280999da72b9266bed722f",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 1,
+          "ipix": 21,
+          "face": 5,
+          "file": "Norder1/Dir0/Npix21.mhrhp",
+          "sha256": "66f612af4758eb13e702f7eb5ad818651f09ba4c4903b2126e0cc6eace76d216",
+          "bytes": 822,
+          "vertices": 85,
+          "triangles": 136,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat64Offset",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "edgeDfsProof": {
+            "status": "F15B_RADIAL_MULTIHIT_EDGE_DFS_ROUNDTRIP_PASS__NOT_G3_OR_V76_CERTIFIED",
+            "headerAndRayOffsetsExact": true,
+            "float64DeltaHExact": true,
+            "orientedTopology": {
+              "pass": true,
+              "triangleCount": 136,
+              "usedVertices": 85,
+              "edgeCount": 220,
+              "boundaryEdges": 32,
+              "boundaryComponents": 1,
+              "boundaryNonCycleVertices": 0,
+              "nonmanifoldEdges": 0,
+              "inconsistentWindingEdges": 0,
+              "connectedVertexComponents": 1,
+              "eulerCharacteristic": 1,
+              "orientedFacesExact": true,
+              "orientedBoundariesExact": true
+            },
+            "maxPositionErrorMeters": 0,
+            "rayCount": 85,
+            "vertexCount": 85,
+            "triangleCount": 136,
+            "sourceRadialSha256": "0b5d7493e0e9863ed00ff796ba0c6a265de4ff5c2015281a78200f9852e15e9c"
+          },
+          "derivation": {
+            "status": "BOTTOM_UP_PARENT_DERIVED_LOCAL_PASS",
+            "sourceChildren": [
+              "2:84",
+              "2:85",
+              "2:86",
+              "2:87"
+            ],
+            "originalVertices": 289,
+            "originalTriangles": 512,
+            "parentVertices": 85,
+            "parentTriangles": 136,
+            "hcmdAcceptedCollapses": 204,
+            "hcmdAttemptedCollapses": 645,
+            "hcmdRejections": {
+              "PROJECTED_SINGLE_HIT_ORIENTATION": 294,
+              "MINIMUM_ANGLE": 147
+            },
+            "hcmdEngine": "incremental",
+            "hcmdTargetReduction": null,
+            "hcmdActualReduction": 0.734375,
+            "hcmdVariant": "top2",
+            "hcmdMaxLocalTopChangeMeters": 4422.042507956788,
+            "hcmdMaxRemovedPointDistanceMeters": 30000,
+            "hcmdStopReason": "NO_ADMISSIBLE_COLLAPSES",
+            "hcmdTargetReached": null,
+            "hcmdElapsedMs": 34.865103999999974,
+            "inheritedRayDifferences": 0,
+            "sourceTopology": {
+              "triangles": 512,
+              "vertices": 289,
+              "degenerate": 0,
+              "nonmanifoldEdges": 0,
+              "windingMismatchEdges": 0,
+              "pass": true
+            },
+            "maxSerializationErrorMeters": 0,
+            "vertexPrecision": "radialFloat32Offset",
+            "encoding": "RADIAL_PARENT_F32",
+            "limitations": [
+              "Single-hit only",
+              "Four children with conforming shared edges",
+              "Local topology checks are not independent planet-wide mixed-face seam certification",
+              "HCMD is the existing local constrained implementation, not a new algorithm"
+            ]
+          },
+          "topology": {
+            "triangles": 136,
+            "vertices": 85,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          }
+        }
+      ],
+      "rootCache": {
+        "file": "hcmd-cache/Norder1/Dir0/Npix21.mesh.json.gz",
+        "sha256": "9a241bf99db032a15110eb7a9e7f23549329b6cb4428e8bfa4a156e59e2877ba",
+        "bytes": 1605
+      }
+    },
+    "checkpoints/Norder1/Dir0/Npix22.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "order": 1,
+      "ipix": 22,
+      "status": "COMPLETE",
+      "tiles": [
+        {
+          "order": 2,
+          "ipix": 88,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix88.mhrhp",
+          "sha256": "94a3459eebedaca5c36c77da720f6ba05740d1b0b7773fdca721db717e44fd62",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix88.mhrhp.source.json.gz",
+            "sha256": "72089e1bf4ef367b69d5f082fe21e27571cb21f61e4a9427f597849313b9c51c",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 89,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix89.mhrhp",
+          "sha256": "0c8e48d8644932bf271970d9cbc0815a6ab3451ed1c5459214548a37bbb166ac",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix89.mhrhp.source.json.gz",
+            "sha256": "32a6ba7549aea0853e4c16d87c07e5b29f41c4d815e233ada5138f43940564e3",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 90,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix90.mhrhp",
+          "sha256": "bbd377400135c6c1c917e0834c4ef453d749534b63111cae1d882010caeb9d13",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix90.mhrhp.source.json.gz",
+            "sha256": "07503cfe475581a2881c7a5cee3a6165ded00297ddb560fd223520d55e0a7c61",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 91,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix91.mhrhp",
+          "sha256": "69e5d375306273bf124c112202e530dc0e00ad5dc44d361236a6bdfb7c720105",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix91.mhrhp.source.json.gz",
+            "sha256": "1b6fd3cbe423a72e516110ada038d584b263d7a98913990153d8172d3b1f96ed",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 1,
+          "ipix": 22,
+          "face": 5,
+          "file": "Norder1/Dir0/Npix22.mhrhp",
+          "sha256": "52a55064d8494b2de7a229f35cdd7899bb5d1093ac7af3d5c6527f2fab7e7903",
+          "bytes": 948,
+          "vertices": 91,
+          "triangles": 148,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat64Offset",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "edgeDfsProof": {
+            "status": "F15B_RADIAL_MULTIHIT_EDGE_DFS_ROUNDTRIP_PASS__NOT_G3_OR_V76_CERTIFIED",
+            "headerAndRayOffsetsExact": true,
+            "float64DeltaHExact": true,
+            "orientedTopology": {
+              "pass": true,
+              "triangleCount": 148,
+              "usedVertices": 91,
+              "edgeCount": 238,
+              "boundaryEdges": 32,
+              "boundaryComponents": 1,
+              "boundaryNonCycleVertices": 0,
+              "nonmanifoldEdges": 0,
+              "inconsistentWindingEdges": 0,
+              "connectedVertexComponents": 1,
+              "eulerCharacteristic": 1,
+              "orientedFacesExact": true,
+              "orientedBoundariesExact": true
+            },
+            "maxPositionErrorMeters": 0,
+            "rayCount": 91,
+            "vertexCount": 91,
+            "triangleCount": 148,
+            "sourceRadialSha256": "5a2d12c7e8e1500e3e4578fd97de9639e5b791ba42b2d0905f413bac11125a83"
+          },
+          "derivation": {
+            "status": "BOTTOM_UP_PARENT_DERIVED_LOCAL_PASS",
+            "sourceChildren": [
+              "2:88",
+              "2:89",
+              "2:90",
+              "2:91"
+            ],
+            "originalVertices": 289,
+            "originalTriangles": 512,
+            "parentVertices": 91,
+            "parentTriangles": 148,
+            "hcmdAcceptedCollapses": 198,
+            "hcmdAttemptedCollapses": 1351,
+            "hcmdRejections": {
+              "PROJECTED_SINGLE_HIT_ORIENTATION": 711,
+              "MINIMUM_ANGLE": 352,
+              "LINK_CONDITION": 90
+            },
+            "hcmdEngine": "incremental",
+            "hcmdTargetReduction": null,
+            "hcmdActualReduction": 0.7109375,
+            "hcmdVariant": "top2",
+            "hcmdMaxLocalTopChangeMeters": 4422.0425079567885,
+            "hcmdMaxRemovedPointDistanceMeters": 30000,
+            "hcmdStopReason": "NO_ADMISSIBLE_COLLAPSES",
+            "hcmdTargetReached": null,
+            "hcmdElapsedMs": 30.31857799999989,
+            "inheritedRayDifferences": 0,
+            "sourceTopology": {
+              "triangles": 512,
+              "vertices": 289,
+              "degenerate": 0,
+              "nonmanifoldEdges": 0,
+              "windingMismatchEdges": 0,
+              "pass": true
+            },
+            "maxSerializationErrorMeters": 0,
+            "vertexPrecision": "radialFloat32Offset",
+            "encoding": "RADIAL_PARENT_F32",
+            "limitations": [
+              "Single-hit only",
+              "Four children with conforming shared edges",
+              "Local topology checks are not independent planet-wide mixed-face seam certification",
+              "HCMD is the existing local constrained implementation, not a new algorithm"
+            ]
+          },
+          "topology": {
+            "triangles": 148,
+            "vertices": 91,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          }
+        }
+      ],
+      "rootCache": {
+        "file": "hcmd-cache/Norder1/Dir0/Npix22.mesh.json.gz",
+        "sha256": "14cac22d538b1ccbe642430518ea9c3c359b5072c0370922a53e39cfa22f1fc6",
+        "bytes": 1734
+      }
+    },
+    "checkpoints/Norder1/Dir0/Npix23.json": {
+      "schema": "MHRHP-G3-SHARD-CHECKPOINT-v1",
+      "order": 1,
+      "ipix": 23,
+      "status": "COMPLETE",
+      "tiles": [
+        {
+          "order": 2,
+          "ipix": 92,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix92.mhrhp",
+          "sha256": "c29321d7d2c761c1e656f8ae7e9b7886052b6d04693d7827383c049e84531631",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix92.mhrhp.source.json.gz",
+            "sha256": "8bd48c514c954cb59fc22004d734b3595f38cfde709f6a74c172bc4d659903e4",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 93,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix93.mhrhp",
+          "sha256": "2297e12defe94186aec540b6e4a7db0a80a2ad8e344195404b1e58ad6fb86071",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix93.mhrhp.source.json.gz",
+            "sha256": "eb90ee9488767464a01238de8aae76f37ef6fdb0ed89e95869f58785be7f3c48",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 94,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix94.mhrhp",
+          "sha256": "49538a88a18a26db06bd08e02ca1c55361c82a77be610707697c0799d49d372f",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix94.mhrhp.source.json.gz",
+            "sha256": "b389e91fe2bc8fb73e3e8dbf4292f733bb814591c918a16e2bc1b022ef2bcf19",
+            "bytes": 191,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 2,
+          "ipix": 95,
+          "face": 5,
+          "file": "Norder2/Dir0/Npix95.mhrhp",
+          "sha256": "16a32ddd86c26c344e57d1fecfd811a31ca727f529676839029e673e5214a9c3",
+          "bytes": 364,
+          "vertices": 81,
+          "triangles": 128,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat32Offset",
+          "encoding": "RADIAL_F32",
+          "derivation": {
+            "status": "MULTISOURCE_CATALOG_SAMPLE_RADIAL_LEAF",
+            "maxSerializationErrorMeters": 0
+          },
+          "topology": {
+            "triangles": 128,
+            "vertices": 81,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          },
+          "sourceEvidence": {
+            "file": "Norder2/Dir0/Npix95.mhrhp.source.json.gz",
+            "sha256": "7aa400e3cb993cf8717ca819bb111e7911e14d5d459bb4bbd7ae3c9667c76f1c",
+            "bytes": 192,
+            "qualitySummary": {
+              "synthetic": true
+            }
+          }
+        },
+        {
+          "order": 1,
+          "ipix": 23,
+          "face": 5,
+          "file": "Norder1/Dir0/Npix23.mhrhp",
+          "sha256": "56d21c5d7747efd3daa30aec8066cab152d1750098d2e854472e6d1ebea657da",
+          "bytes": 761,
+          "vertices": 82,
+          "triangles": 130,
+          "originWorldXYZ": [
+            0,
+            0,
+            0
+          ],
+          "vertexPrecision": "radialFloat64Offset",
+          "encoding": "F15_V3_DYADIC_RADIAL_PARENT",
+          "edgeDfsProof": {
+            "status": "F15B_RADIAL_MULTIHIT_EDGE_DFS_ROUNDTRIP_PASS__NOT_G3_OR_V76_CERTIFIED",
+            "headerAndRayOffsetsExact": true,
+            "float64DeltaHExact": true,
+            "orientedTopology": {
+              "pass": true,
+              "triangleCount": 130,
+              "usedVertices": 82,
+              "edgeCount": 211,
+              "boundaryEdges": 32,
+              "boundaryComponents": 1,
+              "boundaryNonCycleVertices": 0,
+              "nonmanifoldEdges": 0,
+              "inconsistentWindingEdges": 0,
+              "connectedVertexComponents": 1,
+              "eulerCharacteristic": 1,
+              "orientedFacesExact": true,
+              "orientedBoundariesExact": true
+            },
+            "maxPositionErrorMeters": 0,
+            "rayCount": 82,
+            "vertexCount": 82,
+            "triangleCount": 130,
+            "sourceRadialSha256": "05999d5f7dddf0ef20491f77f8ebcc9b5b0b24af735fea622b43a55bc7ca3cc3"
+          },
+          "derivation": {
+            "status": "BOTTOM_UP_PARENT_DERIVED_LOCAL_PASS",
+            "sourceChildren": [
+              "2:92",
+              "2:93",
+              "2:94",
+              "2:95"
+            ],
+            "originalVertices": 289,
+            "originalTriangles": 512,
+            "parentVertices": 82,
+            "parentTriangles": 130,
+            "hcmdAcceptedCollapses": 207,
+            "hcmdAttemptedCollapses": 565,
+            "hcmdRejections": {
+              "PROJECTED_SINGLE_HIT_ORIENTATION": 249,
+              "MINIMUM_ANGLE": 102,
+              "LINK_CONDITION": 7
+            },
+            "hcmdEngine": "incremental",
+            "hcmdTargetReduction": null,
+            "hcmdActualReduction": 0.74609375,
+            "hcmdVariant": "top2",
+            "hcmdMaxLocalTopChangeMeters": 4391.092922338361,
+            "hcmdMaxRemovedPointDistanceMeters": 30000,
+            "hcmdStopReason": "NO_ADMISSIBLE_COLLAPSES",
+            "hcmdTargetReached": null,
+            "hcmdElapsedMs": 22.213710999999876,
+            "inheritedRayDifferences": 0,
+            "sourceTopology": {
+              "triangles": 512,
+              "vertices": 289,
+              "degenerate": 0,
+              "nonmanifoldEdges": 0,
+              "windingMismatchEdges": 0,
+              "pass": true
+            },
+            "maxSerializationErrorMeters": 0,
+            "vertexPrecision": "radialFloat32Offset",
+            "encoding": "RADIAL_PARENT_F32",
+            "limitations": [
+              "Single-hit only",
+              "Four children with conforming shared edges",
+              "Local topology checks are not independent planet-wide mixed-face seam certification",
+              "HCMD is the existing local constrained implementation, not a new algorithm"
+            ]
+          },
+          "topology": {
+            "triangles": 130,
+            "vertices": 82,
+            "degenerate": 0,
+            "nonmanifoldEdges": 0,
+            "windingMismatchEdges": 0,
+            "pass": true
+          }
+        }
+      ],
+      "rootCache": {
+        "file": "hcmd-cache/Norder1/Dir0/Npix23.mesh.json.gz",
+        "sha256": "10dc715bacd9fe2d1f69f1809bf7734bd00098ff2bde246a7115b3d0ab886d3d",
+        "bytes": 1542
+      }
+    }
+  },
+  "files": {
+    "Norder0/Dir0/Npix0.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAAAAAAJAAAAVAAAAFQAAACGAAAAOwAAAFABAAAWAQAAAAAAALiCOkEAAAAAAAAAAAe8Mgv0YEoofgFjX6bOzITegf4had3qqgNqPJE+7fjJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAABkAAAABAAAAAQAAAAYAAAACAAAAAQAAAAYAAAAGAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhIDBAMBAhQDAQISAwECEAISAxIDAQISAwECEgMBAhACEgIUAgIDAgMSAgIDEgIUAgIDAgMSAhQCAgMUAgICEQITAgEDEwMPAhECEwMRAxYCAgIPAiECEQITAw8DAgITAgECEAMTAgECEAMpAhMCAQIQAhIDEgMBAhACEgIUAgICEQMCAxQDEAISAhQCAgMUBQIRAhMDEwIBBgICAg8DFAMSBhoRAxMDAwMGAxYDAQMSBQMCAwICBwIBBgINAg8CEQYDAgMCAwgDDgMUAhYDEgMBAhIDAQISAhQDEAISAgIDEgMSBQMPAhECEwMRAxYCAgIRAwICEQITAhUDDQMSAgEDFgMUAwECEgMBAhIFBwMCBQIH",
+    "Norder0/Dir0/Npix1.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAAAAAAJAAAAUwAAAFMAAACEAAAALwAAAEwBAAATAQAAAAAAALiCOkEBAAAAAAAAAGYXzpoRun37cYJ2rvdGThEe6RXM5K7uJOGHpPdRocP9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAABYAAAACAAAAAQAAAB4AAAAaAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACFAMBAhIDAQISAwECEgMBAhIDAQISAwECEgIUAxACEgICAxICAgMSAgIDEgIUAgIDAgMSAhQCAgMPAyQCEgIBAhMCFQIDAwEDEQMTAwICEQIBAxECEwIBAwEDEQIBAxEDDwIRAw8CEQMTAwIDAgMUAxACEgMSAwEFAhQCAgMUAgICDwIRAhMCAQYCEQMKAwwCHgIOAxIDFAMBAwECEgIUAxICFAICAhECEwYCAgIPAhECEwMRAwICDQMDAgUCBwIJBgQCAxQDEAISBR8TBTYQAhIDEAISAxYDAQMBBQMCAhEDAgMUAxICFAIWAgIDFgICAhECAQMRAhMDEQIBAxEGAwIDFAICAxQDEgYNFgICAwQ=",
+    "Norder0/Dir0/Npix2.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAAAAAAJAAAAUwAAAFMAAACEAAAALwAAAEwBAAARAQAAAAAAALiCOkECAAAAAAAAAN31OLIPX0vTvsh2TXwHQk2Hdmu/IgNCDsflsRFMWaKVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAABkAAAABAAAAAQAAAAMAAAAeAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACFAMBAhIDAQISAwECEgMBAhIDAQIQAhIDEAIiAwICBAILAxICFAIWAgIDAgMUAgIDFAIWAgIDFgICAhMCFQIBAwEDEwMRAiUCEwIBAxMDEQITAgECFAMBAwECFAMBAwEDEAICAwIFBgIDAgMSAhQGDxEDFgMSBQICAhEDFgMSAgIDEgMUAwECEgICAxICFAMUAgICEQITAw8CEQIlAhMCFQMRAwICEQIlAhMCFQMPAhECEwMTAwIDFgICAxYDEgIUAxICFAMSAhQCFgMQAhIDEgUEAgIPAhEDDwIRAhMCEgMTAxMDCQMOAhACEgMSAwECEgMBAhIFBgECAwIFAgcCCgMTAhUFKQECFgMBBTUB",
+    "Norder0/Dir0/Npix3.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAAAAAAJAAAAVwAAAFcAAACMAAAAXwAAAFwBAAAkAQAAAAAAALiCOkEDAAAAAAAAAFAgV+4LbTn/yEOejp5rjouvCvByeg/O9bgigOvkXJ/uAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAoAAAACAAAAAQAAABQAAAACAAAAAQAAABsAAAARAAAAAQAAABsAAAAbAAAAAQAAAAIAAAAeAAAAAQAAAAoAAAAeAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhYDAQISAwECEgMBAhACEgMUAwECEAI2AxECBAIGAg8DGAISAwgCDQMYAhMDFgMYAgIDGAICAxgCAgMYAgICDwIBAwEDEwIBAxMDEQITAhQDFQMTAxMCAQMTAxEDFgMUAhYCAgMCAxQDEgIUAwYCAgMCAxQFAhECEwIBAxMDCwITAwIDEQMUAwIDFAMBAwEFAhIFBRMDAgIPAhEDDwMUAxIDAQISBQQCAhMCFQIXAhkCDwMLAg0CAQMNAg8CBgIIAxIDAQISAwECFAIWAgIDAgMUAgIDAgMSBQIRAhMDEQMCAyYCFAICAwICDQIBAwEDAQIQAxsDAgUCAQMRBQISAwEFAhQCAgMUBQIPBVYQAyQCFAIWAxACEwIVAw8DNgIoAhQ=",
+    "Norder0/Dir0/Npix4.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAAAAAAJAAAAVAAAAFQAAACGAAAAOwAAAFABAAAZAQAAAAAAALiCOkEEAAAAAAAAAFrrpEnfGfyAPOO7NplIcywo3eIVgC0hLHDFK4tJSzq/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAA4AAAACAAAAAQAAABoAAAACAAAAAQAAAAoAAAAeAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhYDAQISAwECEgMBAhACEgMSAwECFAMBAwECEgMBAhADAgIEAgYCCAIKAgkDFgICAxYCAgMWAhgCAgIPAhECJQITAgEDAQMRAhMCAQMTAgwDDQIPAw8CEQUFAgYHDwMUAgIDFAICAhECAQMRAhMDEQIlAhMCAQISAxICAgIRBgMTBggCAg8CEQMFAwoDEAISAxIDAQISAhQCAgMCAxIDEgIUAxQDAQUCAgMCAxIDEgMBAhQFBQ8CEQIBAxEDDwMUAgICEQIBAxECAQMRAhMCFQIBAwEGAw8DFAICAxQCAgMUAgICDQIBAwEDFQILAwsCDQIPAgYFBQECEAYIAgMCAwIDFgICAxYDEgMBAhIFIRIDAQISBQMC",
+    "Norder0/Dir0/Npix5.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAAAAAAJAAAAUwAAAFMAAACEAAAALwAAAEwBAAAVAQAAAAAAALiCOkEFAAAAAAAAAOgVUnuuoq33p6i/NQQktkd6j70uxxZFhQ7KqtohP6gpAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAABIAAAACAAAAAQAAABYAAAAeAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACFAMBAhIDAQISAwECEAISAxIDAQIQAhIDEgMBAhICFAIWAgIDFgICAxYCDAMMAg4CBQMCAxQCFgICAhECEwMRAgEDEQITAgEDAQIOAxECJQITAgEGAxYCAgIRAwIDAgMCAxADEgICAg8DFAICAxQCAgMUAxICFAMSBQICAhECEwMRAhMCAQMTAw8CEQITAgEDEwIBAxMCAQISAwEFAhQCAgMUAhYCAgYJDwMUAgIDFAICAxQCAgMCAxIDEgMBBQICAxIDEgIUAxIFAgICDwIRAxECEwIBBgITAgEDEwILAwkCCwIGAxMCFQIBAhAFBQgCCgIMBg4CAwIDFAMSBVUQAgIDEAMKAgIDEQMUAgIDFAUEAQ==",
+    "Norder0/Dir0/Npix6.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAAAAAAJAAAAVQAAAFUAAACIAAAARwAAAFQBAAAbAQAAAAAAALiCOkEGAAAAAAAAAE7kTgQJu/ZPZ/UlX/OanrsDx4Wdes7hpL7/mzI/00ADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAgAAAACAAAAAQAAABIAAAACAAAAAQAAAAIAAAAcAAAAAQAAAAQAAAAeAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIWAwECEgMBAhIDAQIQAhIDEgMBAhACJAMBAhIDAgIEAgYCCwMUAhYCAgMWAgIDFgICAxYCAgMWAgICEQITAhUDDwIRAhMCAQMTAgEDAQIUAwEDFQIBAgwDDwIRAxECIwMUAxICFAUDFgICAhEDAgMCAxIDEgICAhEDFgICAwIDAgMSAgIDAgMQAhIDEAISBQURAhMCAQMBAxEDDwIRAhMCAQMTAhIDEwIVAgEDAQMTAgEGAg8CEQMRAwIDFAMSAwEFAwIDFAICAxQCCQMMAwIDEgIUAxACEgIUAxIFAgICEQITAw0CAQYCBwIJAgsCDQIBAw0CDwIGAggCCgIMAgIGDAIDAgMWAxIFMBQCAgVcAgMUAhYCGAIC",
+    "Norder0/Dir0/Npix7.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAAAAAAJAAAAUwAAAFMAAACEAAAALwAAAEwBAAAWAQAAAAAAALiCOkEHAAAAAAAAACOhfZL4ZtLPvX14nneMZ5VwDZmojB8YSWHozZo90GKnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAABIAAAACAAAAAQAAAAoAAAAeAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACFAMBAhIDAQIQAhIDEAISAxIDAQIUAwEDAQISAwECEAMCAgQCBgIIAgoCBwMUAhYCGAICAwIDFgICAhECAQMRAhMDEwIBAxMCAQMBAhIDDAMNAg8DDwIRBQUCAwICDwMUBQIRAhMCAQYOEQIlAwIDFAICAhECAQMRAxEDAgMUAxICFAMQAhICFAMUAhYCAgIPAhECEwMRAhMDEQITAxECEwIBBgITAwIDAgMCAwoDCAMSAgIDEgMUAwECEgICAxICAgMCAxADEgMSAxMFAgIDEgMSBQMPAhEDDwULDwIRAhMCFQMRAh0CEgMlAhMGAgEFBBQCFgYHDgMSAgIDEgICAxIFAhECEwIBAxMCDQMHAgkFTxM=",
+    "Norder0/Dir0/Npix8.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAAAAAAJAAAAUgAAAFIAAACCAAAAIwAAAEgBAAATAQAAAAAAALiCOkEIAAAAAAAAAMn2KtFeFc7I6V/gN6c0j5qublI896hIZBAciig0ULqbAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAABUAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIWAwEDAQISAwECEgMBAhACEgMSAwECEgMBAhIDAQIQAhICAgMSAgIDEgIUAgIDFAIRAxQDFAIWAgIDFgICAhECAQMRAxMCAQISBgIBAhIDAQMTAxECAQISAwEFAhQGBBEDDQMSAxICAgIPAwIDEgMWAwECEgICAxIDEgUDDwIRAiUCEwMBAxEDEQIBAxECEwIBAxMCAQMTAgECEAICBgQRAwIDFAICAxQCAgMPAxIDAgMQAhIDFAMBAhICFAICAg8CEQIlAhMGAgICDwMCAxIDEAISBQQRAhMCFQIPAwcCCQIKAwECEgMBAwEDEQITAgEGAxMCFQYCAgMCBQoCAgkDDgMSAwEFAgICDQU6EAVBFA==",
+    "Norder0/Dir0/Npix9.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAAAAAAJAAAAUgAAAFIAAACCAAAAIwAAAEgBAAATAQAAAAAAALiCOkEJAAAAAAAAAE0A365HQdRdlfYCRPW1kl9Yg9Roz41xjIo7gAb2MDRIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAABYAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIWAwEDAQISAwECFAMBAwECEAISAxIDAQISAwECEgMBAhACEgICAxICAgMSAhQCAgMUAgIDFAICAxQCAgMUAgICEQITAgEDEwIBAwEDEQMRAgEDEQIBAxECAQISAwEFAgIDEgIUAgIGBxEDDQMSAhQCFgMSAgIDEgICAxICAgMSAxIFAw8CEQIBAxECAQMRAhMDEwIBAxMCAQMTAgECEAICBgYPAwIDEgMWAwEFAgIDAgMCAxICAgMSBQIPAhECEwIVAxECAQMRAgEDEQIBAxECAQMRBQISAgIGBRMCFQYCAgMCAxQCCgMMAg4DEgICAxICFAICAhECEwIVAg8DBwIJBQMBBR4UAwEDAQUDFgU5FA==",
+    "Norder0/Dir0/Npix10.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAAAAAAJAAAAUwAAAFMAAACEAAAALwAAAEwBAAATAQAAAAAAALiCOkEKAAAAAAAAAN6XtQqicZr6PDcs3db5kcAVEjD9HUXZ1M087xhjTNmbAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAABUAAAABAAAAAQAAAAIAAAAMAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACFgMBAwECJAMTAgECEgIUAxIDAQISAwECEgMBAhACEgICAxICFAICAxQCAgMUAgIDFAICAxQCAgMUAgICEQIBAxECAQMRAgEDEQMRAwICEwIBAhIDAQIQAwEDEQIBAxEDEQMWAgICDwIRAxECEwMRAxYDEgIUAxIDAQISBQQCAxQDFAICAwIDAgMQAxQDAQMBBQMCAwIDEgMSBQMPAhECAQYCDwIRAicCEwIVAxECAQIQAxMDEwIVAgEDJwIVAxIGAwIDFAICAxQDFAIPAxIDAgIRAwIDAgMSAxQCAgMUBQIPAhEDEQITAhUCDwMHAgkCCgMBAhICAgIJAw4CEAYGEwIVAhcCAQUqEgIUAhYFWBI=",
+    "Norder0/Dir0/Npix11.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAAAAAAJAAAAUwAAAFMAAACEAAAALwAAAEwBAAAUAQAAAAAAALiCOkELAAAAAAAAAPG87BQpM+CEKiOH1UcIoKf7h7METjU/a1S87EcAwYk4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAoAAAACAAAAAQAAAB4AAAAWAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACFAMBAhIDAQISAwECEAISAxIDAQIUAwECEgMBAhACEgICAxICAgMSAgIDEgIUAgIDFAIWAgIDFgICAhECEwIBAxMCAQMBAxECAQMRAgEDEQMTAwICEQMCAygDAQUCFAMWAhEDFAMWAgIDFgIYAxICDwMkAxIFAhICAQITAhUCAwMBAxECEwIBAxMCAQMTAxECEwMRAwICFwMIAgoDEAISAxACEgMSAgIDEgIUAgIDFAICAwIDEgUCDwIRAgEDAQMPAw8DAgMSBQIRAgECEAMQAxECEwMPAhEDEwIJAwsCDQIPAgQCBgMQAhIDEAISAxACEgIUAxIFBwUGEAIDFgMQBQICAwIDAgUZAQU/BgMQBQIC",
+    "Norder1/Dir0/Npix0.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAEAAAAJAAAAVAAAAFQAAACGAAAAOwAAAFABAAAUAQAAAAAAALiCOkEAAAAAAAAAAC+JUovsEQv5XhawY+ESx25tbQ6YOOJTvQglMqRj5ptoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAMAAAABAAAAAQAAAA8AAAABAAAAAQAAAAoAAAAFAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhYDAQISAwECFgMBAwECEgMBAhACEgMSAwECEgMBAhACEgIUAgIDFAICAxQCAgMUAgIDAgMSAhQCAgMUAgICDwIRAgEDEQIBAxECAQMRAgEDIQIRAgEDEQIBAxEDEQMCAxQCAgMCAhECEwIVAgEDAQYDEQMWAgIDAgMUAxICFAMSAwEFAhQCAgIRAhMDEQITAwcCEwIBAxMCFQMRAxYCGAMKAgIDAgMUAwEDAQIUAwECEgIUAxIDAQUCFAICAhECEwMPAhECEwYCEQITAxECEwIBAxMCAQMTAhUCFwMFAhUDAgMaAwEDAQUDAgMCAxgCAgMKAw4CEAMSAhQDEgIUAxACEgMSBQYCAg8DAwIFAgcCCQ==",
+    "Norder1/Dir0/Npix1.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAEAAAAJAAAAVgAAAFYAAACKAAAAUwAAAFgBAAAdAQAAAAAAALiCOkEBAAAAAAAAAAQbsYPW1/ZL2O8V3Z2zWcVM0YP7mszmg6pjHeqfLZQPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAkAAAABAAAAAQAAAA8AAAABAAAAAQAAAA8AAAADAAAAAQAAAA0AAAAHAAAAAQAAAAEAAAAKAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACFgMBAhYDAQMBAjgDJwITAgECEgImAwECEAISAgIDEgICAxICFAICAxQCAgMCAxICAgMSAhQCAgIRAhMCAQMBAxECEwMRAgEDEQIBAxECAQMRAhMCEgICAxICFAICAxQCAgMUBgkRAxYCAgMWAhgCAgITAgEDEwISAzcDAgMSAgIDEgMUAioCFgMCAxQDEgICAxICFAICAxQDEgUCAgIRAhMCAQMhAhMCFQMLAhUCAQMVAxEDAgMCAxIDCAICAxEDFAMUAiEDJAMUBQISAgECAwIOAxMCFQMLAg0CAQMBAwECEgMVAxUDAgMCAwwCAgMCAwoCAgMCAwIDFgMBAwEFDwIDEgIUAhYCGAMQAhIFAwIFHxADEgIPBTYB",
+    "Norder1/Dir0/Npix2.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAEAAAAJAAAAVAAAAFQAAACGAAAAOwAAAFABAAAYAQAAAAAAALiCOkECAAAAAAAAAPdx/AWg7wDFGjgwNe7Ad+9/tNYSsk+BuFPA/FwmU+WcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAQAAAABAAAAAQAAAA4AAAABAAAAAQAAAA0AAAAJAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhADBgMBAhIDAQISAwECEgMBAhQDAQISAwECEgMBAhACEgICAxICFAICAxQCAgMUAgIDAgMSAhQCAgMUAgICDwIRAhMCAQMTAgEDEwMRAwICEwIBAhADAQMRAgEDEQMTAwIDFgICAg8CEQIBAxEDDwIRAxEDAgMUAxACEgICAxIDEgMBAhIFAwIDEgMUAgIDFAMQAhICFAICAwIDEgUCEwIPAgEDEwMRAhMCAQYCDwIRAgEDEQMRAgEDEQITAwcCAQYCDAILAg0CDwYDAgMYAxICAgMSAhQDKAMXBQISAxICAgMSAxQFAw8CEQMRAhMDDQIBAxUCFwYCAgMCAwIDFgMBAhIFURACEgICAxICAgMSAhQFAw8=",
+    "Norder1/Dir0/Npix3.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAEAAAAJAAAAVAAAAFQAAACGAAAAOwAAAFABAAAWAQAAAAAAALiCOkEDAAAAAAAAAFFjc1YOmb9cr1b3qVm20aIt5Jr033pyNyaXDIBAkaKzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAgAAAABAAAAAQAAAA4AAAABAAAAAQAAAAQAAAAFAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhgDAQMBAhIDAQIQAwQDAQISAwECEgMBAhIDAQISAwECEAISAhQCAgMUAgIDAgMSAhQCAgMUAgIDFAICAxQCAgIRAhMCAQMTAgEDEwIBAwEDEQITAgEDEwIBBgIRAwIDFAICAwIDEgIUAgIDFAICAxQCAgMUAxIFAgICEQITAgEDEwIBAxMCAQMBAxECEwIBAxMCAQYCEQMCAwIDEgICAxICFAICAxQCAgMUAgIDAgMSAxIFAxMCFQIBAxUCAQMVAgEDFQIJAw0CDwMRAwIDAgMSAgIDEgIUAgsDDgMUAgIDFAICAxQDFAUCAgIPAgEDAQMNAwcCCQILAggDFQIXBQMKAgwGCAIDAgMCAxYFIwEDAQMB",
+    "Norder1/Dir0/Npix16.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAEAAAAJAAAAUgAAAFIAAACCAAAAIwAAAEgBAAAPAQAAAAAAALiCOkEQAAAAAAAAAHwKWRgjXhxa5ZTxEzabW5e9wwMpebsVoptoL2iDxK1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAcAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIUAwECFAMBAwECEgMBAhQDAQMBAhIDAQISAwECEgMBAhACEgICAxICAgMSAhQCEQMUAwIDEgIUAgIDAgMSAhQCAgIRAgEDEQITAgEDAQMRAhMDDwIRAgEDEQIBAxEDDwMUAgIDFAICAxQDEAISAhQCAgMCAxICFAMSBQICAg8CEQIBAxECAQMRAhMDDwMCAxICAgMSAgIDEgUCDwIRAgEDEQIBAxECEwIBAxADEQITAgEDJQITBgIWAgIDEQMUAwICEwMCAgUDHAIKAxQCAgMCAxICAgMSAgIDEgUCEQITAgEDEwIVAgEDFQILAwsCDQIGAxUCEgMTBQcBBScSAgIFThEFURIDAQUCFAIC",
+    "Norder1/Dir0/Npix17.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAEAAAAJAAAAVwAAAFcAAACMAAAAXwAAAFwBAAAnAQAAAAAAALiCOkERAAAAAAAAAEVCxbEAAZ9/D02+hSVKzSbaT2TytEKDeT04GGlymxemAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAkAAAABAAAAAQAAAA8AAAAHAAAAAQAAAAgAAAAJAAAAAQAAAA8AAAAJAAAAAQAAAAgAAAALAAAAAQAAAA8AAAALAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhQDAQISAwECEgMBAhQDAQIYAwEDAQIYAwEDAQISAwECEAISAgIDEgIUAgIDFAIRAxQDFAICAxQCAgMUAgIDFAICAg8CIQIRAhMCAQMTAgEDAQMRAhMDCQIBAhIDAQMBAxEGBRMCFQIXBgIHAwwDCgICAwoDDAMBBQIOAhAFBQIDAgMPAxIDFgUCAwIVAgUCBwIJAgEDCQIfAgsCCAMVAisCFwYCAgMCAxQFAhMCAQYCAgMCAygCFAMWAgIDFgICAxYCBgICAg8CEQIBAxECEwIVAgEGAhECAQMRAgEDEQMTAwIDDgMIAgoDEgIUAgkDDAMUAhYCAgILAxADEgIoAwMFAgIDEgMSAxQFBBECEwIVAg8DBwIJAgsCDQVBDAMBBQIOAhA=",
+    "Norder1/Dir0/Npix18.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAEAAAAJAAAAVgAAAFYAAACKAAAAUwAAAFgBAAAhAQAAAAAAALiCOkESAAAAAAAAACASLyQ5MTcuW4eTSWNcO5vPYw5ti2z30rxh72cWWkJiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAMAAAABAAAAAQAAAA8AAAABAAAAAQAAAA4AAAADAAAAAQAAAAUAAAAPAAAAAQAAAAsAAAAPAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACEAMGAwECFAMBAhQDAQMBAhIDAQISAwECEgMBAhQDAQMBAhADBAIGAggCCgIMAgIDDAIOAhACEgIDAgUCBwIJAgsCDQIBAw0CDwYCDwMUAhYCAgIRAhMCAQMBAxEDDwIRAw8CEQYCAgMSAxACEgIUAxICJgIUAwIDEgIUAgIDAgMSBQIRAgEDEQITAxECEwIBAxMDEQMCAxQCAgMUAxQDAQUCAgMUAxIFAgICDwIRAhMCFQMRAhMCAQMBAxECJwITAgEDEwMRAhkCEwYCCgMUAhYCAgMWAgIDCAMOAxICFAIWAgICDQMSAxIFAgECAwIFAgcDCwMQAhICAwIFAgcCCQIMAxcCAQMXAhkCCwMPBQIBBS8BBUASAhQFXBICAg==",
+    "Norder1/Dir0/Npix19.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAEAAAAJAAAAUgAAAFIAAACCAAAAIwAAAEgBAAAOAQAAAAAAALiCOkETAAAAAAAAANm8MAv/1eRrqMI/E26f83qjcYMRkkdl4uxIVpD2Qq3LAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAsAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIUAwECEgMBAhIDAQISAwECEgMBAhIDAQISAwECEAISAgIDEgICAxICFAIRAxQDAgMSAhQCAgMCAxICFAICAhECAQMRAhMCAQMBAxECJQITAyUCEwMBAxEDEQMCAxQDEgIUAxICAgMSAhQCAgMCAxICFAMSBQICAg8CEQIBAxECAQMRAhMCAQMTAxECEwMRAhMCAQYCEQMCAxQDEgIUAxICFAICAwIDEgICAxICAgMSBQIPAhECAQMRAgEDEQITAgEDEwMRAhMDEwIVAgEGAwIDFgMSAhQCAgMCAxICAgMSAgIDEgUCEQITAhUCDwMHAgkCCgMVBQIMAg4CEAVREgMSAxMCAQUDFAICAhE=",
+    "Norder1/Dir0/Npix20.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAEAAAAJAAAAUgAAAFIAAACCAAAAIwAAAEgBAAAOAQAAAAAAALiCOkEUAAAAAAAAAB5LzKWvKIZtu5W2vSmVA8TVgDJ+psDEjFe65yr2W+6LAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAcAAAAHAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAISAwECEAISAxIDAQIWAwEDAQIQAhIDEgMBAhIDAQIQAhICFAICAwIDEgIUAgIDFAICAxQCAgMCAxICFAICAg8CEQIBAxECAQMRAhMDEQIQAxECAQMRAhMCAQYCDwMCAxICAgIVAgEDAQIQBgQCAwIDBwMKAyYCEwMoAxQCAgMUAgICEQITAgEDJwMYAgIDAgMCAxQDEgIUAxIDAQUDAgIRAhMDDwIRAgEDEQIBAxECAQMRAgoCFAYCLwIdAwEDEQITAgECEgMBAhQCAgMMAwgFAhECEwIBBgsRAwIDFAICAyYCFAMUAhECEwYCFAMUAgIDFAICAxQCAgIPAhECEwIBAxMCAQMTBVkSAhQ=",
+    "Norder1/Dir0/Npix21.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAEAAAAJAAAAVQAAAFUAAACIAAAARwAAAFQBAAAbAQAAAAAAALiCOkEVAAAAAAAAAAKgEly8xRnllw1cBvpDkl/Vsm+KhxG6jFkY+ES+UL8HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAEAAAAIAAAAAQAAAAMAAAAJAAAAAQAAAAkAAAAJAAAAAQAAAA4AAAAJAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAISAwECFAMBAwECJAMTAgECEgMGAggDEgMBAhIDAQIQAhICAgMSAhQCEQMUAxQCAgMUAhEDFAMUAgIDFAICAxQCAgIRAhMCAQMTAgEDEwMRAhMCAQMTAhIDEwMTAwcDDAINAxwCAgITAg4DDwIRAxEDAgIRAhIGAgIDFAMUAhYDGAIMAw4DEgIUAgIDFAICAxQDEgUCAgIPAgEDAQMNAwkCHQMCAxQDCgICAwIDGAUCEQITAgEDEwMPAwIDEgUCEwIBAxMCEgMTAgEDHgMxAh8DAQMRAhMDDwMUAhYCAgIRAhMCAQMTAgECEgICBgcCAyYCFAICAxQCAgMUAxQCAgIPAhECEwUaFAIgBSICBVYBAhIDAQVbFAIC",
+    "Norder1/Dir0/Npix22.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAEAAAAJAAAAWwAAAFsAAACUAAAAjwAAAGwBAAA5AQAAAAAAALiCOkEWAAAAAAAAAG7GQ9EeCjIW2x9kSgwuKfbLEPbbioCeA1Ivs80+UJMIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAkAAAABAAAAAQAAAAEAAAAGAAAAAQAAAAcAAAAHAAAAAQAAAAkAAAAHAAAAAQAAAA8AAAAHAAAAAQAAAAIAAAAJAAAAAQAAAAgAAAAJAAAAAQAAAA8AAAAJAAAAAQAAAAgAAAALAAAAAQAAAA8AAAALAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIUAwECJAMTAgECGAIqAwgDAQIYAwEDAQISAwECEAISAgIDEgIUAgIDFAIRAxQDFAICAxQCAgMUAgIDFAICAg8CIQIRAhMCAQMTAgEDAQMRAhMDCQIBAhIDAQMBAxEGBRMCFQIXAwcDAgMKAgwDCgICAwoDDAMBBQIOAhAFBQIDAgMPAxIDFgUCBQIXAgcCCQILAgEDFwILAhkCDQIPAgEDDwIpAxwCAgIRAwIDFAMYAgIDDAMMBQITAhUCAQYCDwIRAhMCAQMSBgMTAwIDDgMIAgoDEgMeAx8FAhQDDAMMBQITAxEDAgMSAxQDGgMBBQIcAgIDCgICAhECEwIBAxMDEQMWAgICCwIBBgIQAxICLgMHBQICAxIDFAMYBQQRAhMCFQIPAwcCCQILAg0FSQwDAQUCDgIQ",
+    "Norder1/Dir0/Npix23.mhrhp": "TUhSMTVCMDEDAAAAAQAAAAEAAAAJAAAAUgAAAFIAAACCAAAAIwAAAEgBAAAOAQAAAAAAALiCOkEXAAAAAAAAADkYtdCYGNJZekIbo+9GKK1NhOyDMGOpDNALlFG7Z9vyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADwAAAP////////////8BAAAAAAQAAAAJAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAISAwECEAISAxIDAQIUAwEDAQIQAwICBAMSAwECEgMBAhACEgICAxICAgMSAgIDEgIUAgIDFAICAwIDEgIUAgICDwIRAgEDEQIBAxECEwMRAgEDEQITAwUCAQIQAhIDEAISAhQCAgMUAgIDFAUEEQYMCwMWAhgDEgIUAgIDFAICAhMCFQIBAycCFQMBAwECDAMPBgMPAhECEwMRAwIDFAICAxQCEQIBAxECEwIBBgIRAwIDFAICAyYDEgICAxIDFAMBBQICAwIDEgMUAhYDEgMBBQMCAg8CEQMPAhECAQMRAgEDEQMRAiUCEwMTAhICFAYFAgMUAxICFAICAxQCAgIPAhECEwIBAxMFPRY=",
+    "Norder2/Dir0/Npix0.mhrhp": "TUhSQURMMDEBAAAAAgAAAAAAAAAAAAAACQAAAAAAAAAAAAAAuII6QQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "Norder2/Dir0/Npix1.mhrhp": "TUhSQURMMDEBAAAAAgAAAAEAAAAAAAAACQAAAAAAAAAAAAAAuII6QQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "Norder2/Dir0/Npix2.mhrhp": "TUhSQURMMDEBAAAAAgAAAAIAAAAAAAAACQAAAAAAAAAAAAAAuII6QQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "Norder2/Dir0/Npix3.mhrhp": "TUhSQURMMDEBAAAAAgAAAAMAAAAAAAAACQAAAAAAAAAAAAAAuII6QQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+  }
+}

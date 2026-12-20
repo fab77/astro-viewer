@@ -54,3 +54,7 @@ Desktop.ini
 
 # Local npm artifacts
 *.tgz
+
+t.py
+t.mjs
+t.sh

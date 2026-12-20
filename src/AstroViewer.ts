@@ -59,6 +59,7 @@ import {
   type SensorConeOptions,
 } from "./model/terra/SensorConeGL.js";
 import { MeshHiPSDescriptor } from "./model/meships/MeshHiPSDescriptor.js";
+import type { MeshHiPSOrbitStats, MeshHiPSOrbitTarget, MeshHiPSOrbitPickMode } from "./model/meships/MeshHiPS.js";
 import type {
   MeshHiPSConfig,
   MeshHiPSDebugStats,
@@ -674,12 +675,57 @@ export class AstroViewer {
     this.astroSphere.activateMeshHiPS(new MeshHiPSDescriptor(config));
   }
 
+  /** Opt-in physical 1x inspection; diagnostic metadata requires explicit consent. */
+  setMeshHiPSOrbitMode(enabled: boolean, allowDiagnostic = false): void {
+    this.astroSphere.setMeshHiPSOrbitMode(enabled, allowDiagnostic);
+  }
+
+  setMeshHiPSOrbitOrientation(azimuthDeg: number, inclinationDeg: number): void {
+    this.astroSphere.setMeshHiPSOrbitOrientation(azimuthDeg, inclinationDeg);
+  }
+
+  setMeshHiPSOrbitDistance(distanceMeters: number): void {
+    this.astroSphere.setMeshHiPSOrbitDistance(distanceMeters);
+  }
+
+  getMeshHiPSOrbitTarget(): MeshHiPSOrbitTarget | null {
+    return this.astroSphere.getMeshHiPSOrbitTarget();
+  }
+
+  setMeshHiPSOrbitTarget(longitude: number, latitude: number, altitudeMeters = 0): void {
+    this.astroSphere.setMeshHiPSOrbitTarget(longitude, latitude, altitudeMeters);
+  }
+
+  setMeshHiPSOrbitTargetSelection(enabled: boolean, mode?: MeshHiPSOrbitPickMode): void {
+    this.astroSphere.setMeshHiPSOrbitTargetSelection(enabled, mode);
+  }
+
+  getMeshHiPSOrbitStats(): MeshHiPSOrbitStats | null {
+    return this.astroSphere.getMeshHiPSOrbitStats();
+  }
+
+  setMeshHiPSVerticalExaggeration(factor: number): void {
+    this.astroSphere.setMeshHiPSVerticalExaggeration(factor);
+  }
+
+  getMeshHiPSVerticalExaggeration(): number {
+    return this.astroSphere.getMeshHiPSVerticalExaggeration();
+  }
+
   setMeshHiPSColor(color: [number, number, number, number]): void {
     this.astroSphere.setMeshHiPSColor(color);
   }
 
   setMeshHiPSWireframe(wireframe: boolean): void {
     this.astroSphere.setMeshHiPSWireframe(wireframe);
+  }
+
+  setMeshHiPSRadialNormalsForDiagnostics(enabled: boolean): void {
+    this.astroSphere.setMeshHiPSRadialNormalsForDiagnostics(enabled);
+  }
+
+  setMeshHiPSGeometricNormalsForDiagnostics(enabled: boolean): void {
+    this.astroSphere.setMeshHiPSGeometricNormalsForDiagnostics(enabled);
   }
 
   setXYZMaxConcurrentRequests(value: number): void {

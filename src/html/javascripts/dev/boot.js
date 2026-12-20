@@ -84,7 +84,8 @@ const XYZ_PRESETS = {
 };
 
 
-const DEFAULT_MESH_HIPS = "/meships-local/mhips-moon/";
+// const DEFAULT_MESH_HIPS = "/meships-local/mhips-moon/";
+const DEFAULT_MESH_HIPS = "/meships-local/hips_moon_lola_order7_meshopt/";
 
 const domainInitializationState = {
   astronomy: false,
@@ -205,6 +206,12 @@ async function activateDemoDomain(domain) {
           wireframe: !!el("meshHipsWireframe")?.checked,
         });
 
+        state.AstroAPI?.setMeshHiPSRadialNormalsForDiagnostics?.(
+          !!el("meshHipsRadialNormals")?.checked,
+        );
+        state.AstroAPI?.setMeshHiPSGeometricNormalsForDiagnostics?.(
+          !!el("meshHipsGeometricNormals")?.checked,
+        );
         domainInitializationState.mesh = true;
         setStatus("3D / Mesh: Moon MeshHiPS loaded.");
         return;
@@ -655,6 +662,24 @@ function wireUI() {
     state.AstroAPI?.setMeshHiPSWireframe?.(!!ev.target.checked);
   });
 
+  el("meshHipsRadialNormals")?.addEventListener("change", (ev) => {
+    const enabled = !!ev.target.checked;
+    if (enabled) {
+      const geometric = el("meshHipsGeometricNormals");
+      if (geometric) geometric.checked = false;
+    }
+    state.AstroAPI?.setMeshHiPSRadialNormalsForDiagnostics?.(enabled);
+  });
+
+  el("meshHipsGeometricNormals")?.addEventListener("change", (ev) => {
+    const enabled = !!ev.target.checked;
+    if (enabled) {
+      const radial = el("meshHipsRadialNormals");
+      if (radial) radial.checked = false;
+    }
+    state.AstroAPI?.setMeshHiPSGeometricNormalsForDiagnostics?.(enabled);
+  });
+
   el("btnLoadMeshHiPS")?.addEventListener("click", async () => {
     const url = el("meshHipsUrl").value.trim();
     const orderRaw = el("meshHipsOrder").value.trim();
@@ -671,6 +696,12 @@ function wireUI() {
 
     try {
       await loadMeshHiPS(url, { order, maxCachedTiles, color, wireframe });
+      state.AstroAPI?.setMeshHiPSRadialNormalsForDiagnostics?.(
+        !!el("meshHipsRadialNormals")?.checked,
+      );
+      state.AstroAPI?.setMeshHiPSGeometricNormalsForDiagnostics?.(
+        !!el("meshHipsGeometricNormals")?.checked,
+      );
     } catch (e) {
       setStatus("MeshHiPS load error: " + (e.message || e));
     }
