@@ -571,3 +571,21 @@ it('Vertex Adaptive stages only indexed children of a partial regional family', 
   hierarchy.commit(children, new Map())
   expect(hierarchy.frontier).toEqual([root])
 })
+
+// Cache by verified surface identity, never by tile coordinate alone.
+it('Vertex Adaptive reuses immutable rims but validates replacement surfaces', () => {
+  const { hierarchy } = fixture()
+  const gate = hierarchy as unknown as {
+    verifyAdaptiveBoundary(a: MHRHPSurface[], b: MHRHPSurface[]): void
+    _adaptiveBoundaries: WeakMap<MHRHPSurface, Map<string, number>>
+  }
+  const original = surface(1, 0)
+  gate.verifyAdaptiveBoundary([original], [original])
+  const rim = gate._adaptiveBoundaries.get(original)
+  expect(rim).toBeDefined()
+  gate.verifyAdaptiveBoundary([original], [original])
+  expect(gate._adaptiveBoundaries.get(original)).toBe(rim)
+  const worldXYZ = original.worldXYZ.slice()
+  worldXYZ[0] += 0.01
+  expect(() => gate.verifyAdaptiveBoundary([original], [{ ...original, worldXYZ }])).toThrow('coverage boundary')
+})

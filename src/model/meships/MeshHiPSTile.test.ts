@@ -229,7 +229,9 @@ describe('MeshHiPSTile lifecycle', () => {
     expect(tile.ready).toBe(true)
     expect(tile.verifiedSurface?.indices).toEqual(decoded.indices)
     expect(tile.pickGeometry(new Set())[0].geometry.sourceXYZ).toEqual(decoded.worldXYZ)
-    expect(decode).toHaveBeenCalledWith(source, position, asset.sha256)
+    expect(decode).toHaveBeenCalledWith(
+      source, position, asset.sha256, expect.any(AbortSignal)
+    )
     const variant = tile.stageDisplayMesh({ xyz: [[1, 0, 0], [1, 1, 0], [1, 0, 1]],
       chart: [[0, 0], [1, 0], [0, 1]], triangles: [[0, 1, 2]], denominator: 1 })
     expect(tile.replaceDisplayMesh(variant)).toBeNull()

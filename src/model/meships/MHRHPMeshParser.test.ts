@@ -121,3 +121,11 @@ describe('MeshHiPS MHRHP descriptor', () => {
     expect(glb.fixedOrder).toBe(false)
   })
 })
+
+it('preserves complete N2 overrides and partial fallback', () => {
+  const xyz=new Float64Array([0,0,0,1,0,0,0,1,0]),indices=new Uint32Array([0,1,2]);
+  const full=new Float32Array([1,0,0,1,0,0,1,0,0]);
+  expect(MHRHPMeshParser.toRenderMesh(xyz,indices,1,full).normals).toEqual(full);
+  const partial=new Float32Array([1,0,0,0,0,0,0,0,0]);
+  expect(MHRHPMeshParser.toRenderMesh(xyz,indices,1,partial).normals).toEqual(new Float32Array([1,0,0,0,0,1,0,0,1]));
+});

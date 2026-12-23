@@ -4,7 +4,8 @@
  * SPDX-License-Identifier: LicenseRef-AstroViewer-Dual-License
  */
 
-import { MHRHPSeam } from 'astrospatial-core/mhrhp'
+import { MeshHiPSDecodePool } from './MeshHiPSDecodePool.js'
+import { adaptiveBoundary, MHRHPSeam } from 'astrospatial-core/mhrhp'
 import type { MHRHPDisplayTile, MHRHPSurface } from 'astrospatial-core/mhrhp'
 import { MeshHiPSN2Diagnostics } from './MeshHiPSN2Diagnostics.js'
 import type { N2Asset, N2Mode } from './MeshHiPSN2Diagnostics.js'
@@ -48,6 +49,7 @@ export class MeshHiPSHierarchy {
   private _refused = new Set<string>()
   // One complete uniform cut per order; evicted surfaces invalidate the proof.
   // Only remember proofs for unchanged resident surfaces, not display meshes.
+  private _adaptiveBoundaries = new WeakMap<MHRHPSurface, Map<string, number>>()
   private _verifiedUniformFrontiers = new Map<number, Map<string, MHRHPSurface>>()
   private _seamWorker: Worker | null = null
   private _pendingSeam: PendingSeam | null = null
@@ -90,6 +92,7 @@ export class MeshHiPSHierarchy {
     this._nativeGridSize = undefined
     this._frontier = []
     this._refused.clear()
+    this._adaptiveBoundaries = new WeakMap()
     this._verifiedUniformFrontiers.clear()
     this._pendingSeam = null
     this._seamWorker?.terminate()
@@ -570,29 +573,23 @@ export class MeshHiPSHierarchy {
    * World coordinates are canonicalized at micrometre resolution in metres.
    */
   private verifyAdaptiveBoundary(previous: MHRHPSurface[], next: MHRHPSurface[]): void {
+    const params = new URLSearchParams(globalThis.location?.search ?? '')
+    const bypass = params.has('mhrhpUncachedBoundary')
+    const profile = params.has('mhrhpProfile')
+    const started = profile ? performance.now() : 0
+    let hits = 0, misses = 0, prepared = 0
     const boundary = (surfaces: MHRHPSurface[]): Map<string, number> => {
       const edges = new Map<string, number>()
       for (const surface of surfaces) {
-        if (surface.rayOffsets.some((offset, i) => offset !== i))
-          throw new Error('Adaptive frontier boundary gate requires single-hit surfaces')
-        const local = new Map<string, number>()
-        const point = (i: number): string => [0, 1, 2].map(axis =>
-          Math.round(surface.worldXYZ[3 * i + axis] * 1e6)).join('/')
-        for (let i = 0; i < surface.indices.length; i += 3) {
-          for (let j = 0; j < 3; j++) {
-            const a = surface.indices[i + j], b = surface.indices[i + (j + 1) % 3]
-            const key = a < b ? `${a}/${b}` : `${b}/${a}`
-            local.set(key, (local.get(key) ?? 0) + (a < b ? 1 : -1))
-          }
-        }
-        for (const [key, sign] of local) {
-          if (!sign) continue
-          if (Math.abs(sign) !== 1) throw new Error('Adaptive non-manifold oriented edge')
-          const [a, b] = key.split('/').map(Number)
-          const p = point(a), q = point(b)
-          if (p === q) throw new Error('Adaptive collapsed boundary edge')
-          const edge = p < q ? `${p}|${q}` : `${q}|${p}`
-          const count = (edges.get(edge) ?? 0) + sign * (p < q ? 1 : -1)
+        let rim = bypass ? undefined : this._adaptiveBoundaries.get(surface)
+        if (!rim) {
+          rim = bypass ? undefined : MeshHiPSDecodePool.boundary(surface)
+          if (rim) prepared++
+          else { rim = this.adaptiveBoundary(surface); misses++ }
+          if (!bypass) this._adaptiveBoundaries.set(surface, rim)
+        } else hits++
+        for (const [edge, sign] of rim) {
+          const count = (edges.get(edge) ?? 0) + sign
           if (count) edges.set(edge, count)
           else edges.delete(edge)
         }
@@ -600,8 +597,15 @@ export class MeshHiPSHierarchy {
       return edges
     }
     const a = boundary(previous), b = boundary(next)
+    if (profile) console.info('[MHRHP boundary profile]', {
+      ms: performance.now() - started, hits, misses, prepared, previous: previous.length, next: next.length, bypass,
+    })
     if (a.size !== b.size || [...a].some(([edge, sign]) => b.get(edge) !== sign))
       throw new Error('Adaptive frontier changes oriented coverage boundary')
+  }
+
+  private adaptiveBoundary(surface: MHRHPSurface): Map<string, number> {
+    return adaptiveBoundary(surface)
   }
 
   // At most one job in flight. A completed result is consumed only in draw(),

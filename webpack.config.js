@@ -72,6 +72,8 @@ export default (_, argv = {}) => {
     output: {
       path: OUT,
       filename: 'astroviewer.js',
+      chunkFilename: 'astroviewer-[name]-[contenthash].js',
+      assetModuleFilename: 'mhrhp-[contenthash][ext]',
       library: 'astroviewer',
       libraryTarget: 'umd',
       umdNamedDefine: true,
@@ -95,6 +97,8 @@ export default (_, argv = {}) => {
     output: {
       path: OUT,
       filename: 'astroviewer.min.js',
+      chunkFilename: 'astroviewer-min-[name]-[contenthash].js',
+      assetModuleFilename: 'mhrhp-[contenthash][ext]',
       library: 'astroviewer',
       libraryTarget: 'umd',
       umdNamedDefine: true,
@@ -123,6 +127,8 @@ export default (_, argv = {}) => {
     output: {
       path: OUT,
       filename: 'astroviewer.cjs',
+      chunkFilename: 'astroviewer-cjs-[name]-[contenthash].js',
+      assetModuleFilename: 'mhrhp-[contenthash][ext]',
       libraryTarget: 'commonjs2'
     },
 

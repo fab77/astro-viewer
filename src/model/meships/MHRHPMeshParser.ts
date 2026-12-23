@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: LicenseRef-AstroViewer-Dual-License
  */
 
-import { MHRHPDecoder } from 'astrospatial-core/mhrhp'
+import { MeshHiPSDecodePool } from './MeshHiPSDecodePool.js'
 import type { MHRHPSurface } from 'astrospatial-core/mhrhp'
 import type { MeshHiPSMesh, MeshHiPSTileCoord } from './MeshHiPSTypes.js'
 
@@ -18,8 +18,19 @@ export class MHRHPMeshParser {
   static toRenderMesh(worldXYZ: Float64Array, indices: Uint32Array, referenceRadiusMeters: number, overrides?: Float32Array): MeshHiPSMesh {
     // Like the existing GLB terrain, use the reference radius as the unit.
     const positions = Float32Array.from(worldXYZ, value => value / referenceRadiusMeters)
-    const normals = this.computeNormals(worldXYZ, indices)
+    // Full N2 already supplies every normal; do not traverse faces or allocate
+    // a Float64 accumulator only to overwrite every result.
+    let complete = !!overrides
     if (overrides) {
+      this.check(overrides.length === worldXYZ.length, 'invalid N2 diagnostic normal count')
+      for (let i = 0; i < overrides.length; i += 3) {
+        if (overrides[i] === 0 && overrides[i + 1] === 0 && overrides[i + 2] === 0) complete = false
+        else this.check(Math.abs(Math.hypot(overrides[i], overrides[i + 1], overrides[i + 2]) - 1) <= 2e-5,
+          'invalid N2 diagnostic normal')
+      }
+    }
+    const normals = complete ? overrides!.slice() : this.computeNormals(worldXYZ, indices)
+    if (overrides && !complete) {
       this.check(overrides.length === normals.length, 'invalid N2 diagnostic normal count')
       for (let i = 0; i < normals.length; i += 3) {
         if (overrides[i] !== 0 || overrides[i + 1] !== 0 || overrides[i + 2] !== 0) {
@@ -33,8 +44,8 @@ export class MHRHPMeshParser {
     return { positions, normals, indices }
   }
 
-  static async decode(source: ArrayBuffer, coord: MeshHiPSTileCoord, sha256?: string): Promise<MHRHPSurface> {
-    return MHRHPDecoder.decode(source, coord, sha256)
+  static async decode(source: ArrayBuffer, coord: MeshHiPSTileCoord, sha256?: string, signal?: AbortSignal): Promise<MHRHPSurface> {
+    return MeshHiPSDecodePool.decode(source, coord, sha256, signal)
   }
 
   // Area-weighted geometric normals, computed before converting positions to Float32.

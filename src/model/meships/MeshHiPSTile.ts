@@ -274,6 +274,13 @@ export class MeshHiPSTile {
     const controller = new AbortController()
     this._abortController = controller
     this._loading = true
+    const profile = new URLSearchParams(globalThis.location?.search ?? '').has('mhrhpProfile')
+    let phaseStart = performance.now()
+    const phase = (name: string) => {
+      const end = performance.now()
+      if (profile) console.info('[MHRHP profile]', { url: this._url, phase: name, ms: end - phaseStart })
+      phaseStart = end
+    }
     try {
       const resp = await fetch(this._url, { signal: controller.signal })
       if (this._disposed) return
@@ -285,6 +292,7 @@ export class MeshHiPSTile {
         : await resp.text()
       if (this._disposed) return
 
+      phase('geometry-fetch')
       let mesh: MeshHiPSMesh
       let featureMesh: MeshHiPSMesh | undefined
       let sourceXYZ: Float64Array | undefined
@@ -295,7 +303,9 @@ export class MeshHiPSTile {
         mesh = OBJMeshParser.parse(data)
       } else if (mhrhp && this._asset) {
         if (data.byteLength !== this._asset.bytes) throw new Error('MHRHP asset byte count mismatch')
-        const surface = await MHRHPMeshParser.decode(data, this.coord, this._asset.sha256)
+        const surface = await MHRHPMeshParser.decode(data, this.coord, this._asset.sha256, controller.signal)
+        if (this._disposed || controller.signal.aborted) return
+        phase('geometry-decode')
         sourceXYZ = surface.worldXYZ
         referenceRadius = surface.referenceRadiusMeters
         if (this._asset.publication) {
@@ -324,9 +334,11 @@ export class MeshHiPSTile {
         const diagnostic = this._asset.diagnosticN2
         if (diagnostic) {
           if (runtimeTile) throw new Error('N2 diagnostic cannot be used with public runtime')
+          phase('geometry-validation')
           const normals = await MeshHiPSN2Diagnostics.load(diagnostic.url, diagnostic.record,
             surface, this._asset.sha256, controller.signal)
           if (this._disposed) return
+          phase('normal-fetch-verify-decode')
           this._diagnosticN2 = { mode: diagnostic.mode, normals }
         }
         mesh = MHRHPMeshParser.toRenderMesh(surface.worldXYZ, surface.indices, surface.referenceRadiusMeters,
@@ -340,6 +352,7 @@ export class MeshHiPSTile {
       }
       if (this._disposed) return
 
+      phase('render-mesh')
       const surfaceMesh = this.uploadMesh(mesh, !mhrhp, sourceXYZ, referenceRadius)
       try {
         this._featureMesh = featureMesh ? this.uploadMesh(featureMesh, false, featureXYZ, referenceRadius) : null
@@ -347,6 +360,7 @@ export class MeshHiPSTile {
         this.releaseMesh(surfaceMesh)
         throw error
       }
+      phase('gpu-submit')
       this._gpuMesh = surfaceMesh
       this._verifiedRuntimeTile = runtimeTile ?? null
       this._ready = true
