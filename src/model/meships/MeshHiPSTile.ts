@@ -279,7 +279,7 @@ export class MeshHiPSTile {
       if (this._disposed) return
       if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching ${this._url}`)
 
-      const mhrhp = this._url.toLowerCase().endsWith('.mhrhp')
+      const mhrhp = /\.(mhrhp|adlbl)$/i.test(this._url)
       const data = mhrhp || this._url.toLowerCase().endsWith('.glb')
         ? await resp.arrayBuffer()
         : await resp.text()
@@ -309,6 +309,10 @@ export class MeshHiPSTile {
             featureXYZ = localXYZ
             featureMesh = MHRHPMeshParser.toRenderMesh(localXYZ, feature.indices, surface.referenceRadiusMeters)
           }
+        } else if (this._asset.adaptiveGridSize !== undefined) {
+          if (!this._url.endsWith(this._asset.file) || surface.encoding !== this._asset.encoding ||
+              surface.gridSize !== this._asset.adaptiveGridSize || surface.referenceRadiusMeters !== this._referenceRadius ||
+              surface.leafOrder !== this._leafOrder) throw new Error('Adaptive asset encoding or frame mismatch')
         } else {
           const leaf = this._asset.encoding === 'RADIAL_F32'
           if (surface.referenceRadiusMeters !== this._referenceRadius || surface.leafOrder !== this._leafOrder ||
@@ -329,6 +333,7 @@ export class MeshHiPSTile {
           this._diagnosticN2 ? MeshHiPSN2Diagnostics.original(surface, this._diagnosticN2) : undefined)
         this._verifiedSurface = runtimeTile?.surface ?? surface
       } else if (mhrhp) {
+        if (/\.adlbl$/i.test(this._url)) throw new Error('Adaptive asset requires verified index')
         mesh = await MHRHPMeshParser.parse(data, this.coord)
       } else {
         mesh = await GLBMeshParser.parse(data)

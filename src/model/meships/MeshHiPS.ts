@@ -118,7 +118,7 @@ export class MeshHiPS extends AbstractSkyEntity {
     this._wireframe = _descriptor.wireframe;
     this._showPatch = _descriptor.showPatch;
     this._showFeature = _descriptor.showFeature;
-    if (_descriptor.hierarchyCheckpoint || _descriptor.nativeManifest || _descriptor.runtimeRoots.length) this._hierarchy = new MeshHiPSHierarchy(_descriptor);
+    if (_descriptor.hierarchyCheckpoint || _descriptor.nativeManifest || _descriptor.runtimeRoots.length || _descriptor.adaptiveIndexSha) this._hierarchy = new MeshHiPSHierarchy(_descriptor);
   }
 
   get currentOrder(): number {

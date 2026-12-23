@@ -544,3 +544,30 @@ describe('N2 diagnostic normal inheritance', () => {
       .toThrow('complete native single-hit globe')
   })
 })
+
+it('Vertex Adaptive boundary gate rejects a changed rim and accepts unchanged geometry', () => {
+  const { hierarchy } = fixture()
+  const gate = hierarchy as unknown as { verifyAdaptiveBoundary(a: MHRHPSurface[], b: MHRHPSurface[]): void }
+  const original = surface(1, 0)
+  const moved = original.worldXYZ.slice()
+  moved[0] += 0.01
+  expect(() => gate.verifyAdaptiveBoundary([original], [original])).not.toThrow()
+  expect(() => gate.verifyAdaptiveBoundary([original], [{ ...original, worldXYZ: moved }])).toThrow('coverage boundary')
+})
+
+it('Vertex Adaptive stages only indexed children of a partial regional family', () => {
+  const descriptor = new MeshHiPSDescriptor({ baseUrl: '/moon' },
+    'mesh_radius=1\nhips_order_min=1\nhips_order=3\nhips_tile_format=mhrhp\n' +
+    'mhrhp_render_mode=adaptive-region\nmhrhp_adaptive_index=adaptive-index.json\n' +
+    'mhrhp_adaptive_index_sha256=' + 'a'.repeat(64))
+  const hierarchy = new MeshHiPSHierarchy(descriptor)
+  const root = { order: 1, ipix: 0 }
+  const children = [0, 1, 2].map(ipix => ({ order: 2, ipix }))
+  // Isolate candidate selection from the separately tested index reader.
+  Object.assign(hierarchy, { _roots: [root], _frontier: [root],
+    _records: new Map([root, ...children].map(t => [`${t.order}/${t.ipix}`, t])) })
+  expect(hierarchy.candidate(new Map([[1, [0]], [2, [0]]]), 2)).toEqual(children)
+  expect(hierarchy.frontier).toEqual([root])
+  hierarchy.commit(children, new Map())
+  expect(hierarchy.frontier).toEqual([root])
+})
