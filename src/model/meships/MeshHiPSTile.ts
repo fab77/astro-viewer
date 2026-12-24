@@ -274,17 +274,25 @@ export class MeshHiPSTile {
     const controller = new AbortController()
     this._abortController = controller
     this._loading = true
+    const profile = new URLSearchParams(globalThis.location?.search ?? '').has('mhrhpProfile')
+    let phaseStart = performance.now()
+    const phase = (name: string) => {
+      const end = performance.now()
+      if (profile) console.info('[MHRHP profile]', { url: this._url, phase: name, ms: end - phaseStart })
+      phaseStart = end
+    }
     try {
       const resp = await fetch(this._url, { signal: controller.signal })
       if (this._disposed) return
       if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching ${this._url}`)
 
-      const mhrhp = this._url.toLowerCase().endsWith('.mhrhp')
+      const mhrhp = /\.(mhrhp|adlbl)$/i.test(this._url)
       const data = mhrhp || this._url.toLowerCase().endsWith('.glb')
         ? await resp.arrayBuffer()
         : await resp.text()
       if (this._disposed) return
 
+      phase('geometry-fetch')
       let mesh: MeshHiPSMesh
       let featureMesh: MeshHiPSMesh | undefined
       let sourceXYZ: Float64Array | undefined
@@ -295,7 +303,9 @@ export class MeshHiPSTile {
         mesh = OBJMeshParser.parse(data)
       } else if (mhrhp && this._asset) {
         if (data.byteLength !== this._asset.bytes) throw new Error('MHRHP asset byte count mismatch')
-        const surface = await MHRHPMeshParser.decode(data, this.coord, this._asset.sha256)
+        const surface = await MHRHPMeshParser.decode(data, this.coord, this._asset.sha256, controller.signal)
+        if (this._disposed || controller.signal.aborted) return
+        phase('geometry-decode')
         sourceXYZ = surface.worldXYZ
         referenceRadius = surface.referenceRadiusMeters
         if (this._asset.publication) {
@@ -309,6 +319,10 @@ export class MeshHiPSTile {
             featureXYZ = localXYZ
             featureMesh = MHRHPMeshParser.toRenderMesh(localXYZ, feature.indices, surface.referenceRadiusMeters)
           }
+        } else if (this._asset.adaptiveGridSize !== undefined) {
+          if (!this._url.endsWith(this._asset.file) || surface.encoding !== this._asset.encoding ||
+              surface.gridSize !== this._asset.adaptiveGridSize || surface.referenceRadiusMeters !== this._referenceRadius ||
+              surface.leafOrder !== this._leafOrder) throw new Error('Adaptive asset encoding or frame mismatch')
         } else {
           const leaf = this._asset.encoding === 'RADIAL_F32'
           if (surface.referenceRadiusMeters !== this._referenceRadius || surface.leafOrder !== this._leafOrder ||
@@ -320,21 +334,25 @@ export class MeshHiPSTile {
         const diagnostic = this._asset.diagnosticN2
         if (diagnostic) {
           if (runtimeTile) throw new Error('N2 diagnostic cannot be used with public runtime')
+          phase('geometry-validation')
           const normals = await MeshHiPSN2Diagnostics.load(diagnostic.url, diagnostic.record,
             surface, this._asset.sha256, controller.signal)
           if (this._disposed) return
+          phase('normal-fetch-verify-decode')
           this._diagnosticN2 = { mode: diagnostic.mode, normals }
         }
         mesh = MHRHPMeshParser.toRenderMesh(surface.worldXYZ, surface.indices, surface.referenceRadiusMeters,
           this._diagnosticN2 ? MeshHiPSN2Diagnostics.original(surface, this._diagnosticN2) : undefined)
         this._verifiedSurface = runtimeTile?.surface ?? surface
       } else if (mhrhp) {
+        if (/\.adlbl$/i.test(this._url)) throw new Error('Adaptive asset requires verified index')
         mesh = await MHRHPMeshParser.parse(data, this.coord)
       } else {
         mesh = await GLBMeshParser.parse(data)
       }
       if (this._disposed) return
 
+      phase('render-mesh')
       const surfaceMesh = this.uploadMesh(mesh, !mhrhp, sourceXYZ, referenceRadius)
       try {
         this._featureMesh = featureMesh ? this.uploadMesh(featureMesh, false, featureXYZ, referenceRadius) : null
@@ -342,6 +360,7 @@ export class MeshHiPSTile {
         this.releaseMesh(surfaceMesh)
         throw error
       }
+      phase('gpu-submit')
       this._gpuMesh = surfaceMesh
       this._verifiedRuntimeTile = runtimeTile ?? null
       this._ready = true

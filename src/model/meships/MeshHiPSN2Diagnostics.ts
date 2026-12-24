@@ -14,6 +14,7 @@ export interface N2Asset {
   sha256: string
   sourceTileSha256: string
   vertexCount: number
+  encoding?: 'float32xyz-le' | 'oct16-le'
   exaggeration: number
 }
 export interface N2Source {
@@ -33,18 +34,18 @@ export class MeshHiPSN2Diagnostics {
   }
 
   static async readIndex(baseUrl: string, expectedSha: string, nativeManifest: ArrayBuffer,
-    leafOrder: number, signal: AbortSignal): Promise<Map<string, N2Asset>> {
+    leafOrder: number, signal: AbortSignal, adaptiveCount?: number): Promise<Map<string, N2Asset>> {
     if (!this.shaPattern.test(expectedSha)) throw new Error('N2 diagnostic index SHA required')
     const response = await fetch(baseUrl + 'normals/normals.json', { signal })
     if (!response.ok) throw new Error(`N2 diagnostic index HTTP ${response.status}`)
     const bytes = await response.arrayBuffer()
     if (await this.sha256(bytes) !== expectedSha) throw new Error('N2 diagnostic index SHA mismatch')
     const index = JSON.parse(new TextDecoder().decode(bytes))
-    if (index.schema !== 'MHRHP-N3-EXPERIMENTAL-v1' || index.algorithm !== 'N2-shared-tangent-fit' ||
-      index.encoding !== 'float32xyz-le' || index.normalReferenceOrder !== leafOrder ||
+    if (index.schema !== (adaptiveCount === undefined ? 'MHRHP-N3-EXPERIMENTAL-v1' : 'MHRHP-N3-ADAPTIVE-REGION-v1') || index.algorithm !== 'N2-shared-tangent-fit' ||
+      (index.encoding !== 'float32xyz-le' && !(adaptiveCount !== undefined && index.encoding === 'oct16-le')) || index.normalReferenceOrder !== leafOrder ||
       index.sourceManifestSha256 !== await this.sha256(nativeManifest) ||
       !Array.isArray(index.exaggerations) || index.exaggerations.length !== 1 || index.exaggerations[0] !== 1 ||
-      !Array.isArray(index.tiles) || index.tiles.length !== 4 * (4 ** (leafOrder + 1) - 1)) {
+      !Array.isArray(index.tiles) || index.tiles.length !== (adaptiveCount ?? 4 * (4 ** (leafOrder + 1) - 1))) {
       throw new Error('N2 diagnostic index does not match the complete native pyramid')
     }
     const records = new Map<string, N2Asset>()
@@ -57,7 +58,7 @@ export class MeshHiPSN2Diagnostics {
         !Number.isSafeInteger(r.vertexCount) || r.vertexCount <= 0 || records.has(key)) {
         throw new Error('N2 diagnostic invalid tile record')
       }
-      records.set(key, r)
+      records.set(key, { ...r, encoding: index.encoding })
     }
     return records
   }
@@ -73,7 +74,7 @@ export class MeshHiPSN2Diagnostics {
     const bytes = await response.arrayBuffer()
     if (await this.sha256(bytes) !== record.sha256) throw new Error('N2 diagnostic sidecar SHA mismatch')
     return decodeN3(bytes, { order: surface.order, ipix: surface.ipix, exaggeration: 1,
-      sourceTileSha256: sourceSha, vertexCount: surface.vertexCount })
+      sourceTileSha256: sourceSha, vertexCount: surface.vertexCount, encoding: record.encoding })
   }
 
   private static border(uv: readonly number[], lattice: number): boolean {

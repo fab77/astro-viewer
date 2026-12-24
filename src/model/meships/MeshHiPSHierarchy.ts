@@ -4,7 +4,8 @@
  * SPDX-License-Identifier: LicenseRef-AstroViewer-Dual-License
  */
 
-import { MHRHPSeam } from 'astrospatial-core/mhrhp'
+import { MeshHiPSDecodePool } from './MeshHiPSDecodePool.js'
+import { adaptiveBoundary, MHRHPSeam } from 'astrospatial-core/mhrhp'
 import type { MHRHPDisplayTile, MHRHPSurface } from 'astrospatial-core/mhrhp'
 import { MeshHiPSN2Diagnostics } from './MeshHiPSN2Diagnostics.js'
 import type { N2Asset, N2Mode } from './MeshHiPSN2Diagnostics.js'
@@ -26,7 +27,8 @@ export interface MeshHiPSAsset extends MeshHiPSTileCoord {
   readonly file: string
   readonly bytes: number
   readonly sha256: string
-  readonly encoding: 'RADIAL_F32' | 'F15_V3_DYADIC_RADIAL_PARENT' | 'MHR15B01'
+  readonly encoding: 'RADIAL_F32' | 'F15_V3_DYADIC_RADIAL_PARENT' | 'MHR15B01' | 'ADLBL002' | 'ADLBL004' | 'ADLBL005'
+  readonly adaptiveGridSize?: number
   readonly diagnosticN2?: { mode: N2Mode; url: string; record: N2Asset }
   readonly publication?: MeshHiPSPublication
 }
@@ -47,6 +49,7 @@ export class MeshHiPSHierarchy {
   private _refused = new Set<string>()
   // One complete uniform cut per order; evicted surfaces invalidate the proof.
   // Only remember proofs for unchanged resident surfaces, not display meshes.
+  private _adaptiveBoundaries = new WeakMap<MHRHPSurface, Map<string, number>>()
   private _verifiedUniformFrontiers = new Map<number, Map<string, MHRHPSurface>>()
   private _seamWorker: Worker | null = null
   private _pendingSeam: PendingSeam | null = null
@@ -89,6 +92,7 @@ export class MeshHiPSHierarchy {
     this._nativeGridSize = undefined
     this._frontier = []
     this._refused.clear()
+    this._adaptiveBoundaries = new WeakMap()
     this._verifiedUniformFrontiers.clear()
     this._pendingSeam = null
     this._seamWorker?.terminate()
@@ -101,10 +105,14 @@ export class MeshHiPSHierarchy {
     try {
       const n2 = this._descriptor.getProperty('mhrhp_diagnostic_n2')
       if (n2 !== undefined) {
-        if ((n2 !== 'border' && n2 !== 'full') || this._descriptor.nativeManifest !== 'manifest.json') {
+        if ((n2 !== 'border' && n2 !== 'full') || (this._descriptor.nativeManifest !== 'manifest.json' && !this._descriptor.adaptiveIndexSha)) {
           throw new Error('N2 diagnostics require a complete native single-hit globe')
         }
         this._n2Mode = n2
+      }
+      if (this._descriptor.adaptiveIndexSha) {
+        await this.loadAdaptiveRegion(controller.signal)
+        return
       }
       if (this._descriptor.nativeManifest) {
         await this.loadNativeManifest(this._descriptor.nativeManifest, controller.signal)
@@ -137,6 +145,56 @@ export class MeshHiPSHierarchy {
     } finally {
       this._controller = null
     }
+  }
+
+  private async loadAdaptiveRegion(signal: AbortSignal): Promise<void> {
+    const d = this._descriptor
+    const response = await fetch(d.baseUrl + 'adaptive-index.json', { signal })
+    if (!response.ok) throw new Error(`HTTP ${response.status} fetching Adaptive index`)
+    const bytes = await response.arrayBuffer()
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
+    const sha = Array.from(digest, b => b.toString(16).padStart(2, '0')).join('')
+    if (sha !== d.adaptiveIndexSha) throw new Error('Adaptive index SHA mismatch')
+    const index = JSON.parse(new TextDecoder().decode(bytes))
+    const root = index.root as MeshHiPSTileCoord
+    const valid = (t: MeshHiPSTileCoord) => t && Number.isInteger(t.order) &&
+      t.order >= d.minOrder && t.order <= d.maxOrder && Number.isSafeInteger(t.ipix) &&
+      t.ipix >= 0 && t.ipix < 12 * 4 ** t.order
+    if (index.schema !== 'MHRHP-ADAPTIVE-HTTP-REGION-v1' ||
+        index.status !== 'DIAGNOSTIC_NOT_SCIENCE_CERTIFIED' || index.scienceCertified !== false ||
+        !['m8', 'm93'].includes(index.method) || !valid(root) || root.order !== d.minOrder ||
+        index.leafOrder !== d.maxOrder || index.referenceRadiusMeters !== d.meshRadius ||
+        !Number.isInteger(index.gridSize) || index.gridSize < 2 ||
+        typeof index.rootComplete !== 'boolean' || !Array.isArray(index.tiles) ||
+        !index.tiles.length || index.tiles.length > 4096) throw new Error('Invalid Adaptive regional index')
+    const normals = this._n2Mode ? await MeshHiPSN2Diagnostics.readIndex(d.baseUrl,
+      d.getProperty('mhrhp_diagnostic_n2_index_sha256') ?? '', bytes, d.maxOrder, signal, index.tiles.length) : undefined
+    const records = new Map<string, MeshHiPSAsset>()
+    for (const t of index.tiles) {
+      if (!valid(t) || !this.isDescendant(t, root) || records.has(this.key(t)) ||
+          t.file !== `Norder${t.order}/Dir${Math.floor(t.ipix / 10000) * 10000}/Npix${t.ipix}.adlbl` ||
+          t.encoding !== (index.method === 'm8' || t.order === d.maxOrder ? 'ADLBL002' : t.order === 7 ? 'ADLBL004' : 'ADLBL005') ||
+          !Number.isSafeInteger(t.bytes) || t.bytes <= 0 || t.bytes > 128 * 1024 ** 2 + 128 ||
+          !/^[a-f0-9]{64}$/.test(t.sha256) || typeof t.complete !== 'boolean' ||
+          typeof t.canRefine !== 'boolean') throw new Error('Invalid Adaptive index asset')
+      const normal = normals?.get(this.key(t))
+      if (this._n2Mode && (!normal || normal.sourceTileSha256 !== t.sha256))
+        throw new Error('Adaptive N2 missing/mismatched tile')
+      records.set(this.key(t), { order: t.order, ipix: t.ipix, file: t.file, bytes: t.bytes,
+        sha256: t.sha256, encoding: t.encoding, adaptiveGridSize: index.gridSize,
+        ...(normal && this._n2Mode ? { diagnosticN2: { mode: this._n2Mode,
+          url: d.baseUrl + 'normals/' + normal.file, record: normal } } : {}) })
+    }
+    if (!records.has(this.key(root))) throw new Error('Missing Adaptive root')
+    for (const t of index.tiles) {
+      if (t.order > root.order && !records.has(this.key({order: t.order - 1, ipix: Math.floor(t.ipix / 4)})))
+        throw new Error('Disconnected Adaptive asset')
+      if (t.canRefine !== (t.order < d.maxOrder && this.children(t).every(c => records.has(this.key(c)))))
+        throw new Error('Invalid Adaptive refinement metadata')
+    }
+    if (index.tiles.find((t: MeshHiPSTileCoord) => this.key(t) === this.key(root)).complete !== index.rootComplete)
+      throw new Error('Adaptive root coverage mismatch')
+    if (!this._disposed) { this._records = records; this._roots = [root] }
   }
 
   private nativeCheckpointPath(tile: MeshHiPSTileCoord): string {
@@ -330,8 +388,8 @@ export class MeshHiPSHierarchy {
     }
     for (const tile of this._frontier) {
       if (!desired(tile)) continue
-      const children = this.children(tile)
-      if (!children.every(child => this.asset(child))) {
+      const children = this.refinementChildren(tile)
+      if (!children.length || !children.every(child => this.asset(child))) {
         if (!MeshHiPSRuntime.isProtected(this.asset(tile)?.publication) ||
             this.asset(tile)?.publication?.runtime?.patch) this.discover(tile)
         continue
@@ -344,8 +402,8 @@ export class MeshHiPSHierarchy {
         coarse = MHRHPSeam.unbalancedCoarseTiles(next)) {
         if (!this.canStage(next)) { blocked = true; break }
         for (const neighbor of coarse) {
-          const family = this.children(neighbor)
-          if (!family.every(child => this.asset(child))) {
+          const family = this.refinementChildren(neighbor)
+          if (!family.length || !family.every(child => this.asset(child))) {
             this.discover(neighbor)
             blocked = true
             break
@@ -407,6 +465,26 @@ export class MeshHiPSHierarchy {
       return
     }
     if (entries.some(tile => !tile?.ready)) return
+    // Vertex Adaptive preserves the original boundary; never invoke F1.5 repair.
+    if (this._descriptor.adaptiveIndexSha) {
+      try {
+        const next = entries.map(tile => tile!.verifiedSurface)
+        if (next.some(surface => !surface)) throw new Error('Adaptive frontier requires verified surfaces')
+        if (this._frontier.length) {
+          const previous = this._frontier.map(coord => tiles.get(this.key(coord))?.verifiedSurface)
+          if (previous.some(surface => !surface)) throw new Error('Adaptive previous frontier is not resident')
+          this.verifyAdaptiveBoundary(previous as MHRHPSurface[], next as MHRHPSurface[])
+        } else if (this.signature(candidate) !== this.signature(this._roots)) return
+      } catch (error) {
+        this._refused.add(this.signature(candidate))
+        this._error = String(error)
+        return
+      }
+      this._frontier = candidate.slice()
+      this._error = undefined
+      console.info('[Vertex Adaptive] committed frontier', candidate.map(t => this.key(t)))
+      return
+    }
     const staged = new Map<MeshHiPSTile, MeshHiPSGpuMesh>()
     const uniformOrder = candidate.every(tile => tile.order === candidate[0].order)
       ? candidate[0].order : undefined
@@ -490,6 +568,46 @@ export class MeshHiPSHierarchy {
     for (const [tile, mesh] of previous) tile.releaseMesh(mesh)
   }
 
+  /** Compare the oriented boundary of two resident cuts, including holes.
+   * Regional single-hit only: no inferred connectivity or geometry repair.
+   * World coordinates are canonicalized at micrometre resolution in metres.
+   */
+  private verifyAdaptiveBoundary(previous: MHRHPSurface[], next: MHRHPSurface[]): void {
+    const params = new URLSearchParams(globalThis.location?.search ?? '')
+    const bypass = params.has('mhrhpUncachedBoundary')
+    const profile = params.has('mhrhpProfile')
+    const started = profile ? performance.now() : 0
+    let hits = 0, misses = 0, prepared = 0
+    const boundary = (surfaces: MHRHPSurface[]): Map<string, number> => {
+      const edges = new Map<string, number>()
+      for (const surface of surfaces) {
+        let rim = bypass ? undefined : this._adaptiveBoundaries.get(surface)
+        if (!rim) {
+          rim = bypass ? undefined : MeshHiPSDecodePool.boundary(surface)
+          if (rim) prepared++
+          else { rim = this.adaptiveBoundary(surface); misses++ }
+          if (!bypass) this._adaptiveBoundaries.set(surface, rim)
+        } else hits++
+        for (const [edge, sign] of rim) {
+          const count = (edges.get(edge) ?? 0) + sign
+          if (count) edges.set(edge, count)
+          else edges.delete(edge)
+        }
+      }
+      return edges
+    }
+    const a = boundary(previous), b = boundary(next)
+    if (profile) console.info('[MHRHP boundary profile]', {
+      ms: performance.now() - started, hits, misses, prepared, previous: previous.length, next: next.length, bypass,
+    })
+    if (a.size !== b.size || [...a].some(([edge, sign]) => b.get(edge) !== sign))
+      throw new Error('Adaptive frontier changes oriented coverage boundary')
+  }
+
+  private adaptiveBoundary(surface: MHRHPSurface): Map<string, number> {
+    return adaptiveBoundary(surface)
+  }
+
   // At most one job in flight. A completed result is consumed only in draw(),
   // for the exact candidate and unchanged source surfaces. No stale GPU upload.
   private prepareSeam(request: MeshHiPSSeamRequest, surfaces: Map<string, MHRHPSurface>,
@@ -538,6 +656,15 @@ export class MeshHiPSHierarchy {
 
   private sameSurfaces(a: Map<string, MHRHPSurface>, b: Map<string, MHRHPSurface>): boolean {
     return a.size === b.size && [...b].every(([key, surface]) => a.get(key) === surface)
+  }
+
+  // The SHA-verified regional index is exhaustive. Its legacy canRefine
+  // flag means four children exist, not that a partial cut is forbidden.
+  // The oriented coverage gate in commit remains mandatory for every cut.
+  private refinementChildren(tile: MeshHiPSTileCoord): MeshHiPSTileCoord[] {
+    if (tile.order >= this._descriptor.maxOrder) return []
+    const children = this.children(tile)
+    return this._descriptor.adaptiveIndexSha ? children.filter(child => this.asset(child)) : children
   }
 
   private children(tile: MeshHiPSTileCoord): MeshHiPSTileCoord[] {

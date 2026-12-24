@@ -51,3 +51,25 @@ describe('MeshHiPS optional frustum bounds metadata', () => {
     assert.equal(obj.readFrustumBounds(true),null)
   })
 })
+
+
+describe('Adaptive regional descriptor', () => {
+  const props = 'mesh_radius=1737400\nhips_order_min=5\nhips_order=8\nhips_tile_format=mhrhp\nmhrhp_render_mode=adaptive-region\nmhrhp_adaptive_index=adaptive-index.json\nmhrhp_adaptive_index_sha256=' + 'a'.repeat(64)
+  it('uses the verified Adaptive path and starts at the root and allows dynamic order', () => {
+    const d = new MeshHiPSDescriptor({baseUrl:'/moon'}, props)
+    assert.equal(d.adaptiveIndexSha, 'a'.repeat(64))
+    assert.equal(d.fixedOrder, false)
+    assert.equal(d.selectedOrder, 5)
+    assert.equal(d.getTileUrl(5,4826), '/moon/Norder5/Dir0/Npix4826.adlbl')
+  })
+  it('accepts regional N2 only with a recognized mode', () => {
+    const d = new MeshHiPSDescriptor({baseUrl:'/moon'}, props + '\nmhrhp_diagnostic_n2=full')
+    assert.equal(d.getProperty('mhrhp_diagnostic_n2'), 'full')
+    assert.throws(() => new MeshHiPSDescriptor({baseUrl:'/moon'}, props + '\nmhrhp_diagnostic_n2=unknown'))
+  })
+  it('rejects arbitrary index paths, missing hashes and non-root initial order', () => {
+    assert.throws(() => new MeshHiPSDescriptor({baseUrl:'/moon'}, props.replace('adaptive-index.json','../index.json')))
+    assert.throws(() => new MeshHiPSDescriptor({baseUrl:'/moon'}, props.replace('a'.repeat(64),'bad')))
+    assert.throws(() => new MeshHiPSDescriptor({baseUrl:'/moon',order:8}, props))
+  })
+})

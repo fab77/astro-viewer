@@ -33,6 +33,7 @@ export class MeshHiPSDescriptor {
   private _hierarchyCheckpoint: string | null = null
   private _runtimeRoots: MeshHiPSTileCoord[] = []
   private _nativeManifest: string | null = null
+  private _adaptiveIndexSha: string | null = null
 
   constructor(config: MeshHiPSConfig, propertiesText = '') {
     this._baseUrl = this.normalizeBaseUrl(config.baseUrl)
@@ -76,6 +77,15 @@ export class MeshHiPSDescriptor {
           }
           this._hierarchyCheckpoint = checkpoint
         }
+      } else if (mode === 'adaptive-region') {
+        const sha = this._propertiesMap.get('mhrhp_adaptive_index_sha256') ?? ''
+        if (this._propertiesMap.get('mhrhp_adaptive_index') !== 'adaptive-index.json' ||
+            !/^[a-f0-9]{64}$/.test(sha) || !Number.isSafeInteger(this._maxCachedTiles) ||
+            this._maxCachedTiles < 1 || this._selectedOrder !== this._minOrder) {
+          throw new Error('Invalid Adaptive regional index or initial order')
+        }
+        this._adaptiveIndexSha = sha
+        // Preserve an explicit fixed-order request; otherwise allow dynamic LOD.
       } else if (mode === 'runtime') {
         // R6 already accepts a list of same-order published roots. Properties
         // only supplies those coordinates; every family uses the existing index.
@@ -92,7 +102,7 @@ export class MeshHiPSDescriptor {
       }
     }
     const n2 = this._propertiesMap.get('mhrhp_diagnostic_n2')
-    if (n2 !== undefined && ((n2 !== 'border' && n2 !== 'full') || this._nativeManifest !== 'manifest.json')) {
+    if (n2 !== undefined && ((n2 !== 'border' && n2 !== 'full') || (this._nativeManifest !== 'manifest.json' && !this._adaptiveIndexSha))) {
       throw new Error('N2 diagnostics require a complete native single-hit globe')
     }
     // color: prefer explicit config, then properties.mesh_color, then default
@@ -180,6 +190,8 @@ export class MeshHiPSDescriptor {
     return this._hierarchyCheckpoint
   }
 
+  get adaptiveIndexSha(): string | null { return this._adaptiveIndexSha }
+
   get nativeManifest(): string | null {
     return this._nativeManifest
   }
@@ -251,7 +263,7 @@ export class MeshHiPSDescriptor {
 
   getTileUrl(order: number, ipix: number): string {
     const dir = Math.floor(ipix / 10_000) * 10_000
-    return `${this._baseUrl}Norder${order}/Dir${dir}/Npix${ipix}.${this._tileFormat}`
+    return `${this._baseUrl}Norder${order}/Dir${dir}/Npix${ipix}.${this._adaptiveIndexSha ? 'adlbl' : this._tileFormat}`
   }
 
   private parseProperties(propertiesText: string): void {
