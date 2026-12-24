@@ -514,6 +514,8 @@ MeshHiPS can be used for progressively loading OBJ-based surface geometry accord
 
 Typical use cases include planetary surfaces and other large hierarchical 3D datasets.
 
+Development checkpoint (2026-12-24): dev d057380 (PR #42), 3.19.1-snapshot, integrates official astrospatial-core 0.5.1, regional Vertex Adaptive mixed LOD, Oct16 normals, cached boundaries and opt-in WASM workers. JS remains default. Local regression: 30 suites, 216 tests; all build targets and web staging passed. Not an AstroViewer release or global certification. npm audit reported 7 vulnerabilities (2 moderate, 3 high, 2 critical), pending assessment before release. See 3dhips `docs/work/astroviewer/INTEGRATION.md` for detailed qualification and limitations.
+
 ---
 
 ## Satellite and Observation Geometry
